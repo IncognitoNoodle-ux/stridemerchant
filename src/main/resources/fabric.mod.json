@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "step2craft",
+	"version": "${version}",
+	"name": "Step2Craft",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/step2craft/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.step2craft.Step2Craft"
+		],
+		"client": [
+			"com.step2craft.client.Step2CraftClient"
+		]
+	},
+	"mixins": [
+		"step2craft.mixins.json",
+		{
+			"config": "step2craft.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
