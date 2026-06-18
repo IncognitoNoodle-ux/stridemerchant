@@ -40,7 +40,7 @@ public class Step2CraftClient implements ClientModInitializer {
 						GlobalCreditProfileManager.loadProfile();
 
 				client.setScreenAndShow(
-						new Step2CraftPlayerDashboardScreen(profile)
+						new Step2CraftShopCounterScreen(profile)
 				);
 			}
 		});
