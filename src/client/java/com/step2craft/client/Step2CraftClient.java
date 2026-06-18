@@ -3,6 +3,8 @@ package com.step2craft.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.step2craft.profile.GlobalCreditProfile;
 import com.step2craft.profile.GlobalCreditProfileManager;
+import com.step2craft.shop.UnlockDefinition;
+import com.step2craft.shop.UnlockRegistry;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -62,5 +64,15 @@ public class Step2CraftClient implements ClientModInitializer {
 		System.out.println("[Step2Craft] Current Tier: " + profile.getCurrentTier());
 		System.out.println("[Step2Craft] Unlocked Shop Categories:");
 		System.out.println(profile.getUnlockedShopCategories());
+
+		System.out.println("[Step2Craft] Registered Shop Unlocks:");
+		for (UnlockDefinition unlock : UnlockRegistry.getAll()) {
+			System.out.println("[Step2Craft] - " + unlock.getDisplayName()
+					+ " | Item: " + unlock.getItemId()
+					+ " | Cost: " + unlock.getCost()
+					+ " | Category: " + unlock.getCategory()
+					+ " | Category ID: " + unlock.getCategory().getId()
+					+ " | Price Class: " + unlock.getPriceClass());
+		}
 	}
 }
