@@ -1,6 +1,8 @@
 package com.step2craft.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.step2craft.profile.GlobalCreditProfile;
+import com.step2craft.profile.GlobalCreditProfileManager;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -17,6 +19,8 @@ public class Step2CraftClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		System.out.println("[Step2Craft] Client initialized.");
 
+		GlobalCreditProfileManager.loadProfile();
+
 		step2CraftTestKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 				"key.step2craft.test",
 				InputConstants.Type.KEYSYM,
@@ -31,10 +35,12 @@ public class Step2CraftClient implements ClientModInitializer {
 
 			long windowHandle = client.getWindow().handle();
 
-			boolean periodIsDown = GLFW.glfwGetKey(windowHandle, GLFW.GLFW_KEY_PERIOD) == GLFW.GLFW_PRESS;
+			boolean periodIsDown =
+					GLFW.glfwGetKey(windowHandle, GLFW.GLFW_KEY_PERIOD) == GLFW.GLFW_PRESS;
 
 			if (periodIsDown && !periodWasDown) {
 				System.out.println("[Step2Craft] Period key pressed.");
+				applyTemporaryStepTest();
 			}
 
 			periodWasDown = periodIsDown;
@@ -43,5 +49,16 @@ public class Step2CraftClient implements ClientModInitializer {
 				System.out.println("[Step2Craft] Configurable keybind pressed.");
 			}
 		});
+	}
+
+	private void applyTemporaryStepTest() {
+		GlobalCreditProfile profile = GlobalCreditProfileManager.getProfile();
+
+		profile.addSteps(1_000);
+		GlobalCreditProfileManager.saveProfile();
+
+		System.out.println("[Step2Craft] Temporary step test applied.");
+		System.out.println("[Step2Craft] Lifetime Steps: " + profile.getLifetimeSteps());
+		System.out.println("[Step2Craft] Current Tier: " + profile.getCurrentTier());
 	}
 }
