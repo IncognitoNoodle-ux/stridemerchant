@@ -2,10 +2,10 @@ package com.step2craft.profile;
 
 public enum MilestoneTier {
     STONE(0),
-    IRON(1_000),
-    DIAMOND(10_000),
-    NETHERITE(50_000),
-    ENDER(75_000);
+    IRON(5_000),
+    DIAMOND(25_000),
+    NETHERITE(100_000),
+    ENDER(150_000);
 
     private final long requiredSteps;
 

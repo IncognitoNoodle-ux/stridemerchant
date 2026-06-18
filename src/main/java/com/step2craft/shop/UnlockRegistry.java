@@ -1,10 +1,11 @@
 package com.step2craft.shop;
 
+import com.step2craft.profile.GlobalCreditProfile;
+
 import java.util.Collection;
 import java.util.HashMap;
-import java.util.Map;
-import com.step2craft.profile.GlobalCreditProfile;
 import java.util.List;
+import java.util.Map;
 
 public class UnlockRegistry {
 
@@ -69,5 +70,43 @@ public class UnlockRegistry {
                 .stream()
                 .filter(unlock -> profile.hasShopCategory(unlock.getCategory()))
                 .toList();
+    }
+
+    public static boolean purchaseAvailableUnlock(GlobalCreditProfile profile, String unlockId) {
+        UnlockDefinition unlock = get(unlockId);
+
+        if (unlock == null) {
+            System.out.println("[Step2Craft] Purchase failed. Unlock does not exist: " + unlockId);
+            return false;
+        }
+
+        if (!profile.hasShopCategory(unlock.getCategory())) {
+            System.out.println("[Step2Craft] Purchase failed. Locked shop category: " + unlock.getCategory());
+            return false;
+        }
+
+        if (profile.hasUnlock(unlockId)) {
+            System.out.println("[Step2Craft] Purchase failed. Already owned: " + unlockId);
+            return false;
+        }
+
+        if (!profile.canAfford(unlock.getCost())) {
+            System.out.println("[Step2Craft] Purchase failed. Insufficient credits. Cost: " + unlock.getCost());
+            return false;
+        }
+
+        boolean spent = profile.spendCredits(unlock.getCost());
+
+        if (!spent) {
+            System.out.println("[Step2Craft] Purchase failed during credit spend: " + unlockId);
+            return false;
+        }
+
+        profile.addUnlock(unlockId);
+
+        System.out.println("[Step2Craft] Purchase successful: " + unlock.getDisplayName());
+        System.out.println("[Step2Craft] Remaining credits: " + profile.getTotalCredits());
+
+        return true;
     }
 }

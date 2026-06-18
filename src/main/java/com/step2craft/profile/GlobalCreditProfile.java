@@ -11,12 +11,14 @@ public class GlobalCreditProfile {
     private long lifetimeSteps;
     private MilestoneTier currentTier;
     private Set<String> unlockedShopCategories;
+    private Set<String> ownedUnlockIds;
 
     public GlobalCreditProfile() {
         this.totalCredits = 0;
         this.lifetimeSteps = 0;
         this.currentTier = MilestoneTier.STONE;
         this.unlockedShopCategories = new HashSet<>();
+        this.ownedUnlockIds = new HashSet<>();
         unlockShopCategory(ShopCategory.STONE);
     }
 
@@ -29,7 +31,6 @@ public class GlobalCreditProfile {
     }
 
     public MilestoneTier getCurrentTier() {
-
         if (currentTier == null) {
             currentTier = MilestoneTier.getTierForSteps(lifetimeSteps);
         }
@@ -38,7 +39,6 @@ public class GlobalCreditProfile {
     }
 
     public Set<String> getUnlockedShopCategories() {
-
         if (unlockedShopCategories == null) {
             unlockedShopCategories = new HashSet<>();
         }
@@ -46,12 +46,23 @@ public class GlobalCreditProfile {
         return unlockedShopCategories;
     }
 
+    public Set<String> getOwnedUnlockIds() {
+        if (ownedUnlockIds == null) {
+            ownedUnlockIds = new HashSet<>();
+        }
+
+        return ownedUnlockIds;
+    }
+
     public boolean hasShopCategory(ShopCategory category) {
         return getUnlockedShopCategories().contains(category.getId());
     }
 
-    public void unlockShopCategory(ShopCategory category) {
+    public boolean hasUnlock(String unlockId) {
+        return getOwnedUnlockIds().contains(unlockId);
+    }
 
+    public void unlockShopCategory(ShopCategory category) {
         if (category == null) {
             return;
         }
@@ -64,23 +75,60 @@ public class GlobalCreditProfile {
     }
 
     public void addSteps(long stepsToAdd) {
-
         if (stepsToAdd <= 0) {
             return;
         }
 
         lifetimeSteps += stepsToAdd;
+
+        long creditsToAdd = stepsToAdd / 100;
+        addCredits(creditsToAdd);
+
         updateCurrentTier();
         updateUnlockedShopCategories();
     }
 
-    private void updateCurrentTier() {
+    public void addCredits(long creditsToAdd) {
+        if (creditsToAdd <= 0) {
+            return;
+        }
 
-        MilestoneTier newTier =
-                MilestoneTier.getTierForSteps(lifetimeSteps);
+        totalCredits += creditsToAdd;
+    }
+
+    public boolean canAfford(long cost) {
+        return cost >= 0 && totalCredits >= cost;
+    }
+
+    public boolean spendCredits(long cost) {
+        if (cost <= 0) {
+            return false;
+        }
+
+        if (!canAfford(cost)) {
+            return false;
+        }
+
+        totalCredits -= cost;
+        return true;
+    }
+
+    public void addUnlock(String unlockId) {
+        if (unlockId == null || unlockId.isBlank()) {
+            return;
+        }
+
+        boolean added = getOwnedUnlockIds().add(unlockId);
+
+        if (added) {
+            System.out.println("[Step2Craft] Unlock owned: " + unlockId);
+        }
+    }
+
+    private void updateCurrentTier() {
+        MilestoneTier newTier = MilestoneTier.getTierForSteps(lifetimeSteps);
 
         if (newTier != getCurrentTier()) {
-
             System.out.println(
                     "[Step2Craft] Milestone tier changed: "
                             + getCurrentTier()
@@ -93,7 +141,6 @@ public class GlobalCreditProfile {
     }
 
     private void updateUnlockedShopCategories() {
-
         MilestoneTier tier = getCurrentTier();
 
         unlockShopCategory(ShopCategory.STONE);
