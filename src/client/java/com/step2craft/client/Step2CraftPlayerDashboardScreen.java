@@ -19,9 +19,13 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
 
     private static final long MAX_STEP_ENTRY = 999_999;
 
+    private static final long OPEN_ANIMATION_DURATION_MS = 300L;
+
     private final GlobalCreditProfile profile;
     private long stepEntry;
     private long lastAddedSteps;
+
+    private long animationStartTime;
 
     private int bookX;
     private int bookY;
@@ -57,6 +61,7 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
         this.profile = profile;
         this.stepEntry = 0;
         this.lastAddedSteps = 0;
+        this.animationStartTime = System.currentTimeMillis();
     }
 
     @Override
@@ -65,23 +70,38 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
 
         updateLayout();
 
+        float progress = getOpenAnimationProgress();
+        float animationScale = 0.90F + (0.10F * progress);
+
+        int animatedBookWidth = (int) (bookWidth * animationScale);
+        int animatedBookHeight = (int) (bookHeight * animationScale);
+        int animatedBookX = bookX + (bookWidth - animatedBookWidth) / 2;
+        int animatedBookY = bookY + (bookHeight - animatedBookHeight) / 2;
+
         graphics.blit(
                 RenderPipelines.GUI_TEXTURED,
                 BOOK_TEXTURE,
-                bookX,
-                bookY,
+                animatedBookX,
+                animatedBookY,
                 0.0F,
                 0.0F,
-                bookWidth,
-                bookHeight,
+                animatedBookWidth,
+                animatedBookHeight,
                 BOOK_TEXTURE_WIDTH,
                 BOOK_TEXTURE_HEIGHT,
                 BOOK_TEXTURE_WIDTH,
                 BOOK_TEXTURE_HEIGHT
         );
 
-        drawLeftPage(graphics);
-        drawRightPage(graphics);
+        if (progress > 0.15F) {
+            drawLeftPage(graphics);
+            drawRightPage(graphics);
+        }
+    }
+
+    private float getOpenAnimationProgress() {
+        long elapsed = System.currentTimeMillis() - animationStartTime;
+        return Math.min(1.0F, elapsed / (float) OPEN_ANIMATION_DURATION_MS);
     }
 
     private void drawLeftPage(GuiGraphicsExtractor graphics) {
