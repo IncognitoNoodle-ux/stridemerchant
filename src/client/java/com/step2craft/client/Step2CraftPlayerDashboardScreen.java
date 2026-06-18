@@ -22,7 +22,7 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
     private static final long OPEN_ANIMATION_DURATION_MS = 300L;
 
     private final GlobalCreditProfile profile;
-    private long stepEntry;
+    private String stepEntryText;
     private long lastAddedSteps;
 
     private long animationStartTime;
@@ -43,25 +43,25 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
     private int statGap;
     private int titleGap;
 
-    private int buttonTextWidth;
-    private int buttonClickWidth;
     private int buttonHeight;
 
-    private int minusTextX;
-    private int plusTextX;
-    private int minusClickX;
-    private int plusClickX;
+    private int inputBoxX;
+    private int inputBoxY;
+    private int inputBoxWidth;
+    private int inputBoxHeight;
 
-    private int firstEntryRowY;
     private int addStepsButtonY;
     private int undoButtonY;
+
+    private boolean inputFocused;
 
     public Step2CraftPlayerDashboardScreen(GlobalCreditProfile profile) {
         super(Component.literal("Step2Craft Journal"));
         this.profile = profile;
-        this.stepEntry = 0;
+        this.stepEntryText = "";
         this.lastAddedSteps = 0;
         this.animationStartTime = System.currentTimeMillis();
+        this.inputFocused = false;
     }
 
     @Override
@@ -141,28 +141,12 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
         int x = rightPageX;
         int y = pageY;
 
-        drawCenteredText(graphics, "Step Entry: " + formatStepEntry(), x + pageWidth / 2, y, 0xFF2A1A0A);
+        drawCenteredText(graphics, "Step Entry", x + pageWidth / 2, y, 0xFF2A1A0A);
         y += titleGap;
 
-        firstEntryRowY = y;
-
-        drawEntryRow(graphics, y, 100_000);
-        y += rowGap;
-
-        drawEntryRow(graphics, y, 10_000);
-        y += rowGap;
-
-        drawEntryRow(graphics, y, 1_000);
-        y += rowGap;
-
-        drawEntryRow(graphics, y, 100);
-        y += rowGap;
-
-        drawEntryRow(graphics, y, 10);
-        y += rowGap;
-
-        drawEntryRow(graphics, y, 1);
-        y += rowGap + (int) (8 * textScale);
+        inputBoxY = y;
+        drawInputBox(graphics);
+        y += rowGap + (int) (10 * textScale);
 
         addStepsButtonY = y;
         drawCenteredText(graphics, "[ Add Steps ]", x + pageWidth / 2, y, 0xFF087A19);
@@ -175,17 +159,22 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
         drawCenteredText(graphics, "[ Undo Last Entry ]", x + pageWidth / 2, y, 0xFFB05A00);
     }
 
+    private void drawInputBox(GuiGraphicsExtractor graphics) {
+        String displayText = stepEntryText;
+
+        if (inputFocused && (System.currentTimeMillis() / 500L) % 2L == 0L) {
+            displayText += "_";
+        }
+
+        drawCenteredText(graphics, "[ " + displayText + " ]", inputBoxX + inputBoxWidth / 2, inputBoxY, 0xFF2A1A0A);
+    }
+
     private void drawStatLine(GuiGraphicsExtractor graphics, String label, String value, int x, int y, int valueColor) {
         int labelX = x - 10;
         int valueX = x + pageWidth - 30;
 
         drawText(graphics, label, labelX, y, 0xFF1A1208);
         drawText(graphics, value, valueX, y, valueColor);
-    }
-
-    private void drawEntryRow(GuiGraphicsExtractor graphics, int y, long amount) {
-        drawCenteredText(graphics, "[ -" + amount + " ]", minusTextX + buttonTextWidth / 2, y, 0xFF7A1010);
-        drawCenteredText(graphics, "[ +" + amount + " ]", plusTextX + buttonTextWidth / 2, y, 0xFF087A19);
     }
 
     private void drawCenteredText(GuiGraphicsExtractor graphics, String text, int centerX, int y, int color) {
@@ -227,17 +216,11 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
         statGap = Math.max((int) (28 * textScale), 18);
         titleGap = Math.max((int) (32 * textScale), 22);
 
-        buttonTextWidth = Math.max((int) (82 * textScale), 58);
-        buttonClickWidth = Math.max((int) (58 * textScale), 42);
         buttonHeight = Math.max((int) (18 * textScale), 14);
 
-        int plusColumnOffset = (int) (30 * textScale);
-
-        minusTextX = rightPageX + (int) (4 * textScale);
-        plusTextX = rightPageX + pageWidth - buttonTextWidth - (int) (4 * textScale) + plusColumnOffset;
-
-        minusClickX = minusTextX;
-        plusClickX = plusTextX + (int) (12 * textScale);
+        inputBoxWidth = Math.max((int) (pageWidth * 0.70F), 80);
+        inputBoxHeight = buttonHeight;
+        inputBoxX = rightPageX + pageWidth / 2 - inputBoxWidth / 2;
     }
 
     @Override
@@ -251,35 +234,22 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
         double mouseX = event.x();
         double mouseY = event.y();
 
-        int y = firstEntryRowY;
-
-        long[] amounts = {100_000, 10_000, 1_000, 100, 10, 1};
-
-        for (long amount : amounts) {
-            if (isInside(mouseX, mouseY, minusClickX, y, buttonClickWidth, buttonHeight)) {
-                decreaseStepEntry(amount);
-                return true;
-            }
-
-            if (isInside(mouseX, mouseY, plusClickX, y, buttonClickWidth, buttonHeight)) {
-                increaseStepEntry(amount);
-                return true;
-            }
-
-            y += rowGap;
-        }
+        inputFocused = isInside(mouseX, mouseY, inputBoxX, inputBoxY, inputBoxWidth, inputBoxHeight);
 
         int addClickWidth = Math.max((int) (pageWidth * 0.45F), 60);
         int addClickX = rightPageX + pageWidth / 2 - addClickWidth / 2;
 
         if (isInside(mouseX, mouseY, addClickX, addStepsButtonY, addClickWidth, buttonHeight)) {
-            if (stepEntry > 0) {
-                lastAddedSteps = stepEntry;
-                profile.addSteps(stepEntry);
+            long parsedSteps = parseStepEntry();
+
+            if (parsedSteps > 0) {
+                lastAddedSteps = parsedSteps;
+                profile.addSteps(parsedSteps);
                 GlobalCreditProfileManager.saveProfile();
-                stepEntry = 0;
             }
 
+            stepEntryText = "";
+            inputFocused = false;
             return true;
         }
 
@@ -293,10 +263,64 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
                 lastAddedSteps = 0;
             }
 
+            inputFocused = false;
             return true;
         }
 
         return super.mouseClicked(event, doubleClick);
+    }
+
+    @Override
+    public boolean charTyped(net.minecraft.client.input.CharacterEvent event) {
+        if (!inputFocused) {
+            return super.charTyped(event);
+        }
+
+        int codepoint = event.codepoint();
+
+        if (codepoint >= '0' && codepoint <= '9') {
+            String candidate = stepEntryText + (char) codepoint;
+            long parsedCandidate = parseStepEntry(candidate);
+
+            if (parsedCandidate <= MAX_STEP_ENTRY) {
+                stepEntryText = candidate;
+            }
+
+            return true;
+        }
+
+        return true;
+    }
+
+    @Override
+    public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+        if (!inputFocused) {
+            return super.keyPressed(event);
+        }
+
+        if (event.key() == 259) {
+            if (!stepEntryText.isEmpty()) {
+                stepEntryText = stepEntryText.substring(0, stepEntryText.length() - 1);
+            }
+
+            return true;
+        }
+
+        if (event.key() == 257 || event.key() == 335) {
+            long parsedSteps = parseStepEntry();
+
+            if (parsedSteps > 0) {
+                lastAddedSteps = parsedSteps;
+                profile.addSteps(parsedSteps);
+                GlobalCreditProfileManager.saveProfile();
+            }
+
+            stepEntryText = "";
+            inputFocused = false;
+            return true;
+        }
+
+        return super.keyPressed(event);
     }
 
     private boolean isInside(double mouseX, double mouseY, int x, int y, int width, int height) {
@@ -306,16 +330,21 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
                 mouseY <= y + height;
     }
 
-    private void increaseStepEntry(long amount) {
-        stepEntry = Math.min(MAX_STEP_ENTRY, stepEntry + amount);
+    private long parseStepEntry() {
+        return parseStepEntry(stepEntryText);
     }
 
-    private void decreaseStepEntry(long amount) {
-        stepEntry = Math.max(0, stepEntry - amount);
-    }
+    private long parseStepEntry(String text) {
+        if (text == null || text.isEmpty()) {
+            return 0;
+        }
 
-    private String formatStepEntry() {
-        return String.format("%06d", stepEntry);
+        try {
+            long value = Long.parseLong(text);
+            return Math.max(0, Math.min(MAX_STEP_ENTRY, value));
+        } catch (NumberFormatException exception) {
+            return 0;
+        }
     }
 
     private MilestoneTier getNextTier(MilestoneTier currentTier) {
