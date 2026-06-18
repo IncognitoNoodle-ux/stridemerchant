@@ -14,15 +14,20 @@ public class Step2CraftShopScreen extends Screen {
 
     private static final int SHOP_X = 40;
     private static final int SHOP_Y = 40;
-    private static final int ROW_HEIGHT = 28;
-    private static final int ROW_WIDTH = 240;
+    private static final int ROW_HEIGHT = 34;
+    private static final int ROW_WIDTH = 300;
 
     private final GlobalCreditProfile profile;
     private List<UnlockDefinition> availableUnlocks;
+    private String feedbackMessage = "Click an available item to purchase it.";
 
     public Step2CraftShopScreen(GlobalCreditProfile profile) {
         super(Component.literal("Step2Craft Shop"));
         this.profile = profile;
+        refreshAvailableUnlocks();
+    }
+
+    private void refreshAvailableUnlocks() {
         this.availableUnlocks = UnlockRegistry.getAvailableFor(profile);
     }
 
@@ -35,7 +40,16 @@ public class Step2CraftShopScreen extends Screen {
 
         graphics.text(this.font, Component.literal("Step2Craft Shop"), x, y, 0xFFFFFFFF, false);
 
-        y += 24;
+        y += 14;
+        graphics.text(this.font, Component.literal("Credits: " + profile.getTotalCredits()), x, y, 0xFFFFDD55, false);
+
+        y += 12;
+        graphics.text(this.font, Component.literal("Tier: " + profile.getCurrentTier().name()), x, y, 0xFFAAAAAA, false);
+
+        y += 16;
+        graphics.text(this.font, Component.literal(feedbackMessage), x, y, 0xFF88CCFF, false);
+
+        y += 22;
 
         if (availableUnlocks.isEmpty()) {
             graphics.text(this.font, Component.literal("No available unlocks."), x, y, 0xFFAAAAAA, false);
@@ -43,44 +57,54 @@ public class Step2CraftShopScreen extends Screen {
         }
 
         for (UnlockDefinition unlock : availableUnlocks) {
-            ItemStack iconStack;
+            boolean owned = profile.hasUnlock(unlock.getId());
+            boolean affordable = profile.canAfford(unlock.getCost());
 
-            try {
-                var id = net.minecraft.resources.Identifier.parse(unlock.getItemId());
-                var reference = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
+            int rowColor;
 
-                if (reference.isPresent()) {
-                    iconStack = new ItemStack(reference.get().value());
-                } else {
-                    iconStack = net.minecraft.world.item.Items.BARRIER.getDefaultInstance();
-                }
-
-            } catch (Exception e) {
-                iconStack = net.minecraft.world.item.Items.BARRIER.getDefaultInstance();
+            if (owned) {
+                rowColor = 0xFF55FF55;
+            } else if (affordable) {
+                rowColor = 0xFFFFFFFF;
+            } else {
+                rowColor = 0xFF777777;
             }
+
+            ItemStack iconStack = createIconStack(unlock);
 
             graphics.item(iconStack, x, y);
 
-            graphics.text(
-                    this.font,
-                    Component.literal(unlock.getDisplayName()),
-                    x + 24,
-                    y + 2,
-                    0xFFFFFFFF,
-                    false
-            );
+            graphics.text(this.font, Component.literal(unlock.getDisplayName()), x + 24, y + 1, rowColor, false);
+            graphics.text(this.font, Component.literal("Cost: " + unlock.getCost()), x + 24, y + 11, 0xFFAAAAAA, false);
 
-            graphics.text(
-                    this.font,
-                    Component.literal("Cost: " + unlock.getCost()),
-                    x + 24,
-                    y + 12,
-                    0xFFAAAAAA,
-                    false
-            );
+            String statusText;
+
+            if (owned) {
+                statusText = "Owned";
+            } else if (affordable) {
+                statusText = "Click to purchase";
+            } else {
+                statusText = "Not enough credits";
+            }
+
+            graphics.text(this.font, Component.literal(statusText), x + 24, y + 21, rowColor, false);
 
             y += ROW_HEIGHT;
         }
+    }
+
+    private ItemStack createIconStack(UnlockDefinition unlock) {
+        try {
+            var id = net.minecraft.resources.Identifier.parse(unlock.getItemId());
+            var reference = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
+
+            if (reference.isPresent()) {
+                return new ItemStack(reference.get().value());
+            }
+        } catch (Exception ignored) {
+        }
+
+        return net.minecraft.world.item.Items.BARRIER.getDefaultInstance();
     }
 
     @Override
@@ -93,7 +117,7 @@ public class Step2CraftShopScreen extends Screen {
         double mouseY = event.y();
 
         int x = SHOP_X;
-        int y = SHOP_Y + 24;
+        int y = SHOP_Y + 80;
 
         for (UnlockDefinition unlock : availableUnlocks) {
             boolean insideRow =
@@ -103,12 +127,7 @@ public class Step2CraftShopScreen extends Screen {
                             mouseY <= y + ROW_HEIGHT;
 
             if (insideRow) {
-                boolean purchased = UnlockRegistry.purchaseAvailableUnlock(profile, unlock.getId());
-
-                if (purchased) {
-                    this.availableUnlocks = UnlockRegistry.getAvailableFor(profile);
-                }
-
+                handlePurchaseAttempt(unlock);
                 return true;
             }
 
@@ -116,6 +135,30 @@ public class Step2CraftShopScreen extends Screen {
         }
 
         return super.mouseClicked(event, doubleClick);
+    }
+
+    private void handlePurchaseAttempt(UnlockDefinition unlock) {
+        if (profile.hasUnlock(unlock.getId())) {
+            feedbackMessage = unlock.getDisplayName() + " is already owned.";
+            refreshAvailableUnlocks();
+            return;
+        }
+
+        if (!profile.canAfford(unlock.getCost())) {
+            feedbackMessage = "Not enough credits for " + unlock.getDisplayName() + ".";
+            refreshAvailableUnlocks();
+            return;
+        }
+
+        boolean purchased = UnlockRegistry.purchaseAvailableUnlock(profile, unlock.getId());
+
+        if (purchased) {
+            feedbackMessage = "Purchased " + unlock.getDisplayName() + "!";
+        } else {
+            feedbackMessage = "Could not purchase " + unlock.getDisplayName() + ".";
+        }
+
+        refreshAvailableUnlocks();
     }
 
     @Override
