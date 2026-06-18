@@ -22,6 +22,42 @@ public class UnlockRegistry {
         ));
 
         register(new UnlockDefinition(
+                "stone_oak_log",
+                "Oak Log",
+                "minecraft:oak_log",
+                8,
+                ShopCategory.STONE,
+                PriceClass.STANDARD
+        ));
+
+        register(new UnlockDefinition(
+                "stone_spruce_log",
+                "Spruce Log",
+                "minecraft:spruce_log",
+                8,
+                ShopCategory.STONE,
+                PriceClass.STANDARD
+        ));
+
+        register(new UnlockDefinition(
+                "stone_coal",
+                "Coal",
+                "minecraft:coal",
+                10,
+                ShopCategory.STONE,
+                PriceClass.STANDARD
+        ));
+
+        register(new UnlockDefinition(
+                "stone_torch",
+                "Torch",
+                "minecraft:torch",
+                6,
+                ShopCategory.STONE,
+                PriceClass.STANDARD
+        ));
+
+        register(new UnlockDefinition(
                 "iron_moss_block",
                 "Moss Block",
                 "minecraft:moss_block",
@@ -31,11 +67,101 @@ public class UnlockRegistry {
         ));
 
         register(new UnlockDefinition(
-                "diamond_sulphur_block",
-                "Sulphur Block",
-                "minecraft:sulphur_block",
-                75,
+                "iron_iron_ingot",
+                "Iron Ingot",
+                "minecraft:iron_ingot",
+                35,
+                ShopCategory.IRON,
+                PriceClass.STANDARD
+        ));
+
+        register(new UnlockDefinition(
+                "iron_glass",
+                "Glass",
+                "minecraft:glass",
+                20,
+                ShopCategory.IRON,
+                PriceClass.STANDARD
+        ));
+
+        register(new UnlockDefinition(
+                "iron_copper_ingot",
+                "Copper Ingot",
+                "minecraft:copper_ingot",
+                25,
+                ShopCategory.IRON,
+                PriceClass.STANDARD
+        ));
+
+        register(new UnlockDefinition(
+                "iron_lantern",
+                "Lantern",
+                "minecraft:lantern",
+                45,
+                ShopCategory.IRON,
+                PriceClass.STANDARD
+        ));
+
+        register(new UnlockDefinition(
+                "diamond_diamond",
+                "Diamond",
+                "minecraft:diamond",
+                150,
                 ShopCategory.DIAMOND,
+                PriceClass.STANDARD
+        ));
+
+        register(new UnlockDefinition(
+                "diamond_emerald",
+                "Emerald",
+                "minecraft:emerald",
+                125,
+                ShopCategory.DIAMOND,
+                PriceClass.STANDARD
+        ));
+
+        register(new UnlockDefinition(
+                "diamond_redstone_block",
+                "Redstone Block",
+                "minecraft:redstone_block",
+                100,
+                ShopCategory.DIAMOND,
+                PriceClass.STANDARD
+        ));
+
+        register(new UnlockDefinition(
+                "diamond_quartz_block",
+                "Quartz Block",
+                "minecraft:quartz_block",
+                90,
+                ShopCategory.DIAMOND,
+                PriceClass.STANDARD
+        ));
+
+        register(new UnlockDefinition(
+                "netherite_ancient_debris",
+                "Ancient Debris",
+                "minecraft:ancient_debris",
+                750,
+                ShopCategory.NETHERITE,
+                PriceClass.LUXURY
+        ));
+
+        register(new UnlockDefinition(
+                "netherite_netherite_scrap",
+                "Netherite Scrap",
+                "minecraft:netherite_scrap",
+                1000,
+                ShopCategory.NETHERITE,
+                PriceClass.LUXURY
+        ));
+
+        register(new UnlockDefinition(
+                "netherite_blaze_rod",
+                "Blaze Rod",
+                "minecraft:blaze_rod",
+                300,
+                ShopCategory.NETHERITE,
                 PriceClass.STANDARD
         ));
 
@@ -46,6 +172,24 @@ public class UnlockRegistry {
                 10000,
                 ShopCategory.ENDER,
                 PriceClass.LUXURY
+        ));
+
+        register(new UnlockDefinition(
+                "ender_shulker_shell",
+                "Shulker Shell",
+                "minecraft:shulker_shell",
+                2500,
+                ShopCategory.ENDER,
+                PriceClass.LUXURY
+        ));
+
+        register(new UnlockDefinition(
+                "ender_chorus_fruit",
+                "Chorus Fruit",
+                "minecraft:chorus_fruit",
+                500,
+                ShopCategory.ENDER,
+                PriceClass.STANDARD
         ));
     }
 
