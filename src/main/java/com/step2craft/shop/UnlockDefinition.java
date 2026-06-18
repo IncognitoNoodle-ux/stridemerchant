@@ -48,4 +48,41 @@ public class UnlockDefinition {
     public PriceClass getPriceClass() {
         return priceClass;
     }
+
+    /**
+     * Future JSON support.
+     * Converts string values loaded from JSON into a valid UnlockDefinition.
+     */
+    public static UnlockDefinition fromJson(
+            String id,
+            String displayName,
+            String itemId,
+            int cost,
+            String categoryId,
+            String priceClassId
+    ) {
+        ShopCategory category = ShopCategory.valueOf(categoryId.toUpperCase());
+        PriceClass priceClass = PriceClass.valueOf(priceClassId.toUpperCase());
+
+        return new UnlockDefinition(
+                id,
+                displayName,
+                itemId,
+                cost,
+                category,
+                priceClass
+        );
+    }
+
+    @Override
+    public String toString() {
+        return "UnlockDefinition{" +
+                "id='" + id + '\'' +
+                ", displayName='" + displayName + '\'' +
+                ", itemId='" + itemId + '\'' +
+                ", cost=" + cost +
+                ", category=" + category +
+                ", priceClass=" + priceClass +
+                '}';
+    }
 }
