@@ -12,7 +12,28 @@ public class UnlockRegistry {
     private static final Map<String, UnlockDefinition> UNLOCKS = new HashMap<>();
 
     static {
+        loadCatalog();
+    }
+
+    private static void loadCatalog() {
         loadDefaultUnlocks();
+
+        ShopCatalogLoader.createDefaultCatalogIfMissing(UNLOCKS.values());
+
+        List<UnlockDefinition> jsonUnlocks = ShopCatalogLoader.loadFromConfig();
+
+        if (jsonUnlocks.isEmpty()) {
+            System.out.println("[Step2Craft] Using hardcoded fallback shop catalog. Items: " + UNLOCKS.size());
+            return;
+        }
+
+        UNLOCKS.clear();
+
+        for (UnlockDefinition definition : jsonUnlocks) {
+            register(definition);
+        }
+
+        System.out.println("[Step2Craft] Using JSON shop catalog. Items: " + UNLOCKS.size());
     }
 
     private static void loadDefaultUnlocks() {
