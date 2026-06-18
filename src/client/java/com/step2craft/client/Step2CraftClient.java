@@ -56,6 +56,9 @@ public class Step2CraftClient implements ClientModInitializer {
 	private void applyTemporaryStepTest() {
 		GlobalCreditProfile profile = GlobalCreditProfileManager.getProfile();
 
+		System.out.println("[Step2Craft] Available Shop Unlocks BEFORE steps:");
+		printAvailableShopUnlocks(profile);
+
 		profile.addSteps(1_000);
 		GlobalCreditProfileManager.saveProfile();
 
@@ -65,8 +68,12 @@ public class Step2CraftClient implements ClientModInitializer {
 		System.out.println("[Step2Craft] Unlocked Shop Categories:");
 		System.out.println(profile.getUnlockedShopCategories());
 
-		System.out.println("[Step2Craft] Registered Shop Unlocks:");
-		for (UnlockDefinition unlock : UnlockRegistry.getAll()) {
+		System.out.println("[Step2Craft] Available Shop Unlocks AFTER steps:");
+		printAvailableShopUnlocks(profile);
+	}
+
+	private void printAvailableShopUnlocks(GlobalCreditProfile profile) {
+		for (UnlockDefinition unlock : UnlockRegistry.getAvailableFor(profile)) {
 			System.out.println("[Step2Craft] - " + unlock.getDisplayName()
 					+ " | Item: " + unlock.getItemId()
 					+ " | Cost: " + unlock.getCost()

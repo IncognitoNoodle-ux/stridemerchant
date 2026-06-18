@@ -3,6 +3,8 @@ package com.step2craft.shop;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import com.step2craft.profile.GlobalCreditProfile;
+import java.util.List;
 
 public class UnlockRegistry {
 
@@ -60,5 +62,12 @@ public class UnlockRegistry {
 
     public static Collection<UnlockDefinition> getAll() {
         return UNLOCKS.values();
+    }
+
+    public static List<UnlockDefinition> getAvailableFor(GlobalCreditProfile profile) {
+        return UNLOCKS.values()
+                .stream()
+                .filter(unlock -> profile.hasShopCategory(unlock.getCategory()))
+                .toList();
     }
 }
