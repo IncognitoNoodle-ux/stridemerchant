@@ -12,19 +12,30 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
     private static final int X = 40;
     private static final int Y = 40;
 
-    private static final int BUTTON_WIDTH = 90;
-    private static final int BUTTON_HEIGHT = 18;
-    private static final int BUTTON_GAP = 6;
+    private static final int MINUS_X = X;
+    private static final int PLUS_X = X + 140;
+    private static final int OPEN_SHOP_X = X + 120;
+
+    private static final int BUTTON_WIDTH = 60;
+    private static final int BUTTON_HEIGHT = 20;
+    private static final int ROW_GAP = 28;
 
     private static final long MAX_STEP_ENTRY = 999_999;
 
     private final GlobalCreditProfile profile;
     private long stepEntry;
+    private long lastAddedSteps;
+
+    private int firstEntryRowY;
+    private int addStepsButtonY;
+    private int openShopButtonY;
+    private int undoButtonY;
 
     public Step2CraftPlayerDashboardScreen(GlobalCreditProfile profile) {
         super(Component.literal("Step2Craft Player Dashboard"));
         this.profile = profile;
         this.stepEntry = 0;
+        this.lastAddedSteps = 0;
     }
 
     @Override
@@ -61,33 +72,45 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
         }
 
         graphics.text(this.font, Component.literal("Step Entry: " + formatStepEntry()), X, y, 0xFFFFFF55, false);
-        y += 24;
-
-        drawEntryRow(graphics, y, 100_000);
-        y += 22;
-
-        drawEntryRow(graphics, y, 10_000);
-        y += 22;
-
-        drawEntryRow(graphics, y, 1_000);
-        y += 22;
-
-        drawEntryRow(graphics, y, 100);
-        y += 22;
-
-        drawEntryRow(graphics, y, 10);
-        y += 22;
-
-        drawEntryRow(graphics, y, 1);
         y += 28;
 
+        firstEntryRowY = y;
+
+        drawEntryRow(graphics, y, 100_000);
+        y += ROW_GAP;
+
+        drawEntryRow(graphics, y, 10_000);
+        y += ROW_GAP;
+
+        drawEntryRow(graphics, y, 1_000);
+        y += ROW_GAP;
+
+        drawEntryRow(graphics, y, 100);
+        y += ROW_GAP;
+
+        drawEntryRow(graphics, y, 10);
+        y += ROW_GAP;
+
+        drawEntryRow(graphics, y, 1);
+        y += 36;
+
+        addStepsButtonY = y;
+        openShopButtonY = y;
+
         graphics.text(this.font, Component.literal("[ Add Steps ]"), X, y, 0xFF55FF55, false);
-        graphics.text(this.font, Component.literal("[ Open Shop ]"), X + 120, y, 0xFF55AAFF, false);
+        graphics.text(this.font, Component.literal("[ Open Shop ]"), OPEN_SHOP_X, y, 0xFF55AAFF, false);
+        y += 28;
+
+        graphics.text(this.font, Component.literal("Last Added: " + lastAddedSteps), X, y, 0xFFFFFFAA, false);
+        y += 22;
+
+        undoButtonY = y;
+        graphics.text(this.font, Component.literal("[ Undo Last Entry ]"), X, y, 0xFFFFAA55, false);
     }
 
     private void drawEntryRow(GuiGraphicsExtractor graphics, int y, long amount) {
-        graphics.text(this.font, Component.literal("-" + amount), X, y, 0xFFFFAAAA, false);
-        graphics.text(this.font, Component.literal("+" + amount), X + 120, y, 0xFFAAFFAA, false);
+        graphics.text(this.font, Component.literal("[ -" + amount + " ]"), MINUS_X, y, 0xFFFFAAAA, false);
+        graphics.text(this.font, Component.literal("[ +" + amount + " ]"), PLUS_X, y, 0xFFAAFFAA, false);
     }
 
     @Override
@@ -99,40 +122,27 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
         double mouseX = event.x();
         double mouseY = event.y();
 
-        int y = Y + 24 + 12 + 12 + 12;
-
-        MilestoneTier nextTier = getNextTier(profile.getCurrentTier());
-
-        if (nextTier != null) {
-            y += 12;
-            y += 12;
-            y += 18;
-        } else {
-            y += 18;
-        }
-
-        y += 24;
+        int y = firstEntryRowY;
 
         long[] amounts = {100_000, 10_000, 1_000, 100, 10, 1};
 
         for (long amount : amounts) {
-            if (isInside(mouseX, mouseY, X, y, BUTTON_WIDTH, BUTTON_HEIGHT)) {
+            if (isInside(mouseX, mouseY, MINUS_X, y, BUTTON_WIDTH, BUTTON_HEIGHT)) {
                 decreaseStepEntry(amount);
                 return true;
             }
 
-            if (isInside(mouseX, mouseY, X + 120, y, BUTTON_WIDTH, BUTTON_HEIGHT)) {
+            if (isInside(mouseX, mouseY, PLUS_X, y, BUTTON_WIDTH, BUTTON_HEIGHT)) {
                 increaseStepEntry(amount);
                 return true;
             }
 
-            y += 22;
+            y += ROW_GAP;
         }
 
-        y += 6;
-
-        if (isInside(mouseX, mouseY, X, y, 100, BUTTON_HEIGHT)) {
+        if (isInside(mouseX, mouseY, X, addStepsButtonY, 55, BUTTON_HEIGHT)) {
             if (stepEntry > 0) {
+                lastAddedSteps = stepEntry;
                 profile.addSteps(stepEntry);
                 GlobalCreditProfileManager.saveProfile();
                 stepEntry = 0;
@@ -141,8 +151,18 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
             return true;
         }
 
-        if (isInside(mouseX, mouseY, X + 120, y, 100, BUTTON_HEIGHT)) {
+        if (isInside(mouseX, mouseY, OPEN_SHOP_X, openShopButtonY, 70, BUTTON_HEIGHT)) {
             this.minecraft.setScreenAndShow(new Step2CraftShopScreen(profile));
+            return true;
+        }
+
+        if (isInside(mouseX, mouseY, X, undoButtonY, 100, BUTTON_HEIGHT)) {
+            if (lastAddedSteps > 0) {
+                profile.undoSteps(lastAddedSteps);
+                GlobalCreditProfileManager.saveProfile();
+                lastAddedSteps = 0;
+            }
+
             return true;
         }
 
