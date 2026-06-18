@@ -1,15 +1,23 @@
 package com.step2craft.profile;
 
+import com.step2craft.shop.ShopCategory;
+
+import java.util.HashSet;
+import java.util.Set;
+
 public class GlobalCreditProfile {
 
     private long totalCredits;
     private long lifetimeSteps;
     private MilestoneTier currentTier;
+    private Set<String> unlockedShopCategories;
 
     public GlobalCreditProfile() {
         this.totalCredits = 0;
         this.lifetimeSteps = 0;
         this.currentTier = MilestoneTier.STONE;
+        this.unlockedShopCategories = new HashSet<>();
+        unlockShopCategory(ShopCategory.STONE);
     }
 
     public long getTotalCredits() {
@@ -29,6 +37,32 @@ public class GlobalCreditProfile {
         return currentTier;
     }
 
+    public Set<String> getUnlockedShopCategories() {
+
+        if (unlockedShopCategories == null) {
+            unlockedShopCategories = new HashSet<>();
+        }
+
+        return unlockedShopCategories;
+    }
+
+    public boolean hasShopCategory(ShopCategory category) {
+        return getUnlockedShopCategories().contains(category.getId());
+    }
+
+    public void unlockShopCategory(ShopCategory category) {
+
+        if (category == null) {
+            return;
+        }
+
+        boolean added = getUnlockedShopCategories().add(category.getId());
+
+        if (added) {
+            System.out.println("[Step2Craft] Shop category unlocked: " + category.getId());
+        }
+    }
+
     public void addSteps(long stepsToAdd) {
 
         if (stepsToAdd <= 0) {
@@ -37,6 +71,7 @@ public class GlobalCreditProfile {
 
         lifetimeSteps += stepsToAdd;
         updateCurrentTier();
+        updateUnlockedShopCategories();
     }
 
     private void updateCurrentTier() {
@@ -54,6 +89,29 @@ public class GlobalCreditProfile {
             );
 
             currentTier = newTier;
+        }
+    }
+
+    private void updateUnlockedShopCategories() {
+
+        MilestoneTier tier = getCurrentTier();
+
+        unlockShopCategory(ShopCategory.STONE);
+
+        if (tier.ordinal() >= MilestoneTier.IRON.ordinal()) {
+            unlockShopCategory(ShopCategory.IRON);
+        }
+
+        if (tier.ordinal() >= MilestoneTier.DIAMOND.ordinal()) {
+            unlockShopCategory(ShopCategory.DIAMOND);
+        }
+
+        if (tier.ordinal() >= MilestoneTier.NETHERITE.ordinal()) {
+            unlockShopCategory(ShopCategory.NETHERITE);
+        }
+
+        if (tier.ordinal() >= MilestoneTier.ENDER.ordinal()) {
+            unlockShopCategory(ShopCategory.ENDER);
         }
     }
 }

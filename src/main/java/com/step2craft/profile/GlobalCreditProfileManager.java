@@ -12,6 +12,8 @@ public class GlobalCreditProfileManager {
             System.out.println("[Step2Craft] Profile loaded.");
             System.out.println("[Step2Craft] Total Credits: " + profile.getTotalCredits());
             System.out.println("[Step2Craft] Lifetime Steps: " + profile.getLifetimeSteps());
+            System.out.println("[Step2Craft] Current Tier: " + profile.getCurrentTier());
+            System.out.println("[Step2Craft] Unlocked Shop Categories: " + profile.getUnlockedShopCategories());
         }
 
         return profile;

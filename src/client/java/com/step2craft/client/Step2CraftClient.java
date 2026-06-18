@@ -60,5 +60,7 @@ public class Step2CraftClient implements ClientModInitializer {
 		System.out.println("[Step2Craft] Temporary step test applied.");
 		System.out.println("[Step2Craft] Lifetime Steps: " + profile.getLifetimeSteps());
 		System.out.println("[Step2Craft] Current Tier: " + profile.getCurrentTier());
+		System.out.println("[Step2Craft] Unlocked Shop Categories:");
+		System.out.println(profile.getUnlockedShopCategories());
 	}
 }
