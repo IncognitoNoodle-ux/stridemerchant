@@ -1,6 +1,7 @@
 package com.step2craft.client;
 
 import com.step2craft.profile.GlobalCreditProfile;
+import com.step2craft.profile.GlobalCreditProfileManager;
 import com.step2craft.shop.UnlockDefinition;
 import com.step2craft.shop.UnlockRegistry;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -19,7 +20,7 @@ public class Step2CraftShopScreen extends Screen {
 
     private final GlobalCreditProfile profile;
     private List<UnlockDefinition> availableUnlocks;
-    private String feedbackMessage = "Click an available item to purchase it.";
+    private String feedbackMessage = "Click an item to buy it. Items can be bought repeatedly.";
 
     public Step2CraftShopScreen(GlobalCreditProfile profile) {
         super(Component.literal("Step2Craft Shop"));
@@ -52,19 +53,16 @@ public class Step2CraftShopScreen extends Screen {
         y += 22;
 
         if (availableUnlocks.isEmpty()) {
-            graphics.text(this.font, Component.literal("No available unlocks."), x, y, 0xFFAAAAAA, false);
+            graphics.text(this.font, Component.literal("No available shop items."), x, y, 0xFFAAAAAA, false);
             return;
         }
 
         for (UnlockDefinition unlock : availableUnlocks) {
-            boolean owned = profile.hasUnlock(unlock.getId());
             boolean affordable = profile.canAfford(unlock.getCost());
 
             int rowColor;
 
-            if (owned) {
-                rowColor = 0xFF55FF55;
-            } else if (affordable) {
+            if (affordable) {
                 rowColor = 0xFFFFFFFF;
             } else {
                 rowColor = 0xFF777777;
@@ -79,10 +77,8 @@ public class Step2CraftShopScreen extends Screen {
 
             String statusText;
 
-            if (owned) {
-                statusText = "Owned";
-            } else if (affordable) {
-                statusText = "Click to purchase";
+            if (affordable) {
+                statusText = "Click to buy";
             } else {
                 statusText = "Not enough credits";
             }
@@ -127,7 +123,7 @@ public class Step2CraftShopScreen extends Screen {
                             mouseY <= y + ROW_HEIGHT;
 
             if (insideRow) {
-                handlePurchaseAttempt(unlock);
+                handleBuyAttempt(unlock);
                 return true;
             }
 
@@ -137,9 +133,9 @@ public class Step2CraftShopScreen extends Screen {
         return super.mouseClicked(event, doubleClick);
     }
 
-    private void handlePurchaseAttempt(UnlockDefinition unlock) {
-        if (profile.hasUnlock(unlock.getId())) {
-            feedbackMessage = unlock.getDisplayName() + " is already owned.";
+    private void handleBuyAttempt(UnlockDefinition unlock) {
+        if (!profile.hasShopCategory(unlock.getCategory())) {
+            feedbackMessage = unlock.getDisplayName() + " is not unlocked yet.";
             refreshAvailableUnlocks();
             return;
         }
@@ -150,14 +146,40 @@ public class Step2CraftShopScreen extends Screen {
             return;
         }
 
-        boolean purchased = UnlockRegistry.purchaseAvailableUnlock(profile, unlock.getId());
-
-        if (purchased) {
-            feedbackMessage = "Purchased " + unlock.getDisplayName() + "!";
-        } else {
-            feedbackMessage = "Could not purchase " + unlock.getDisplayName() + ".";
+        if (this.minecraft == null || this.minecraft.player == null) {
+            feedbackMessage = "Could not buy " + unlock.getDisplayName() + ".";
+            refreshAvailableUnlocks();
+            return;
         }
 
+        ItemStack stackToDeliver = createIconStack(unlock);
+
+        if (stackToDeliver.isEmpty() || stackToDeliver.is(net.minecraft.world.item.Items.BARRIER)) {
+            feedbackMessage = "Could not find item for " + unlock.getDisplayName() + ".";
+            refreshAvailableUnlocks();
+            return;
+        }
+
+        boolean added = this.minecraft.player.getInventory().add(stackToDeliver.copy());
+
+        if (!added) {
+            feedbackMessage = "Inventory full. Make space, then buy " + unlock.getDisplayName() + ".";
+            refreshAvailableUnlocks();
+            return;
+        }
+
+        boolean spent = profile.spendCredits(unlock.getCost());
+
+        if (!spent) {
+            feedbackMessage = "Could not spend credits for " + unlock.getDisplayName() + ".";
+            refreshAvailableUnlocks();
+            return;
+        }
+
+        profile.addUnlock(unlock.getId());
+        GlobalCreditProfileManager.saveProfile();
+
+        feedbackMessage = "Bought " + unlock.getDisplayName() + "!";
         refreshAvailableUnlocks();
     }
 
