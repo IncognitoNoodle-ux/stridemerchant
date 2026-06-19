@@ -18,9 +18,15 @@ public class Step2CraftShopScreen extends Screen {
     private static final int ROW_HEIGHT = 34;
     private static final int ROW_WIDTH = 300;
 
+    private static final int CLOSE_BUTTON_SIZE = 18;
+    private static final int CLOSE_BUTTON_MARGIN = 12;
+
     private final GlobalCreditProfile profile;
     private List<UnlockDefinition> availableUnlocks;
     private String feedbackMessage = "Click an item to buy it. Items can be bought repeatedly.";
+
+    private int closeButtonX;
+    private int closeButtonY;
 
     public Step2CraftShopScreen(GlobalCreditProfile profile) {
         super(Component.literal("Step2Craft Shop"));
@@ -35,6 +41,8 @@ public class Step2CraftShopScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
+
+        updateCloseButtonLayout();
 
         int x = SHOP_X;
         int y = SHOP_Y;
@@ -54,6 +62,7 @@ public class Step2CraftShopScreen extends Screen {
 
         if (availableUnlocks.isEmpty()) {
             graphics.text(this.font, Component.literal("No available shop items."), x, y, 0xFFAAAAAA, false);
+            drawCloseButton(graphics, mouseX, mouseY);
             return;
         }
 
@@ -87,6 +96,20 @@ public class Step2CraftShopScreen extends Screen {
 
             y += ROW_HEIGHT;
         }
+
+        drawCloseButton(graphics, mouseX, mouseY);
+    }
+
+    private void updateCloseButtonLayout() {
+        closeButtonX = this.width - CLOSE_BUTTON_MARGIN - CLOSE_BUTTON_SIZE;
+        closeButtonY = CLOSE_BUTTON_MARGIN;
+    }
+
+    private void drawCloseButton(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        boolean hovered = isInside(mouseX, mouseY, closeButtonX, closeButtonY, CLOSE_BUTTON_SIZE, CLOSE_BUTTON_SIZE);
+        int color = hovered ? 0xFFFF5555 : 0xFFFFFFFF;
+
+        graphics.text(this.font, Component.literal("[X]"), closeButtonX, closeButtonY, color, false);
     }
 
     private ItemStack createIconStack(UnlockDefinition unlock) {
@@ -112,6 +135,13 @@ public class Step2CraftShopScreen extends Screen {
         double mouseX = event.x();
         double mouseY = event.y();
 
+        updateCloseButtonLayout();
+
+        if (isInside(mouseX, mouseY, closeButtonX, closeButtonY, CLOSE_BUTTON_SIZE, CLOSE_BUTTON_SIZE)) {
+            returnToStorefront();
+            return true;
+        }
+
         int x = SHOP_X;
         int y = SHOP_Y + 80;
 
@@ -131,6 +161,22 @@ public class Step2CraftShopScreen extends Screen {
         }
 
         return super.mouseClicked(event, doubleClick);
+    }
+
+    @Override
+    public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+        if (event.key() == 256) {
+            returnToStorefront();
+            return true;
+        }
+
+        return super.keyPressed(event);
+    }
+
+    private void returnToStorefront() {
+        if (this.minecraft != null) {
+            this.minecraft.setScreenAndShow(new Step2CraftShopCounterScreen(profile));
+        }
     }
 
     private void handleBuyAttempt(UnlockDefinition unlock) {
@@ -181,6 +227,13 @@ public class Step2CraftShopScreen extends Screen {
 
         feedbackMessage = "Bought " + unlock.getDisplayName() + "!";
         refreshAvailableUnlocks();
+    }
+
+    private boolean isInside(double mouseX, double mouseY, int x, int y, int width, int height) {
+        return mouseX >= x &&
+                mouseX <= x + width &&
+                mouseY >= y &&
+                mouseY <= y + height;
     }
 
     @Override

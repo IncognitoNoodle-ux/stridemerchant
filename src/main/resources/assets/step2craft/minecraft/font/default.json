@@ -1,0 +1,11 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "step2craft:font/medieval",
+      "ascent": 8,
+      "height": 10,
+      "chars": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789:.'\"/\\|[](){}<>-+_=!? "
+    }
+  ]
+}

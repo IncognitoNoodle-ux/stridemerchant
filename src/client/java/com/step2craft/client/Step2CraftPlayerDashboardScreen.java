@@ -37,6 +37,11 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
     private int pageY;
     private int pageWidth;
 
+    private int closeButtonX;
+    private int closeButtonY;
+    private int closeButtonWidth;
+    private int closeButtonHeight;
+
     private float textScale;
 
     private int rowGap;
@@ -96,6 +101,7 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
         if (progress > 0.15F) {
             drawLeftPage(graphics);
             drawRightPage(graphics);
+            drawCloseButton(graphics, mouseX, mouseY);
         }
     }
 
@@ -157,6 +163,13 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
 
         undoButtonY = y;
         drawCenteredText(graphics, "[ Undo Last Entry ]", x + pageWidth / 2, y, 0xFFB05A00);
+    }
+
+    private void drawCloseButton(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        boolean hovered = isInside(mouseX, mouseY, closeButtonX, closeButtonY, closeButtonWidth, closeButtonHeight);
+        int color = hovered ? 0xFFB00000 : 0xFF5A1A1A;
+
+        drawText(graphics, "[X]", closeButtonX, closeButtonY, color);
     }
 
     private void drawInputBox(GuiGraphicsExtractor graphics) {
@@ -221,6 +234,11 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
         inputBoxWidth = Math.max((int) (pageWidth * 0.70F), 80);
         inputBoxHeight = buttonHeight;
         inputBoxX = rightPageX + pageWidth / 2 - inputBoxWidth / 2;
+
+        closeButtonWidth = Math.max((int) (16 * textScale), 12);
+        closeButtonHeight = Math.max((int) (16 * textScale), 12);
+        closeButtonX = rightPageX + pageWidth - closeButtonWidth + (int) (32 * textScale);
+        closeButtonY = pageY - (int) (10 * textScale);
     }
 
     @Override
@@ -233,6 +251,11 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
 
         double mouseX = event.x();
         double mouseY = event.y();
+
+        if (isInside(mouseX, mouseY, closeButtonX, closeButtonY, closeButtonWidth, closeButtonHeight)) {
+            returnToStorefront();
+            return true;
+        }
 
         inputFocused = isInside(mouseX, mouseY, inputBoxX, inputBoxY, inputBoxWidth, inputBoxHeight);
 
@@ -294,6 +317,11 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
 
     @Override
     public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+        if (event.key() == 256) {
+            returnToStorefront();
+            return true;
+        }
+
         if (!inputFocused) {
             return super.keyPressed(event);
         }
@@ -321,6 +349,12 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
         }
 
         return super.keyPressed(event);
+    }
+
+    private void returnToStorefront() {
+        if (this.minecraft != null) {
+            this.minecraft.setScreenAndShow(new Step2CraftShopCounterScreen(profile));
+        }
     }
 
     private boolean isInside(double mouseX, double mouseY, int x, int y, int width, int height) {
