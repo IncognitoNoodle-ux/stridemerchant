@@ -7,6 +7,9 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
+import java.text.NumberFormat;
+import java.util.Locale;
+
 public class Step2CraftShopCounterScreen extends Screen {
 
     private static final Identifier STOREFRONT_TEXTURE =
@@ -25,16 +28,6 @@ public class Step2CraftShopCounterScreen extends Screen {
     private int imageWidth;
     private int imageHeight;
 
-    private int librarianX;
-    private int librarianY;
-    private int librarianWidth;
-    private int librarianHeight;
-
-    private int bookX;
-    private int bookY;
-    private int bookWidth;
-    private int bookHeight;
-
     public Step2CraftShopCounterScreen(GlobalCreditProfile profile) {
         super(Component.literal("Step2Craft Storefront"));
         this.profile = profile;
@@ -46,9 +39,6 @@ public class Step2CraftShopCounterScreen extends Screen {
 
         updateLayout();
 
-        // =========================
-        // BACKGROUND STOREFRONT
-        // =========================
         graphics.blit(
                 RenderPipelines.GUI_TEXTURED,
                 STOREFRONT_TEXTURE,
@@ -64,16 +54,10 @@ public class Step2CraftShopCounterScreen extends Screen {
                 STOREFRONT_TEXTURE_HEIGHT
         );
 
-        // =========================
-        // PLAQUES
-        // =========================
         drawPlates(graphics);
         drawPlaqueText(graphics);
     }
 
-    // =========================================================
-    // PLAQUE BACKGROUND RENDERING
-    // =========================================================
     private void drawPlates(GuiGraphicsExtractor graphics) {
 
         int plaqueWidth = (int) (imageWidth * 0.24F);
@@ -84,42 +68,17 @@ public class Step2CraftShopCounterScreen extends Screen {
 
         int y = imageY + (int) (imageHeight * 0.02F);
 
-        // LEFT PLAQUE (Tier)
-        graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
-                PLAQUE_TEXTURE,
-                leftX,
-                y,
-                0.0F,
-                0.0F,
-                plaqueWidth,
-                plaqueHeight,
-                1,
-                1,
-                1,
-                1
-        );
+        graphics.blit(RenderPipelines.GUI_TEXTURED, PLAQUE_TEXTURE,
+                leftX, y, 0.0F, 0.0F,
+                plaqueWidth, plaqueHeight,
+                1, 1, 1, 1);
 
-        // RIGHT PLAQUE (Credits)
-        graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
-                PLAQUE_TEXTURE,
-                rightX,
-                y,
-                0.0F,
-                0.0F,
-                plaqueWidth,
-                plaqueHeight,
-                1,
-                1,
-                1,
-                1
-        );
+        graphics.blit(RenderPipelines.GUI_TEXTURED, PLAQUE_TEXTURE,
+                rightX, y, 0.0F, 0.0F,
+                plaqueWidth, plaqueHeight,
+                1, 1, 1, 1);
     }
 
-    // =========================================================
-    // PLAQUE TEXT OVERLAY
-    // =========================================================
     private void drawPlaqueText(GuiGraphicsExtractor graphics) {
 
         int plaqueWidth = (int) (imageWidth * 0.24F);
@@ -129,66 +88,61 @@ public class Step2CraftShopCounterScreen extends Screen {
         int rightX = imageX + imageWidth - plaqueWidth - (int) (imageWidth * 0.06F);
 
         int y = imageY + (int) (imageHeight * 0.02F);
-        int centerY = y + (plaqueHeight / 2) - 4;
+        int centerY = y + (plaqueHeight / 2) - 6;
 
-        int tierColor = 0xFF3B2A1A;
-        int creditColor = 0xFF3B2A1A;
+        int headerY = imageY + (int)(imageHeight * 0.08F);
 
-        int headerColor = 0xFFE6C56A;
-        int headerY = imageY + (int)(imageHeight * 0.035F) + (int)(imageHeight * 0.045F);
-
-        graphics.text(
-                this.font,
+        // HEADERS (RESTORED STABLE)
+        graphics.text(this.font,
                 Component.literal("Store Tier"),
                 leftX + (plaqueWidth / 2) - (this.font.width("Store Tier") / 2),
                 headerY,
-                headerColor,
-                false
-        );
+                0xFFE6C56A,
+                false);
 
-        graphics.text(
-                this.font,
-                Component.literal("Available Credit"),
-                rightX + (plaqueWidth / 2) - (this.font.width("Available Credit") / 2),
+        graphics.text(this.font,
+                Component.literal("Available Credits"),
+                rightX + (plaqueWidth / 2) - (this.font.width("Available Credits") / 2),
                 headerY,
-                headerColor,
-                false
-        );
+                0xFFE6C56A,
+                false);
 
-        // LEFT → TIER
-        String tier = profile.getCurrentTier().name();
-        int tierWidth = this.font.width(tier);
+        // TIER (NO JEWEL YET)
+        String rawTier = profile.getCurrentTier().name();
+        String tierText = formatTierName(rawTier);
 
-        int tierX = leftX + (plaqueWidth / 2) - (tierWidth / 2);
+        int tierX = leftX + (plaqueWidth / 2) - (this.font.width(tierText) / 2);
 
-        graphics.text(
-                this.font,
-                Component.literal(tier),
+        graphics.text(this.font,
+                Component.literal(tierText),
                 tierX,
                 centerY,
-                tierColor,
-                false
-        );
+                0xFF3B2A1A,
+                false);
 
-        // RIGHT → CREDITS
-        String credits = String.valueOf(profile.getTotalCredits());
-        int creditsWidth = this.font.width(credits);
+        // CREDITS (RESTORED)
+        String creditText = formatCredits(profile.getTotalCredits());
 
-        int creditsX = rightX + (plaqueWidth / 2) - (creditsWidth / 2);
+        int creditsX = rightX + (plaqueWidth / 2) - (this.font.width(creditText) / 2);
 
-        graphics.text(
-                this.font,
-                Component.literal(credits),
+        graphics.text(this.font,
+                Component.literal(creditText),
                 creditsX,
                 centerY,
-                creditColor,
-                false
-        );
+                0xFF3B2A1A,
+                false);
     }
 
-    // =========================================================
-    // LAYOUT
-    // =========================================================
+    private String formatTierName(String raw) {
+        String clean = raw.toLowerCase(Locale.ROOT);
+        String cap = Character.toUpperCase(clean.charAt(0)) + clean.substring(1);
+        return cap + " Tier";
+    }
+
+    private String formatCredits(long credits) {
+        return NumberFormat.getInstance(Locale.US).format(credits) + " CR";
+    }
+
     private void updateLayout() {
 
         float textureAspect = STOREFRONT_TEXTURE_WIDTH / (float) STOREFRONT_TEXTURE_HEIGHT;
@@ -204,60 +158,6 @@ public class Step2CraftShopCounterScreen extends Screen {
 
         imageX = (this.width - imageWidth) / 2;
         imageY = (this.height - imageHeight) / 2;
-
-        int oldLibrarianX = imageX + (int) (imageWidth * 0.08F);
-        int oldLibrarianY = imageY + (int) (imageHeight * 0.34F);
-        int oldLibrarianWidth = (int) (imageWidth * 0.28F);
-        int oldLibrarianHeight = (int) (imageHeight * 0.42F);
-
-        librarianX = oldLibrarianX + oldLibrarianWidth / 2 - (int) (imageWidth * 0.045F);
-        librarianY = oldLibrarianY;
-        librarianWidth = oldLibrarianWidth / 2;
-        librarianHeight = oldLibrarianHeight / 2;
-
-        int oldBookX = imageX + (int) (imageWidth * 0.63F);
-        int oldBookY = imageY + (int) (imageHeight * 0.38F);
-        int oldBookWidth = (int) (imageWidth * 0.27F);
-        int oldBookHeight = (int) (imageHeight * 0.34F);
-
-        bookX = oldBookX + oldBookWidth / 2 - (int) (imageWidth * 0.030F);
-        bookY = oldBookY + (int) (imageHeight * 0.020F);
-        bookWidth = oldBookWidth / 2;
-        bookHeight = oldBookHeight / 2;
-    }
-
-    // =========================================================
-    // INPUT (unchanged)
-    // =========================================================
-    @Override
-    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() != 0) {
-            return super.mouseClicked(event, doubleClick);
-        }
-
-        updateLayout();
-
-        double mouseX = event.x();
-        double mouseY = event.y();
-
-        if (isInside(mouseX, mouseY, bookX, bookY, bookWidth, bookHeight)) {
-            this.minecraft.setScreenAndShow(new Step2CraftPlayerDashboardScreen(profile));
-            return true;
-        }
-
-        if (isInside(mouseX, mouseY, librarianX, librarianY, librarianWidth, librarianHeight)) {
-            this.minecraft.setScreenAndShow(new Step2CraftShopScreen(profile));
-            return true;
-        }
-
-        return super.mouseClicked(event, doubleClick);
-    }
-
-    private boolean isInside(double mouseX, double mouseY, int x, int y, int width, int height) {
-        return mouseX >= x &&
-                mouseX <= x + width &&
-                mouseY >= y &&
-                mouseY <= y + height;
     }
 
     @Override
