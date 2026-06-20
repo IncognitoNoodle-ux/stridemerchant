@@ -17,11 +17,17 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
     private static final Identifier STOREFRONT_TEXTURE =
             Identifier.parse("step2craft:textures/gui/step2craft_storefront.png");
 
+    private static final Identifier ENTRY_FIELD_TEXTURE =
+            Identifier.parse("step2craft:textures/gui/step2craft_entry_field.png");
+
     private static final int BOOK_TEXTURE_WIDTH = 512;
     private static final int BOOK_TEXTURE_HEIGHT = 512;
 
     private static final int STOREFRONT_TEXTURE_WIDTH = 1536;
     private static final int STOREFRONT_TEXTURE_HEIGHT = 1024;
+
+    private static final int ENTRY_FIELD_TEXTURE_WIDTH = 1536;
+    private static final int ENTRY_FIELD_TEXTURE_HEIGHT = 1024;
 
     private static final long MAX_STEP_ENTRY = 999_999;
 
@@ -236,7 +242,7 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
 
         inputBoxY = y;
         drawInputBox(graphics);
-        y += rowGap + (int) (10 * textScale);
+        y += inputBoxHeight + (int) (8 * textScale);
 
         addStepsButtonY = y;
         drawCenteredText(graphics, Component.translatable("gui.step2craft.journal.add_steps"), x + pageWidth / 2, y, 0xFF087A19);
@@ -263,13 +269,37 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
     }
 
     private void drawInputBox(GuiGraphicsExtractor graphics) {
+        graphics.blit(
+                RenderPipelines.GUI_TEXTURED,
+                ENTRY_FIELD_TEXTURE,
+                inputBoxX,
+                inputBoxY,
+                0.0F,
+                0.0F,
+                inputBoxWidth,
+                inputBoxHeight,
+                ENTRY_FIELD_TEXTURE_WIDTH,
+                ENTRY_FIELD_TEXTURE_HEIGHT,
+                ENTRY_FIELD_TEXTURE_WIDTH,
+                ENTRY_FIELD_TEXTURE_HEIGHT
+        );
+
         String displayText = stepEntryText;
 
         if (inputFocused && (System.currentTimeMillis() / 500L) % 2L == 0L) {
-            displayText += "_";
+            displayText += "|";
         }
 
-        drawCenteredText(graphics, Component.literal("[ " + displayText + " ]"), inputBoxX + inputBoxWidth / 2, inputBoxY, 0xFF2A1A0A);
+        int textPaddingX = Math.max((int) (14 * textScale), 8);
+        int textY = inputBoxY + (inputBoxHeight / 2) - (int) (5 * textScale);
+
+        drawText(
+                graphics,
+                Component.literal(displayText),
+                inputBoxX + textPaddingX,
+                textY,
+                0xFF2A1A0A
+        );
     }
 
     private void drawStatLine(GuiGraphicsExtractor graphics, Component label, Component value, int x, int y, int valueColor) {
@@ -323,8 +353,8 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
 
         buttonHeight = Math.max((int) (18 * textScale), 14);
 
-        inputBoxWidth = Math.max((int) (pageWidth * 0.70F), 80);
-        inputBoxHeight = buttonHeight;
+        inputBoxWidth = Math.max((int) (pageWidth * 0.82F), 96);
+        inputBoxHeight = Math.max((int) (32 * textScale), 48);
         inputBoxX = rightPageX + pageWidth / 2 - inputBoxWidth / 2;
 
         closeButtonWidth = Math.max((int) (16 * textScale), 12);
