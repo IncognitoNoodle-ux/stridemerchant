@@ -345,7 +345,7 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
         pageY = bookY + (int) (bookHeight * 0.10F);
 
         textScale = bookHeight / 387.0F;
-        textScale = Math.max(0.72F, Math.min(1.0F, textScale));
+        textScale = Math.max(1F, Math.min(1.10F, textScale));
 
         rowGap = Math.max((int) (24 * textScale), 16);
         statGap = Math.max((int) (28 * textScale), 18);
