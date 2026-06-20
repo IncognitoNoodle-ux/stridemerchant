@@ -1,4 +1,5 @@
 {
-  "key.categories.step2craft": "Step2Craft",
-  "key.step2craft.test": "Step2Craft Test Key"
+  "gui.step2craft.storefront.tip": "Tip: Click the Merchant or the Journal",
+  "gui.step2craft.storefront.open_shop": "Open Shop",
+  "gui.step2craft.storefront.open_journal": "Open Journal"
 }

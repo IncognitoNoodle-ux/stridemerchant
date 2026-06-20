@@ -170,14 +170,14 @@ public class Step2CraftShopCounterScreen extends Screen {
     }
 
     private void drawTipText(GuiGraphicsExtractor graphics) {
-        String tipText = "Tip: Click the Merchant or the Journal";
+        Component tipText = Component.translatable("gui.step2craft.storefront.tip");
 
         int x = imageX + (int) (imageWidth * 0.06F);
         int y = imageY + (int) (imageHeight * 0.90F);
 
         graphics.text(
                 this.font,
-                Component.literal(tipText),
+                tipText,
                 x,
                 y,
                 0xFFE6C56A,
@@ -186,12 +186,12 @@ public class Step2CraftShopCounterScreen extends Screen {
     }
 
     private void drawHoverText(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        String hoverText = null;
+        Component hoverText = null;
 
         if (isOverLibrarian(mouseX, mouseY)) {
-            hoverText = "Open Shop";
+            hoverText = Component.translatable("gui.step2craft.storefront.open_shop");
         } else if (isOverJournal(mouseX, mouseY)) {
-            hoverText = "Open Journal";
+            hoverText = Component.translatable("gui.step2craft.storefront.open_journal");
         }
 
         if (hoverText == null) {
@@ -212,7 +212,7 @@ public class Step2CraftShopCounterScreen extends Screen {
 
         graphics.text(
                 this.font,
-                Component.literal(hoverText),
+                hoverText,
                 x,
                 y,
                 0xFFFFFFFF,
