@@ -35,6 +35,8 @@ public class Step2CraftShopScreen extends Screen {
     private int imageWidth;
     private int imageHeight;
 
+    private int scrollOffset = 0;
+
     public Step2CraftShopScreen(GlobalCreditProfile profile) {
         super(Component.literal("Step2Craft Shop"));
         this.profile = profile;
@@ -43,6 +45,7 @@ public class Step2CraftShopScreen extends Screen {
 
     private void refreshAvailableUnlocks() {
         this.availableUnlocks = UnlockRegistry.getAvailableFor(profile);
+        clampScrollOffset();
     }
 
     @Override
@@ -50,6 +53,7 @@ public class Step2CraftShopScreen extends Screen {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
 
         updateLayout();
+        clampScrollOffset();
 
         graphics.blit(
                 RenderPipelines.GUI_TEXTURED,
@@ -129,11 +133,16 @@ public class Step2CraftShopScreen extends Screen {
         }
 
         int bottomLimit = getListBottomY();
+        int visibleRows = getVisibleRowCount();
 
-        for (UnlockDefinition unlock : availableUnlocks) {
-            if (y + ROW_HEIGHT > bottomLimit) {
+        for (int visibleIndex = 0; visibleIndex < visibleRows; visibleIndex++) {
+            int itemIndex = scrollOffset + visibleIndex;
+
+            if (itemIndex >= availableUnlocks.size()) {
                 break;
             }
+
+            UnlockDefinition unlock = availableUnlocks.get(itemIndex);
 
             boolean hovered = isInside(mouseX, mouseY, x, y, getRowHitboxWidth(), ROW_HEIGHT);
 
@@ -161,6 +170,10 @@ public class Step2CraftShopScreen extends Screen {
             graphics.text(this.font, Component.literal(String.valueOf(unlock.getCost())), getCostColumnX(), y + 1, rowColor, false);
 
             y += ROW_HEIGHT;
+
+            if (y + ROW_HEIGHT > bottomLimit && visibleIndex + 1 < visibleRows) {
+                break;
+            }
         }
 
         if (hoveredUnlock != null) {
@@ -269,6 +282,34 @@ public class Step2CraftShopScreen extends Screen {
         return imageX + (int) (imageWidth * 0.820F);
     }
 
+    private int getVisibleRowCount() {
+        int firstRowY = getListTopY() + 24;
+        int bottomLimit = getListBottomY();
+        return Math.max(0, (bottomLimit - firstRowY) / ROW_HEIGHT);
+    }
+
+    private int getMaxScrollOffset() {
+        int visibleRows = getVisibleRowCount();
+        return Math.max(0, availableUnlocks.size() - visibleRows);
+    }
+
+    private void clampScrollOffset() {
+        if (availableUnlocks == null || availableUnlocks.isEmpty()) {
+            scrollOffset = 0;
+            return;
+        }
+
+        int maxScrollOffset = getMaxScrollOffset();
+
+        if (scrollOffset < 0) {
+            scrollOffset = 0;
+        }
+
+        if (scrollOffset > maxScrollOffset) {
+            scrollOffset = maxScrollOffset;
+        }
+    }
+
     private void updateLayout() {
         float textureAspect = TEX_W / (float) TEX_H;
         float screenAspect = this.width / (float) this.height;
@@ -300,8 +341,37 @@ public class Step2CraftShopScreen extends Screen {
     }
 
     @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        updateLayout();
+
+        if (availableUnlocks.isEmpty()) {
+            return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+        }
+
+        int x = getListX();
+        int y = getListTopY() + 24;
+        int height = getVisibleRowCount() * ROW_HEIGHT;
+
+        if (!isInside(mouseX, mouseY, x, y, getRowHitboxWidth(), height)) {
+            return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+        }
+
+        if (scrollY > 0.0D) {
+            scrollOffset--;
+        } else if (scrollY < 0.0D) {
+            scrollOffset++;
+        } else {
+            return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+        }
+
+        clampScrollOffset();
+        return true;
+    }
+
+    @Override
     public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
         updateLayout();
+        clampScrollOffset();
 
         if (event.button() != 0) {
             return super.mouseClicked(event, doubleClick);
@@ -317,12 +387,16 @@ public class Step2CraftShopScreen extends Screen {
 
         int x = getListX();
         int y = getListTopY() + 24;
-        int bottomLimit = getListBottomY();
+        int visibleRows = getVisibleRowCount();
 
-        for (UnlockDefinition unlock : availableUnlocks) {
-            if (y + ROW_HEIGHT > bottomLimit) {
+        for (int visibleIndex = 0; visibleIndex < visibleRows; visibleIndex++) {
+            int itemIndex = scrollOffset + visibleIndex;
+
+            if (itemIndex >= availableUnlocks.size()) {
                 break;
             }
+
+            UnlockDefinition unlock = availableUnlocks.get(itemIndex);
 
             if (isInside(mouseX, mouseY, x, y, getRowHitboxWidth(), ROW_HEIGHT)) {
                 handleBuyAttempt(unlock);
