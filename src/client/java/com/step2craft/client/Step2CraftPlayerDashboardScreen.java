@@ -72,7 +72,7 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
     private boolean inputFocused;
 
     public Step2CraftPlayerDashboardScreen(GlobalCreditProfile profile) {
-        super(Component.literal("Step2Craft Journal"));
+        super(Component.translatable("gui.step2craft.journal.title"));
         this.profile = profile;
         this.stepEntryText = "";
         this.lastAddedSteps = 0;
@@ -149,16 +149,37 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
         int x = leftPageX;
         int y = pageY;
 
-        drawCenteredText(graphics, "Step2Craft Journal", x + pageWidth / 2, y, 0xFF1A1208);
+        drawCenteredText(graphics, Component.translatable("gui.step2craft.journal.title"), x + pageWidth / 2, y, 0xFF1A1208);
         y += titleGap;
 
-        drawStatLine(graphics, "Lifetime Steps:", String.valueOf(profile.getLifetimeSteps()), x, y, 0xFF123A8A);
+        drawStatLine(
+                graphics,
+                Component.translatable("gui.step2craft.journal.lifetime_steps"),
+                Component.literal(String.valueOf(profile.getLifetimeSteps())),
+                x,
+                y,
+                0xFF123A8A
+        );
         y += statGap;
 
-        drawStatLine(graphics, "Credits:", String.valueOf(profile.getTotalCredits()), x, y, 0xFF9A7800);
+        drawStatLine(
+                graphics,
+                Component.translatable("gui.step2craft.journal.credits"),
+                Component.literal(String.valueOf(profile.getTotalCredits())),
+                x,
+                y,
+                0xFF9A7800
+        );
         y += statGap;
 
-        drawStatLine(graphics, "Current Tier:", String.valueOf(profile.getCurrentTier()), x, y, 0xFF5A3FA3);
+        drawStatLine(
+                graphics,
+                Component.translatable("gui.step2craft.journal.current_tier"),
+                Component.literal(String.valueOf(profile.getCurrentTier())),
+                x,
+                y,
+                0xFF5A3FA3
+        );
         y += statGap;
 
         MilestoneTier nextTier = getNextTier(profile.getCurrentTier());
@@ -166,15 +187,43 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
         if (nextTier != null) {
             long remaining = Math.max(0, nextTier.getRequiredSteps() - profile.getLifetimeSteps());
 
-            drawStatLine(graphics, "Next Tier:", String.valueOf(nextTier), x, y, 0xFF5A3FA3);
+            drawStatLine(
+                    graphics,
+                    Component.translatable("gui.step2craft.journal.next_tier"),
+                    Component.literal(String.valueOf(nextTier)),
+                    x,
+                    y,
+                    0xFF5A3FA3
+            );
             y += statGap;
 
-            drawStatLine(graphics, "Steps Remaining:", String.valueOf(remaining), x, y, 0xFF087A19);
+            drawStatLine(
+                    graphics,
+                    Component.translatable("gui.step2craft.journal.steps_remaining"),
+                    Component.literal(String.valueOf(remaining)),
+                    x,
+                    y,
+                    0xFF087A19
+            );
         } else {
-            drawStatLine(graphics, "Next Tier:", "MAX", x, y, 0xFF5A3FA3);
+            drawStatLine(
+                    graphics,
+                    Component.translatable("gui.step2craft.journal.next_tier"),
+                    Component.translatable("gui.step2craft.journal.max"),
+                    x,
+                    y,
+                    0xFF5A3FA3
+            );
             y += statGap;
 
-            drawStatLine(graphics, "Steps Remaining:", "0", x, y, 0xFF087A19);
+            drawStatLine(
+                    graphics,
+                    Component.translatable("gui.step2craft.journal.steps_remaining"),
+                    Component.literal("0"),
+                    x,
+                    y,
+                    0xFF087A19
+            );
         }
     }
 
@@ -182,7 +231,7 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
         int x = rightPageX;
         int y = pageY;
 
-        drawCenteredText(graphics, "Step Entry", x + pageWidth / 2, y, 0xFF2A1A0A);
+        drawCenteredText(graphics, Component.translatable("gui.step2craft.journal.step_entry"), x + pageWidth / 2, y, 0xFF2A1A0A);
         y += titleGap;
 
         inputBoxY = y;
@@ -190,21 +239,27 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
         y += rowGap + (int) (10 * textScale);
 
         addStepsButtonY = y;
-        drawCenteredText(graphics, "[ Add Steps ]", x + pageWidth / 2, y, 0xFF087A19);
+        drawCenteredText(graphics, Component.translatable("gui.step2craft.journal.add_steps"), x + pageWidth / 2, y, 0xFF087A19);
         y += rowGap + (int) (4 * textScale);
 
-        drawCenteredText(graphics, "Last Added: " + lastAddedSteps, x + pageWidth / 2, y, 0xFF2A1A0A);
+        drawCenteredText(
+                graphics,
+                Component.translatable("gui.step2craft.journal.last_added", lastAddedSteps),
+                x + pageWidth / 2,
+                y,
+                0xFF2A1A0A
+        );
         y += rowGap + (int) (2 * textScale);
 
         undoButtonY = y;
-        drawCenteredText(graphics, "[ Undo Last Entry ]", x + pageWidth / 2, y, 0xFFB05A00);
+        drawCenteredText(graphics, Component.translatable("gui.step2craft.journal.undo_last_entry"), x + pageWidth / 2, y, 0xFFB05A00);
     }
 
     private void drawCloseButton(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         boolean hovered = isInside(mouseX, mouseY, closeButtonX, closeButtonY, closeButtonWidth, closeButtonHeight);
         int color = hovered ? 0xFFB00000 : 0xFF5A1A1A;
 
-        drawText(graphics, "[X]", closeButtonX, closeButtonY, color);
+        drawText(graphics, Component.literal("[X]"), closeButtonX, closeButtonY, color);
     }
 
     private void drawInputBox(GuiGraphicsExtractor graphics) {
@@ -214,10 +269,10 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
             displayText += "_";
         }
 
-        drawCenteredText(graphics, "[ " + displayText + " ]", inputBoxX + inputBoxWidth / 2, inputBoxY, 0xFF2A1A0A);
+        drawCenteredText(graphics, Component.literal("[ " + displayText + " ]"), inputBoxX + inputBoxWidth / 2, inputBoxY, 0xFF2A1A0A);
     }
 
-    private void drawStatLine(GuiGraphicsExtractor graphics, String label, String value, int x, int y, int valueColor) {
+    private void drawStatLine(GuiGraphicsExtractor graphics, Component label, Component value, int x, int y, int valueColor) {
         int labelX = x - 10;
         int valueX = x + pageWidth - 30;
 
@@ -225,16 +280,16 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
         drawText(graphics, value, valueX, y, valueColor);
     }
 
-    private void drawCenteredText(GuiGraphicsExtractor graphics, String text, int centerX, int y, int color) {
+    private void drawCenteredText(GuiGraphicsExtractor graphics, Component text, int centerX, int y, int color) {
         int scaledWidth = (int) (this.font.width(text) * textScale);
         drawText(graphics, text, centerX - scaledWidth / 2, y, color);
     }
 
-    private void drawText(GuiGraphicsExtractor graphics, String text, int x, int y, int color) {
+    private void drawText(GuiGraphicsExtractor graphics, Component text, int x, int y, int color) {
         graphics.pose().pushMatrix();
         graphics.pose().translate(x, y);
         graphics.pose().scale(textScale, textScale);
-        graphics.text(this.font, Component.literal(text), 0, 0, color, false);
+        graphics.text(this.font, text, 0, 0, color, false);
         graphics.pose().popMatrix();
     }
 

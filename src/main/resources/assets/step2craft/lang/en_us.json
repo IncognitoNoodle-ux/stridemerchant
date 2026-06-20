@@ -1,5 +1,17 @@
 {
   "gui.step2craft.storefront.tip": "Tip: Click the Merchant or the Journal",
   "gui.step2craft.storefront.open_shop": "Open Shop",
-  "gui.step2craft.storefront.open_journal": "Open Journal"
+  "gui.step2craft.storefront.open_journal": "Open Journal",
+
+  "gui.step2craft.journal.title": "Step2Craft Journal",
+  "gui.step2craft.journal.lifetime_steps": "Lifetime Steps:",
+  "gui.step2craft.journal.credits": "Credits:",
+  "gui.step2craft.journal.current_tier": "Current Tier:",
+  "gui.step2craft.journal.next_tier": "Next Tier:",
+  "gui.step2craft.journal.steps_remaining": "Steps Remaining:",
+  "gui.step2craft.journal.step_entry": "Step Entry",
+  "gui.step2craft.journal.add_steps": "[ Add Steps ]",
+  "gui.step2craft.journal.last_added": "Last Added: %s",
+  "gui.step2craft.journal.undo_last_entry": "[ Undo Last Entry ]",
+  "gui.step2craft.journal.max": "MAX"
 }

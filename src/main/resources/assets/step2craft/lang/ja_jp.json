@@ -1,5 +1,17 @@
 {
   "gui.step2craft.storefront.tip": "ヒント: 商人またはジャーナルをクリックしてください",
   "gui.step2craft.storefront.open_shop": "ショップを開く",
-  "gui.step2craft.storefront.open_journal": "ジャーナルを開く"
+  "gui.step2craft.storefront.open_journal": "ジャーナルを開く",
+
+  "gui.step2craft.journal.title": "Step2Craft ジャーナル",
+  "gui.step2craft.journal.lifetime_steps": "合計歩数:",
+  "gui.step2craft.journal.credits": "クレジット:",
+  "gui.step2craft.journal.current_tier": "現在のティア:",
+  "gui.step2craft.journal.next_tier": "次のティア:",
+  "gui.step2craft.journal.steps_remaining": "残り歩数:",
+  "gui.step2craft.journal.step_entry": "歩数入力",
+  "gui.step2craft.journal.add_steps": "[ 歩数を追加 ]",
+  "gui.step2craft.journal.last_added": "最後に追加: %s",
+  "gui.step2craft.journal.undo_last_entry": "[ 最後の入力を取り消す ]",
+  "gui.step2craft.journal.max": "MAX"
 }
