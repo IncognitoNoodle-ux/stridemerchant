@@ -93,8 +93,10 @@ public class ShopCatalogLoader {
                 item.addProperty("displayName", definition.getDisplayName());
                 item.addProperty("itemId", definition.getItemId());
                 item.addProperty("cost", definition.getCost());
+                item.addProperty("quantity", definition.getQuantity());
                 item.addProperty("category", definition.getCategory().name());
                 item.addProperty("priceClass", definition.getPriceClass().name());
+                item.addProperty("purchaseType", definition.getPurchaseType().name());
 
                 items.add(item);
             }
@@ -140,10 +142,22 @@ public class ShopCatalogLoader {
             return false;
         }
 
+        if (definition.getCost() < 0) {
+            return false;
+        }
+
+        if (definition.getQuantity() <= 0) {
+            return false;
+        }
+
         if (definition.getCategory() == null) {
             return false;
         }
 
-        return definition.getPriceClass() != null;
+        if (definition.getPriceClass() == null) {
+            return false;
+        }
+
+        return definition.getPurchaseType() != null;
     }
 }
