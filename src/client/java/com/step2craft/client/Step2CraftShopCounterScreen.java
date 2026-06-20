@@ -68,6 +68,7 @@ public class Step2CraftShopCounterScreen extends Screen {
 
         drawPlates(graphics);
         drawText(graphics);
+        drawTipText(graphics);
         drawHoverText(graphics, mouseX, mouseY);
         drawCloseButton(graphics, mouseX, mouseY);
     }
@@ -166,6 +167,22 @@ public class Step2CraftShopCounterScreen extends Screen {
         }
 
         GLFW.glfwSetCursor(client.getWindow().handle(), 0L);
+    }
+
+    private void drawTipText(GuiGraphicsExtractor graphics) {
+        String tipText = "Tip: Click the Merchant or the Journal";
+
+        int x = imageX + (int) (imageWidth * 0.06F);
+        int y = imageY + (int) (imageHeight * 0.90F);
+
+        graphics.text(
+                this.font,
+                Component.literal(tipText),
+                x,
+                y,
+                0xFFE6C56A,
+                true
+        );
     }
 
     private void drawHoverText(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
