@@ -64,6 +64,7 @@ public class Step2CraftShopCounterScreen extends Screen {
 
         drawPlates(graphics);
         drawText(graphics);
+        drawHoverText(graphics, mouseX, mouseY);
         drawCloseButton(graphics, mouseX, mouseY);
     }
 
@@ -121,6 +122,41 @@ public class Step2CraftShopCounterScreen extends Screen {
         if (this.minecraft != null) {
             this.minecraft.setScreenAndShow(new Step2CraftPlayerDashboardScreen(profile));
         }
+    }
+
+    private void drawHoverText(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        String hoverText = null;
+
+        if (isOverLibrarian(mouseX, mouseY)) {
+            hoverText = "Open Shop";
+        } else if (isOverJournal(mouseX, mouseY)) {
+            hoverText = "Open Journal";
+        }
+
+        if (hoverText == null) {
+            return;
+        }
+
+        int textWidth = this.font.width(hoverText);
+        int x = mouseX + 12;
+        int y = mouseY + 12;
+
+        if (x + textWidth > this.width - 8) {
+            x = mouseX - textWidth - 12;
+        }
+
+        if (y + 10 > this.height - 8) {
+            y = mouseY - 12;
+        }
+
+        graphics.text(
+                this.font,
+                Component.literal(hoverText),
+                x,
+                y,
+                0xFFFFFFFF,
+                true
+        );
     }
 
     private void drawCloseButton(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
