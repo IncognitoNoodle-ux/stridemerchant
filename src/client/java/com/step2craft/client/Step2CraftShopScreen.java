@@ -37,6 +37,9 @@ public class Step2CraftShopScreen extends Screen {
 
     private int scrollOffset = 0;
 
+    private boolean draggingScrollbar = false;
+    private int scrollbarDragOffsetY = 0;
+
     public Step2CraftShopScreen(GlobalCreditProfile profile) {
         super(Component.literal("Step2Craft Shop"));
         this.profile = profile;
@@ -183,13 +186,7 @@ public class Step2CraftShopScreen extends Screen {
     }
 
     private void drawScrollbar(GuiGraphicsExtractor graphics) {
-        if (availableUnlocks == null || availableUnlocks.isEmpty()) {
-            return;
-        }
-
-        int maxScrollOffset = getMaxScrollOffset();
-
-        if (maxScrollOffset <= 0) {
+        if (!shouldShowScrollbar()) {
             return;
         }
 
@@ -201,17 +198,19 @@ public class Step2CraftShopScreen extends Screen {
         graphics.fill(trackX, trackY, trackX + trackWidth, trackY + trackHeight, 0x703B2A1A);
         graphics.fill(trackX + 1, trackY + 1, trackX + trackWidth - 1, trackY + trackHeight - 1, 0x40F3E0B8);
 
+        int thumbY = getScrollbarThumbY();
         int thumbHeight = getScrollbarThumbHeight(trackHeight);
-        int travelHeight = trackHeight - thumbHeight;
-
-        int thumbY = trackY;
-
-        if (travelHeight > 0) {
-            thumbY = trackY + (int) ((scrollOffset / (float) maxScrollOffset) * travelHeight);
-        }
 
         graphics.fill(trackX, thumbY, trackX + trackWidth, thumbY + thumbHeight, 0xFF7A4A24);
         graphics.fill(trackX + 1, thumbY + 1, trackX + trackWidth - 1, thumbY + thumbHeight - 1, 0xFFC28A3A);
+    }
+
+    private boolean shouldShowScrollbar() {
+        if (availableUnlocks == null || availableUnlocks.isEmpty()) {
+            return false;
+        }
+
+        return getMaxScrollOffset() > 0;
     }
 
     private int getScrollbarTrackX() {
@@ -241,6 +240,64 @@ public class Step2CraftShopScreen extends Screen {
         int thumbHeight = (int) (trackHeight * visibleRatio);
 
         return Math.max(18, Math.min(trackHeight, thumbHeight));
+    }
+
+    private int getScrollbarThumbY() {
+        int trackY = getScrollbarTrackY();
+        int trackHeight = getScrollbarTrackHeight();
+        int thumbHeight = getScrollbarThumbHeight(trackHeight);
+        int travelHeight = trackHeight - thumbHeight;
+        int maxScrollOffset = getMaxScrollOffset();
+
+        if (travelHeight <= 0 || maxScrollOffset <= 0) {
+            return trackY;
+        }
+
+        return trackY + (int) ((scrollOffset / (float) maxScrollOffset) * travelHeight);
+    }
+
+    private boolean isOverScrollbarThumb(double mouseX, double mouseY) {
+        if (!shouldShowScrollbar()) {
+            return false;
+        }
+
+        int trackX = getScrollbarTrackX();
+        int trackWidth = getScrollbarTrackWidth();
+        int trackHeight = getScrollbarTrackHeight();
+        int thumbY = getScrollbarThumbY();
+        int thumbHeight = getScrollbarThumbHeight(trackHeight);
+
+        return isInside(mouseX, mouseY, trackX - 2, thumbY, trackWidth + 4, thumbHeight);
+    }
+
+    private void updateScrollOffsetFromScrollbarDrag(double mouseY) {
+        int trackY = getScrollbarTrackY();
+        int trackHeight = getScrollbarTrackHeight();
+        int thumbHeight = getScrollbarThumbHeight(trackHeight);
+        int travelHeight = trackHeight - thumbHeight;
+        int maxScrollOffset = getMaxScrollOffset();
+
+        if (travelHeight <= 0 || maxScrollOffset <= 0) {
+            scrollOffset = 0;
+            return;
+        }
+
+        int desiredThumbY = (int) mouseY - scrollbarDragOffsetY;
+        int minThumbY = trackY;
+        int maxThumbY = trackY + travelHeight;
+
+        if (desiredThumbY < minThumbY) {
+            desiredThumbY = minThumbY;
+        }
+
+        if (desiredThumbY > maxThumbY) {
+            desiredThumbY = maxThumbY;
+        }
+
+        float scrollRatio = (desiredThumbY - trackY) / (float) travelHeight;
+        scrollOffset = Math.round(scrollRatio * maxScrollOffset);
+
+        clampScrollOffset();
     }
 
     private void drawUnlockTooltip(GuiGraphicsExtractor graphics, UnlockDefinition unlock, int mouseX, int mouseY) {
@@ -358,6 +415,7 @@ public class Step2CraftShopScreen extends Screen {
     private void clampScrollOffset() {
         if (availableUnlocks == null || availableUnlocks.isEmpty()) {
             scrollOffset = 0;
+            draggingScrollbar = false;
             return;
         }
 
@@ -369,6 +427,10 @@ public class Step2CraftShopScreen extends Screen {
 
         if (scrollOffset > maxScrollOffset) {
             scrollOffset = maxScrollOffset;
+        }
+
+        if (maxScrollOffset <= 0) {
+            draggingScrollbar = false;
         }
     }
 
@@ -414,7 +476,17 @@ public class Step2CraftShopScreen extends Screen {
         int y = getListTopY() + 24;
         int height = getVisibleRowCount() * ROW_HEIGHT;
 
-        if (!isInside(mouseX, mouseY, x, y, getRowHitboxWidth(), height)) {
+        boolean overList = isInside(mouseX, mouseY, x, y, getRowHitboxWidth(), height);
+        boolean overScrollbar = isInside(
+                mouseX,
+                mouseY,
+                getScrollbarTrackX() - 4,
+                getScrollbarTrackY(),
+                getScrollbarTrackWidth() + 8,
+                getScrollbarTrackHeight()
+        );
+
+        if (!overList && !overScrollbar) {
             return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
         }
 
@@ -447,6 +519,12 @@ public class Step2CraftShopScreen extends Screen {
             return true;
         }
 
+        if (isOverScrollbarThumb(mouseX, mouseY)) {
+            draggingScrollbar = true;
+            scrollbarDragOffsetY = (int) mouseY - getScrollbarThumbY();
+            return true;
+        }
+
         int x = getListX();
         int y = getListTopY() + 24;
         int visibleRows = getVisibleRowCount();
@@ -469,6 +547,27 @@ public class Step2CraftShopScreen extends Screen {
         }
 
         return super.mouseClicked(event, doubleClick);
+    }
+
+    @Override
+    public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent event, double dragX, double dragY) {
+        if (draggingScrollbar && event.button() == 0) {
+            updateLayout();
+            updateScrollOffsetFromScrollbarDrag(event.y());
+            return true;
+        }
+
+        return super.mouseDragged(event, dragX, dragY);
+    }
+
+    @Override
+    public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event) {
+        if (event.button() == 0 && draggingScrollbar) {
+            draggingScrollbar = false;
+            return true;
+        }
+
+        return super.mouseReleased(event);
     }
 
     private boolean isOverCloseButton(double mouseX, double mouseY) {
