@@ -12,6 +12,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 import java.text.NumberFormat;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -24,7 +25,6 @@ public class Step2CraftShopScreen extends Screen {
     private static final int TEX_H = 949;
 
     private static final int ROW_HEIGHT = 34;
-    private static final int ROW_WIDTH = 620;
 
     private final GlobalCreditProfile profile;
     private List<UnlockDefinition> availableUnlocks;
@@ -68,13 +68,12 @@ public class Step2CraftShopScreen extends Screen {
 
         drawMerchantIntro(graphics);
         drawStatusText(graphics);
-        drawShopList(graphics);
+        drawShopList(graphics, mouseX, mouseY);
     }
 
     private void drawMerchantIntro(GuiGraphicsExtractor graphics) {
         int titleX = imageX + (int) (imageWidth * 0.130F);
         int titleY = imageY + (int) (imageHeight * 0.110F);
-
 
         graphics.pose().pushMatrix();
         graphics.pose().scale(1.25F);
@@ -114,9 +113,11 @@ public class Step2CraftShopScreen extends Screen {
         graphics.text(this.font, Component.literal(tierText), tierX, tierY, 0xFFFFFFFF, false);
     }
 
-    private void drawShopList(GuiGraphicsExtractor graphics) {
+    private void drawShopList(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         int x = getListX();
         int y = getListTopY();
+
+        UnlockDefinition hoveredUnlock = null;
 
         graphics.text(this.font, Component.literal(feedbackMessage), x, y, 0xFF3B2A1A, false);
 
@@ -134,6 +135,19 @@ public class Step2CraftShopScreen extends Screen {
                 break;
             }
 
+            boolean hovered = isInside(mouseX, mouseY, x, y, getRowHitboxWidth(), ROW_HEIGHT);
+
+            if (hovered) {
+                hoveredUnlock = unlock;
+                graphics.fill(
+                        x - 6,
+                        y - 3,
+                        getRowHighlightRightX(),
+                        y + ROW_HEIGHT - 3,
+                        0x40FFD700
+                );
+            }
+
             boolean affordable = profile.canAfford(unlock.getCost());
             int rowColor = affordable ? 0xFF3B2A1A : 0xFF777777;
 
@@ -143,10 +157,83 @@ public class Step2CraftShopScreen extends Screen {
             graphics.item(iconStack, x, y);
 
             graphics.text(this.font, Component.literal(unlock.getDisplayName()), x + 24, y + 1, rowColor, false);
-            graphics.text(this.font, Component.literal("x" + unlock.getQuantity()), x + 250, y + 1, rowColor, false);
-            graphics.text(this.font, Component.literal(String.valueOf(unlock.getCost())), x + 330, y + 1, rowColor, false);
+            graphics.text(this.font, Component.literal("x" + unlock.getQuantity()), getQuantityColumnX(), y + 1, rowColor, false);
+            graphics.text(this.font, Component.literal(String.valueOf(unlock.getCost())), getCostColumnX(), y + 1, rowColor, false);
 
             y += ROW_HEIGHT;
+        }
+
+        if (hoveredUnlock != null) {
+            drawUnlockTooltip(graphics, hoveredUnlock, mouseX, mouseY);
+        }
+    }
+
+    private void drawUnlockTooltip(GuiGraphicsExtractor graphics, UnlockDefinition unlock, int mouseX, int mouseY) {
+        List<String> lines = new ArrayList<>();
+
+        lines.add(unlock.getDisplayName());
+        lines.add("Cost: " + unlock.getCost() + " Credits");
+        lines.add("Quantity: " + unlock.getQuantity());
+
+        if (unlock.isOneTime()) {
+            lines.add("One-Time Purchase");
+
+            if (profile.hasUnlock(unlock.getId())) {
+                lines.add("Already Owned");
+            } else {
+                lines.add("Not Owned");
+            }
+        } else {
+            lines.add("Repeatable Purchase");
+        }
+
+        if (!profile.canAfford(unlock.getCost())) {
+            lines.add("Not Enough Credits");
+        }
+
+        int tooltipWidth = 0;
+
+        for (String line : lines) {
+            tooltipWidth = Math.max(tooltipWidth, this.font.width(line));
+        }
+
+        int tooltipX = mouseX + 12;
+        int tooltipY = mouseY + 12;
+        int tooltipHeight = lines.size() * 12 + 8;
+
+        int pageRight = getTooltipRightLimitX();
+
+        if (tooltipX + tooltipWidth + 12 > pageRight) {
+            tooltipX = pageRight - tooltipWidth - 12;
+        }
+
+        if (tooltipX < imageX + 8) {
+            tooltipX = imageX + 8;
+        }
+
+        if (tooltipY + tooltipHeight > this.height) {
+            tooltipY = mouseY - tooltipHeight - 8;
+        }
+
+        graphics.fill(
+                tooltipX - 4,
+                tooltipY - 4,
+                tooltipX + tooltipWidth + 8,
+                tooltipY + tooltipHeight,
+                0xE0F3E0B8
+        );
+
+        graphics.fill(tooltipX - 5, tooltipY - 5, tooltipX + tooltipWidth + 9, tooltipY - 4, 0xFF3B2A1A);
+        graphics.fill(tooltipX - 5, tooltipY + tooltipHeight, tooltipX + tooltipWidth + 9, tooltipY + tooltipHeight + 1, 0xFF3B2A1A);
+        graphics.fill(tooltipX - 5, tooltipY - 5, tooltipX - 4, tooltipY + tooltipHeight + 1, 0xFF3B2A1A);
+        graphics.fill(tooltipX + tooltipWidth + 8, tooltipY - 5, tooltipX + tooltipWidth + 9, tooltipY + tooltipHeight + 1, 0xFF3B2A1A);
+
+        int textY = tooltipY;
+
+        for (int i = 0; i < lines.size(); i++) {
+            int color = i == 0 ? 0xFF3B2A1A : 0xFF5A3A22;
+            graphics.text(this.font, Component.literal(lines.get(i)), tooltipX, textY, color, false);
+            textY += 12;
         }
     }
 
@@ -160,6 +247,26 @@ public class Step2CraftShopScreen extends Screen {
 
     private int getListBottomY() {
         return imageY + (int) (imageHeight * 0.860F);
+    }
+
+    private int getQuantityColumnX() {
+        return imageX + (int) (imageWidth * 0.600F);
+    }
+
+    private int getCostColumnX() {
+        return imageX + (int) (imageWidth * 0.735F);
+    }
+
+    private int getRowHighlightRightX() {
+        return imageX + (int) (imageWidth * 0.900F);
+    }
+
+    private int getRowHitboxWidth() {
+        return getRowHighlightRightX() - getListX();
+    }
+
+    private int getTooltipRightLimitX() {
+        return imageX + (int) (imageWidth * 0.820F);
     }
 
     private void updateLayout() {
@@ -217,7 +324,7 @@ public class Step2CraftShopScreen extends Screen {
                 break;
             }
 
-            if (isInside(mouseX, mouseY, x, y, ROW_WIDTH, ROW_HEIGHT)) {
+            if (isInside(mouseX, mouseY, x, y, getRowHitboxWidth(), ROW_HEIGHT)) {
                 handleBuyAttempt(unlock);
                 return true;
             }
