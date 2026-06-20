@@ -14,8 +14,14 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
     private static final Identifier BOOK_TEXTURE =
             Identifier.parse("step2craft:textures/gui/step2craft_book.png");
 
+    private static final Identifier STOREFRONT_TEXTURE =
+            Identifier.parse("step2craft:textures/gui/step2craft_storefront.png");
+
     private static final int BOOK_TEXTURE_WIDTH = 512;
     private static final int BOOK_TEXTURE_HEIGHT = 512;
+
+    private static final int STOREFRONT_TEXTURE_WIDTH = 1536;
+    private static final int STOREFRONT_TEXTURE_HEIGHT = 1024;
 
     private static final long MAX_STEP_ENTRY = 999_999;
 
@@ -26,6 +32,11 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
     private long lastAddedSteps;
 
     private long animationStartTime;
+
+    private int storefrontX;
+    private int storefrontY;
+    private int storefrontWidth;
+    private int storefrontHeight;
 
     private int bookX;
     private int bookY;
@@ -75,6 +86,9 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
 
         updateLayout();
 
+        drawStorefrontBackground(graphics);
+        drawBackgroundDarkening(graphics);
+
         float progress = getOpenAnimationProgress();
         float animationScale = 0.90F + (0.10F * progress);
 
@@ -103,6 +117,27 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
             drawRightPage(graphics);
             drawCloseButton(graphics, mouseX, mouseY);
         }
+    }
+
+    private void drawStorefrontBackground(GuiGraphicsExtractor graphics) {
+        graphics.blit(
+                RenderPipelines.GUI_TEXTURED,
+                STOREFRONT_TEXTURE,
+                storefrontX,
+                storefrontY,
+                0.0F,
+                0.0F,
+                storefrontWidth,
+                storefrontHeight,
+                STOREFRONT_TEXTURE_WIDTH,
+                STOREFRONT_TEXTURE_HEIGHT,
+                STOREFRONT_TEXTURE_WIDTH,
+                STOREFRONT_TEXTURE_HEIGHT
+        );
+    }
+
+    private void drawBackgroundDarkening(GuiGraphicsExtractor graphics) {
+        graphics.fill(0, 0, this.width, this.height, 0x66000000);
     }
 
     private float getOpenAnimationProgress() {
@@ -204,6 +239,8 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
     }
 
     private void updateLayout() {
+        updateStorefrontLayout();
+
         int heightBasedSize = (int) ((this.height - 24) * 0.72F);
         int widthBasedSize = (int) ((this.width - 24) / 1.333F);
 
@@ -239,6 +276,22 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
         closeButtonHeight = Math.max((int) (16 * textScale), 12);
         closeButtonX = rightPageX + pageWidth - closeButtonWidth + (int) (32 * textScale);
         closeButtonY = pageY - (int) (10 * textScale);
+    }
+
+    private void updateStorefrontLayout() {
+        float textureAspect = STOREFRONT_TEXTURE_WIDTH / (float) STOREFRONT_TEXTURE_HEIGHT;
+        float screenAspect = this.width / (float) this.height;
+
+        if (screenAspect > textureAspect) {
+            storefrontHeight = (int) (this.height * 0.90F);
+            storefrontWidth = (int) (storefrontHeight * textureAspect);
+        } else {
+            storefrontWidth = (int) (this.width * 0.90F);
+            storefrontHeight = (int) (storefrontWidth / textureAspect);
+        }
+
+        storefrontX = (this.width - storefrontWidth) / 2;
+        storefrontY = (this.height - storefrontHeight) / 2;
     }
 
     @Override
