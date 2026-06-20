@@ -6,27 +6,34 @@ import com.step2craft.shop.UnlockDefinition;
 import com.step2craft.shop.UnlockRegistry;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
+import java.text.NumberFormat;
 import java.util.List;
+import java.util.Locale;
 
 public class Step2CraftShopScreen extends Screen {
 
-    private static final int SHOP_X = 40;
-    private static final int SHOP_Y = 40;
-    private static final int ROW_HEIGHT = 34;
-    private static final int ROW_WIDTH = 300;
+    private static final Identifier TRADE_TEXTURE =
+            Identifier.parse("step2craft:textures/gui/step2craft_trade_screen.png");
 
-    private static final int CLOSE_BUTTON_SIZE = 18;
-    private static final int CLOSE_BUTTON_MARGIN = 12;
+    private static final int TEX_W = 1658;
+    private static final int TEX_H = 949;
+
+    private static final int ROW_HEIGHT = 34;
+    private static final int ROW_WIDTH = 620;
 
     private final GlobalCreditProfile profile;
     private List<UnlockDefinition> availableUnlocks;
-    private String feedbackMessage = "Click an item to buy it. Items can be bought repeatedly.";
+    private String feedbackMessage = "Click an item to buy it.";
 
-    private int closeButtonX;
-    private int closeButtonY;
+    private int imageX;
+    private int imageY;
+    private int imageWidth;
+    private int imageHeight;
 
     public Step2CraftShopScreen(GlobalCreditProfile profile) {
         super(Component.literal("Step2Craft Shop"));
@@ -42,34 +49,93 @@ public class Step2CraftShopScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
 
-        updateCloseButtonLayout();
+        updateLayout();
 
-        int x = SHOP_X;
-        int y = SHOP_Y;
+        graphics.blit(
+                RenderPipelines.GUI_TEXTURED,
+                TRADE_TEXTURE,
+                imageX,
+                imageY,
+                0.0F,
+                0.0F,
+                imageWidth,
+                imageHeight,
+                TEX_W,
+                TEX_H,
+                TEX_W,
+                TEX_H
+        );
 
-        graphics.text(this.font, Component.literal("Step2Craft Shop"), x, y, 0xFFFFFFFF, false);
+        drawMerchantIntro(graphics);
+        drawStatusText(graphics);
+        drawShopList(graphics);
+    }
 
-        y += 14;
-        graphics.text(this.font, Component.literal("Credits: " + profile.getTotalCredits()), x, y, 0xFFFFDD55, false);
+    private void drawMerchantIntro(GuiGraphicsExtractor graphics) {
+        int titleX = imageX + (int) (imageWidth * 0.130F);
+        int titleY = imageY + (int) (imageHeight * 0.110F);
 
-        y += 12;
-        graphics.text(this.font, Component.literal("Tier: " + profile.getCurrentTier().name()), x, y, 0xFFAAAAAA, false);
 
-        y += 16;
-        graphics.text(this.font, Component.literal(feedbackMessage), x, y, 0xFF88CCFF, false);
+        graphics.pose().pushMatrix();
+        graphics.pose().scale(1.25F);
 
-        y += 22;
+        graphics.text(
+                this.font,
+                Component.literal("Step2Craft Merchant"),
+                (int)(titleX / 1.5F),
+                (int)(titleY / 1.5F),
+                0xFF3B2A1A,
+                false
+        );
+
+        graphics.pose().popMatrix();
+
+        int descX = imageX + (int) (imageWidth * 0.075F);
+        int descY = imageY + (int) (imageHeight * 0.695F);
+
+        graphics.text(this.font, Component.literal("Welcome to the"), descX, descY, 0xFF3B2A1A, false);
+        graphics.text(this.font, Component.literal("Step2Craft Merchant."), descX, descY + 14, 0xFF3B2A1A, false);
+
+        graphics.text(this.font, Component.literal("New items become available"), descX, descY + 42, 0xFF3B2A1A, false);
+        graphics.text(this.font, Component.literal("as your store tier increases."), descX, descY + 56, 0xFF3B2A1A, false);
+    }
+
+    private void drawStatusText(GuiGraphicsExtractor graphics) {
+        String creditText = NumberFormat.getInstance(Locale.US).format(profile.getTotalCredits());
+        String tierText = profile.getCurrentTier().name();
+
+        int creditsX = imageX + (int) (imageWidth * 0.330F);
+        int creditsY = imageY + (int) (imageHeight * 0.925F);
+
+        int tierX = imageX + (int) (imageWidth * 0.715F);
+        int tierY = imageY + (int) (imageHeight * 0.925F);
+
+        graphics.text(this.font, Component.literal(creditText), creditsX, creditsY, 0xFFFFDD55, false);
+        graphics.text(this.font, Component.literal(tierText), tierX, tierY, 0xFFFFFFFF, false);
+    }
+
+    private void drawShopList(GuiGraphicsExtractor graphics) {
+        int x = getListX();
+        int y = getListTopY();
+
+        graphics.text(this.font, Component.literal(feedbackMessage), x, y, 0xFF3B2A1A, false);
+
+        y += 24;
 
         if (availableUnlocks.isEmpty()) {
-            graphics.text(this.font, Component.literal("No available shop items."), x, y, 0xFFAAAAAA, false);
-            drawCloseButton(graphics, mouseX, mouseY);
+            graphics.text(this.font, Component.literal("No available shop items."), x, y, 0xFF3B2A1A, false);
             return;
         }
 
-        for (UnlockDefinition unlock : availableUnlocks) {
-            boolean affordable = profile.canAfford(unlock.getCost());
+        int bottomLimit = getListBottomY();
 
-            int rowColor = affordable ? 0xFFFFFFFF : 0xFF777777;
+        for (UnlockDefinition unlock : availableUnlocks) {
+            if (y + ROW_HEIGHT > bottomLimit) {
+                break;
+            }
+
+            boolean affordable = profile.canAfford(unlock.getCost());
+            int rowColor = affordable ? 0xFF3B2A1A : 0xFF777777;
 
             ItemStack iconStack = createIconStack(unlock);
             iconStack.setCount(unlock.getQuantity());
@@ -77,28 +143,39 @@ public class Step2CraftShopScreen extends Screen {
             graphics.item(iconStack, x, y);
 
             graphics.text(this.font, Component.literal(unlock.getDisplayName()), x + 24, y + 1, rowColor, false);
-            graphics.text(this.font, Component.literal("Cost: " + unlock.getCost()), x + 24, y + 11, 0xFFAAAAAA, false);
-            graphics.text(this.font, Component.literal("Qty: " + unlock.getQuantity()), x + 100, y + 11, 0xFFAAAAAA, false);
-
-            String statusText = affordable ? "Click to buy" : "Not enough credits";
-            graphics.text(this.font, Component.literal(statusText), x + 24, y + 21, rowColor, false);
+            graphics.text(this.font, Component.literal("x" + unlock.getQuantity()), x + 250, y + 1, rowColor, false);
+            graphics.text(this.font, Component.literal(String.valueOf(unlock.getCost())), x + 330, y + 1, rowColor, false);
 
             y += ROW_HEIGHT;
         }
-
-        drawCloseButton(graphics, mouseX, mouseY);
     }
 
-    private void updateCloseButtonLayout() {
-        closeButtonX = this.width - CLOSE_BUTTON_MARGIN - CLOSE_BUTTON_SIZE;
-        closeButtonY = CLOSE_BUTTON_MARGIN;
+    private int getListX() {
+        return imageX + (int) (imageWidth * 0.365F);
     }
 
-    private void drawCloseButton(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        boolean hovered = isInside(mouseX, mouseY, closeButtonX, closeButtonY, CLOSE_BUTTON_SIZE, CLOSE_BUTTON_SIZE);
-        int color = hovered ? 0xFFFF5555 : 0xFFFFFFFF;
+    private int getListTopY() {
+        return imageY + (int) (imageHeight * 0.115F);
+    }
 
-        graphics.text(this.font, Component.literal("[X]"), closeButtonX, closeButtonY, color, false);
+    private int getListBottomY() {
+        return imageY + (int) (imageHeight * 0.860F);
+    }
+
+    private void updateLayout() {
+        float textureAspect = TEX_W / (float) TEX_H;
+        float screenAspect = this.width / (float) this.height;
+
+        if (screenAspect > textureAspect) {
+            imageHeight = (int) (this.height * 0.90F);
+            imageWidth = (int) (imageHeight * textureAspect);
+        } else {
+            imageWidth = (int) (this.width * 0.90F);
+            imageHeight = (int) (imageWidth / textureAspect);
+        }
+
+        imageX = (this.width - imageWidth) / 2;
+        imageY = (this.height - imageHeight) / 2;
     }
 
     private ItemStack createIconStack(UnlockDefinition unlock) {
@@ -117,6 +194,8 @@ public class Step2CraftShopScreen extends Screen {
 
     @Override
     public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+        updateLayout();
+
         if (event.button() != 0) {
             return super.mouseClicked(event, doubleClick);
         }
@@ -124,24 +203,21 @@ public class Step2CraftShopScreen extends Screen {
         double mouseX = event.x();
         double mouseY = event.y();
 
-        updateCloseButtonLayout();
-
-        if (isInside(mouseX, mouseY, closeButtonX, closeButtonY, CLOSE_BUTTON_SIZE, CLOSE_BUTTON_SIZE)) {
+        if (isOverCloseButton(mouseX, mouseY)) {
             returnToStorefront();
             return true;
         }
 
-        int x = SHOP_X;
-        int y = SHOP_Y + 80;
+        int x = getListX();
+        int y = getListTopY() + 24;
+        int bottomLimit = getListBottomY();
 
         for (UnlockDefinition unlock : availableUnlocks) {
-            boolean insideRow =
-                    mouseX >= x &&
-                            mouseX <= x + ROW_WIDTH &&
-                            mouseY >= y &&
-                            mouseY <= y + ROW_HEIGHT;
+            if (y + ROW_HEIGHT > bottomLimit) {
+                break;
+            }
 
-            if (insideRow) {
+            if (isInside(mouseX, mouseY, x, y, ROW_WIDTH, ROW_HEIGHT)) {
                 handleBuyAttempt(unlock);
                 return true;
             }
@@ -150,6 +226,14 @@ public class Step2CraftShopScreen extends Screen {
         }
 
         return super.mouseClicked(event, doubleClick);
+    }
+
+    private boolean isOverCloseButton(double mouseX, double mouseY) {
+        int x = imageX + (int) (imageWidth * 0.925F);
+        int y = imageY + (int) (imageHeight * 0.025F);
+        int size = (int) (imageWidth * 0.045F);
+
+        return isInside(mouseX, mouseY, x, y, size, size);
     }
 
     @Override
