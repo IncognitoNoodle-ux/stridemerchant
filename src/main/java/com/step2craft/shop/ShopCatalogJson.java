@@ -17,8 +17,10 @@ public class ShopCatalogJson {
         private String displayName;
         private String itemId;
         private int cost;
+        private int quantity = 1;
         private String category;
         private String priceClass;
+        private String purchaseType = "REPEATABLE";
 
         public String getId() {
             return id;
@@ -36,6 +38,10 @@ public class ShopCatalogJson {
             return cost;
         }
 
+        public int getQuantity() {
+            return quantity;
+        }
+
         public String getCategory() {
             return category;
         }
@@ -44,14 +50,20 @@ public class ShopCatalogJson {
             return priceClass;
         }
 
+        public String getPurchaseType() {
+            return purchaseType;
+        }
+
         public UnlockDefinition toUnlockDefinition() {
             return UnlockDefinition.fromJson(
                     id,
                     displayName,
                     itemId,
                     cost,
+                    quantity,
                     category,
-                    priceClass
+                    priceClass,
+                    purchaseType
             );
         }
     }

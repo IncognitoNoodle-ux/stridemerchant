@@ -39,30 +39,30 @@ public class UnlockRegistry {
     private static void loadDefaultUnlocks() {
         UNLOCKS.clear();
 
-        register(new UnlockDefinition("stone_cobblestone", "Cobblestone", "minecraft:cobblestone", 5, ShopCategory.STONE, PriceClass.STANDARD));
-        register(new UnlockDefinition("stone_oak_log", "Oak Log", "minecraft:oak_log", 8, ShopCategory.STONE, PriceClass.STANDARD));
-        register(new UnlockDefinition("stone_spruce_log", "Spruce Log", "minecraft:spruce_log", 8, ShopCategory.STONE, PriceClass.STANDARD));
-        register(new UnlockDefinition("stone_coal", "Coal", "minecraft:coal", 10, ShopCategory.STONE, PriceClass.STANDARD));
-        register(new UnlockDefinition("stone_torch", "Torch", "minecraft:torch", 6, ShopCategory.STONE, PriceClass.STANDARD));
+        register(new UnlockDefinition("stone_cobblestone", "Cobblestone", "minecraft:cobblestone", 5, 16, ShopCategory.STONE, PriceClass.STANDARD, PurchaseType.REPEATABLE));
+        register(new UnlockDefinition("stone_oak_log", "Oak Log", "minecraft:oak_log", 8, 8, ShopCategory.STONE, PriceClass.STANDARD, PurchaseType.REPEATABLE));
+        register(new UnlockDefinition("stone_spruce_log", "Spruce Log", "minecraft:spruce_log", 8, 8, ShopCategory.STONE, PriceClass.STANDARD, PurchaseType.REPEATABLE));
+        register(new UnlockDefinition("stone_coal", "Coal", "minecraft:coal", 10, 8, ShopCategory.STONE, PriceClass.STANDARD, PurchaseType.REPEATABLE));
+        register(new UnlockDefinition("stone_torch", "Torch Pack", "minecraft:torch", 6, 16, ShopCategory.STONE, PriceClass.STANDARD, PurchaseType.REPEATABLE));
 
-        register(new UnlockDefinition("iron_moss_block", "Moss Block", "minecraft:moss_block", 25, ShopCategory.IRON, PriceClass.STANDARD));
-        register(new UnlockDefinition("iron_iron_ingot", "Iron Ingot", "minecraft:iron_ingot", 35, ShopCategory.IRON, PriceClass.STANDARD));
-        register(new UnlockDefinition("iron_glass", "Glass", "minecraft:glass", 20, ShopCategory.IRON, PriceClass.STANDARD));
-        register(new UnlockDefinition("iron_copper_ingot", "Copper Ingot", "minecraft:copper_ingot", 25, ShopCategory.IRON, PriceClass.STANDARD));
-        register(new UnlockDefinition("iron_lantern", "Lantern", "minecraft:lantern", 45, ShopCategory.IRON, PriceClass.STANDARD));
+        register(new UnlockDefinition("iron_moss_block", "Moss Block", "minecraft:moss_block", 25, 8, ShopCategory.IRON, PriceClass.STANDARD, PurchaseType.REPEATABLE));
+        register(new UnlockDefinition("iron_iron_ingot", "Iron Ingot", "minecraft:iron_ingot", 35, 4, ShopCategory.IRON, PriceClass.STANDARD, PurchaseType.REPEATABLE));
+        register(new UnlockDefinition("iron_glass", "Glass", "minecraft:glass", 20, 16, ShopCategory.IRON, PriceClass.STANDARD, PurchaseType.REPEATABLE));
+        register(new UnlockDefinition("iron_copper_ingot", "Copper Ingot", "minecraft:copper_ingot", 25, 8, ShopCategory.IRON, PriceClass.STANDARD, PurchaseType.REPEATABLE));
+        register(new UnlockDefinition("iron_lantern", "Lantern", "minecraft:lantern", 45, 4, ShopCategory.IRON, PriceClass.STANDARD, PurchaseType.REPEATABLE));
 
-        register(new UnlockDefinition("diamond_diamond", "Diamond", "minecraft:diamond", 150, ShopCategory.DIAMOND, PriceClass.STANDARD));
-        register(new UnlockDefinition("diamond_emerald", "Emerald", "minecraft:emerald", 125, ShopCategory.DIAMOND, PriceClass.STANDARD));
-        register(new UnlockDefinition("diamond_redstone_block", "Redstone Block", "minecraft:redstone_block", 100, ShopCategory.DIAMOND, PriceClass.STANDARD));
-        register(new UnlockDefinition("diamond_quartz_block", "Quartz Block", "minecraft:quartz_block", 90, ShopCategory.DIAMOND, PriceClass.STANDARD));
+        register(new UnlockDefinition("diamond_diamond", "Diamond", "minecraft:diamond", 150, 1, ShopCategory.DIAMOND, PriceClass.STANDARD, PurchaseType.REPEATABLE));
+        register(new UnlockDefinition("diamond_emerald", "Emerald", "minecraft:emerald", 125, 1, ShopCategory.DIAMOND, PriceClass.STANDARD, PurchaseType.REPEATABLE));
+        register(new UnlockDefinition("diamond_redstone_block", "Redstone Block", "minecraft:redstone_block", 100, 1, ShopCategory.DIAMOND, PriceClass.STANDARD, PurchaseType.REPEATABLE));
+        register(new UnlockDefinition("diamond_quartz_block", "Quartz Block", "minecraft:quartz_block", 90, 4, ShopCategory.DIAMOND, PriceClass.STANDARD, PurchaseType.REPEATABLE));
 
-        register(new UnlockDefinition("netherite_ancient_debris", "Ancient Debris", "minecraft:ancient_debris", 750, ShopCategory.NETHERITE, PriceClass.LUXURY));
-        register(new UnlockDefinition("netherite_netherite_scrap", "Netherite Scrap", "minecraft:netherite_scrap", 1000, ShopCategory.NETHERITE, PriceClass.LUXURY));
-        register(new UnlockDefinition("netherite_blaze_rod", "Blaze Rod", "minecraft:blaze_rod", 300, ShopCategory.NETHERITE, PriceClass.STANDARD));
+        register(new UnlockDefinition("netherite_ancient_debris", "Ancient Debris", "minecraft:ancient_debris", 750, 1, ShopCategory.NETHERITE, PriceClass.LUXURY, PurchaseType.REPEATABLE));
+        register(new UnlockDefinition("netherite_netherite_scrap", "Netherite Scrap", "minecraft:netherite_scrap", 1000, 1, ShopCategory.NETHERITE, PriceClass.LUXURY, PurchaseType.REPEATABLE));
+        register(new UnlockDefinition("netherite_blaze_rod", "Blaze Rod", "minecraft:blaze_rod", 300, 1, ShopCategory.NETHERITE, PriceClass.STANDARD, PurchaseType.REPEATABLE));
 
-        register(new UnlockDefinition("ender_elytra", "Elytra", "minecraft:elytra", 10000, ShopCategory.ENDER, PriceClass.LUXURY));
-        register(new UnlockDefinition("ender_shulker_shell", "Shulker Shell", "minecraft:shulker_shell", 2500, ShopCategory.ENDER, PriceClass.LUXURY));
-        register(new UnlockDefinition("ender_chorus_fruit", "Chorus Fruit", "minecraft:chorus_fruit", 500, ShopCategory.ENDER, PriceClass.STANDARD));
+        register(new UnlockDefinition("ender_elytra", "Elytra", "minecraft:elytra", 10000, 1, ShopCategory.ENDER, PriceClass.LUXURY, PurchaseType.ONE_TIME));
+        register(new UnlockDefinition("ender_shulker_shell", "Shulker Shell", "minecraft:shulker_shell", 2500, 1, ShopCategory.ENDER, PriceClass.LUXURY, PurchaseType.REPEATABLE));
+        register(new UnlockDefinition("ender_chorus_fruit", "Chorus Fruit", "minecraft:chorus_fruit", 500, 8, ShopCategory.ENDER, PriceClass.STANDARD, PurchaseType.REPEATABLE));
 
         System.out.println("[Step2Craft] Loaded default hardcoded shop catalog. Items: " + UNLOCKS.size());
     }
@@ -113,8 +113,8 @@ public class UnlockRegistry {
             return false;
         }
 
-        if (profile.hasUnlock(unlockId)) {
-            System.out.println("[Step2Craft] Purchase failed. Already owned: " + unlockId);
+        if (unlock.isOneTime() && profile.hasUnlock(unlockId)) {
+            System.out.println("[Step2Craft] Purchase failed. Already owned one-time item: " + unlockId);
             return false;
         }
 
@@ -130,9 +130,13 @@ public class UnlockRegistry {
             return false;
         }
 
-        profile.addUnlock(unlockId);
+        if (unlock.isOneTime()) {
+            profile.addUnlock(unlockId);
+        }
 
         System.out.println("[Step2Craft] Purchase successful: " + unlock.getDisplayName());
+        System.out.println("[Step2Craft] Quantity: " + unlock.getQuantity());
+        System.out.println("[Step2Craft] Purchase type: " + unlock.getPurchaseType());
         System.out.println("[Step2Craft] Remaining credits: " + profile.getTotalCredits());
 
         return true;
