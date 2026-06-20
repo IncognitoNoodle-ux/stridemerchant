@@ -81,7 +81,7 @@ public class Step2CraftShopScreen extends Screen {
 
         graphics.text(
                 this.font,
-                Component.literal("Step2Craft Merchant"),
+                Component.translatable("gui.step2craft.merchant.title"),
                 (int)(titleX / 1.5F),
                 (int)(titleY / 1.5F),
                 0xFF3B2A1A,
@@ -93,11 +93,11 @@ public class Step2CraftShopScreen extends Screen {
         int descX = imageX + (int) (imageWidth * 0.075F);
         int descY = imageY + (int) (imageHeight * 0.695F);
 
-        graphics.text(this.font, Component.literal("Welcome to the"), descX, descY, 0xFF3B2A1A, false);
-        graphics.text(this.font, Component.literal("Step2Craft Merchant."), descX, descY + 14, 0xFF3B2A1A, false);
+        graphics.text(this.font, Component.translatable("gui.step2craft.merchant.welcome_1"), descX, descY, 0xFF3B2A1A, false);
+        graphics.text(this.font, Component.translatable("gui.step2craft.merchant.welcome_2"), descX, descY + 14, 0xFF3B2A1A, false);
 
-        graphics.text(this.font, Component.literal("New items become available"), descX, descY + 42, 0xFF3B2A1A, false);
-        graphics.text(this.font, Component.literal("as your store tier increases."), descX, descY + 56, 0xFF3B2A1A, false);
+        graphics.text(this.font, Component.translatable("gui.step2craft.merchant.info_1"), descX, descY + 42, 0xFF3B2A1A, false);
+        graphics.text(this.font, Component.translatable("gui.step2craft.merchant.info_2"), descX, descY + 56, 0xFF3B2A1A, false);
     }
 
     private void drawStatusText(GuiGraphicsExtractor graphics) {

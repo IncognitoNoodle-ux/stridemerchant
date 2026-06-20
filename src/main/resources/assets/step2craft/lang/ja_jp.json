@@ -13,5 +13,12 @@
   "gui.step2craft.journal.add_steps": "[ 歩数を追加 ]",
   "gui.step2craft.journal.last_added": "最後に追加: %s",
   "gui.step2craft.journal.undo_last_entry": "[ 最後の入力を取り消す ]",
-  "gui.step2craft.journal.max": "MAX"
+  "gui.step2craft.journal.max": "MAX",
+
+  "gui.step2craft.merchant.title": "Step2Craft商人",
+  "gui.step2craft.merchant.welcome_1": "ようこそ",
+  "gui.step2craft.merchant.welcome_2": "Step2Craft商人へ。",
+  "gui.step2craft.merchant.info_1": "ストアティアが上がると",
+  "gui.step2craft.merchant.info_2": "新しい商品が解放されます。"
+
 }
