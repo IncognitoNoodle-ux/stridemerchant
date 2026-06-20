@@ -69,29 +69,18 @@ public class Step2CraftShopScreen extends Screen {
         for (UnlockDefinition unlock : availableUnlocks) {
             boolean affordable = profile.canAfford(unlock.getCost());
 
-            int rowColor;
-
-            if (affordable) {
-                rowColor = 0xFFFFFFFF;
-            } else {
-                rowColor = 0xFF777777;
-            }
+            int rowColor = affordable ? 0xFFFFFFFF : 0xFF777777;
 
             ItemStack iconStack = createIconStack(unlock);
+            iconStack.setCount(unlock.getQuantity());
 
             graphics.item(iconStack, x, y);
 
             graphics.text(this.font, Component.literal(unlock.getDisplayName()), x + 24, y + 1, rowColor, false);
             graphics.text(this.font, Component.literal("Cost: " + unlock.getCost()), x + 24, y + 11, 0xFFAAAAAA, false);
+            graphics.text(this.font, Component.literal("Qty: " + unlock.getQuantity()), x + 100, y + 11, 0xFFAAAAAA, false);
 
-            String statusText;
-
-            if (affordable) {
-                statusText = "Click to buy";
-            } else {
-                statusText = "Not enough credits";
-            }
-
+            String statusText = affordable ? "Click to buy" : "Not enough credits";
             graphics.text(this.font, Component.literal(statusText), x + 24, y + 21, rowColor, false);
 
             y += ROW_HEIGHT;
@@ -186,6 +175,12 @@ public class Step2CraftShopScreen extends Screen {
             return;
         }
 
+        if (unlock.isOneTime() && profile.hasUnlock(unlock.getId())) {
+            feedbackMessage = unlock.getDisplayName() + " is already owned.";
+            refreshAvailableUnlocks();
+            return;
+        }
+
         if (!profile.canAfford(unlock.getCost())) {
             feedbackMessage = "Not enough credits for " + unlock.getDisplayName() + ".";
             refreshAvailableUnlocks();
@@ -199,6 +194,7 @@ public class Step2CraftShopScreen extends Screen {
         }
 
         ItemStack stackToDeliver = createIconStack(unlock);
+        stackToDeliver.setCount(unlock.getQuantity());
 
         if (stackToDeliver.isEmpty() || stackToDeliver.is(net.minecraft.world.item.Items.BARRIER)) {
             feedbackMessage = "Could not find item for " + unlock.getDisplayName() + ".";
@@ -222,10 +218,13 @@ public class Step2CraftShopScreen extends Screen {
             return;
         }
 
-        profile.addUnlock(unlock.getId());
+        if (unlock.isOneTime()) {
+            profile.addUnlock(unlock.getId());
+        }
+
         GlobalCreditProfileManager.saveProfile();
 
-        feedbackMessage = "Bought " + unlock.getDisplayName() + "!";
+        feedbackMessage = "Bought " + unlock.getQuantity() + "x " + unlock.getDisplayName() + "!";
         refreshAvailableUnlocks();
     }
 
