@@ -8,6 +8,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import org.lwjgl.glfw.GLFW;
 
 import java.text.NumberFormat;
 import java.util.Locale;
@@ -29,6 +30,8 @@ public class Step2CraftShopCounterScreen extends Screen {
     private static final int TEX_W = 1536;
     private static final int TEX_H = 1024;
 
+    private static long handCursor = 0L;
+
     private final GlobalCreditProfile profile;
 
     private int imageX;
@@ -46,6 +49,7 @@ public class Step2CraftShopCounterScreen extends Screen {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
 
         updateLayout();
+        updateCursor(mouseX, mouseY);
 
         graphics.blit(
                 RenderPipelines.GUI_TEXTURED,
@@ -112,6 +116,12 @@ public class Step2CraftShopCounterScreen extends Screen {
         return super.mouseReleased(event);
     }
 
+    @Override
+    public void removed() {
+        resetCursor();
+        super.removed();
+    }
+
     private void openShopScreen() {
         if (this.minecraft != null) {
             this.minecraft.setScreenAndShow(new Step2CraftShopScreen(profile));
@@ -122,6 +132,40 @@ public class Step2CraftShopCounterScreen extends Screen {
         if (this.minecraft != null) {
             this.minecraft.setScreenAndShow(new Step2CraftPlayerDashboardScreen(profile));
         }
+    }
+
+    private void updateCursor(double mouseX, double mouseY) {
+        if (isOverLibrarian(mouseX, mouseY) ||
+                isOverJournal(mouseX, mouseY) ||
+                isOverCloseButton(mouseX, mouseY)) {
+            setHandCursor();
+        } else {
+            resetCursor();
+        }
+    }
+
+    private void setHandCursor() {
+        Minecraft client = Minecraft.getInstance();
+
+        if (client == null || client.getWindow() == null) {
+            return;
+        }
+
+        if (handCursor == 0L) {
+            handCursor = GLFW.glfwCreateStandardCursor(GLFW.GLFW_HAND_CURSOR);
+        }
+
+        GLFW.glfwSetCursor(client.getWindow().handle(), handCursor);
+    }
+
+    private void resetCursor() {
+        Minecraft client = Minecraft.getInstance();
+
+        if (client == null || client.getWindow() == null) {
+            return;
+        }
+
+        GLFW.glfwSetCursor(client.getWindow().handle(), 0L);
     }
 
     private void drawHoverText(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
