@@ -73,6 +73,7 @@ public class Step2CraftShopScreen extends Screen {
         drawMerchantIntro(graphics);
         drawStatusText(graphics);
         drawShopList(graphics, mouseX, mouseY);
+        drawScrollbar(graphics);
     }
 
     private void drawMerchantIntro(GuiGraphicsExtractor graphics) {
@@ -179,6 +180,67 @@ public class Step2CraftShopScreen extends Screen {
         if (hoveredUnlock != null) {
             drawUnlockTooltip(graphics, hoveredUnlock, mouseX, mouseY);
         }
+    }
+
+    private void drawScrollbar(GuiGraphicsExtractor graphics) {
+        if (availableUnlocks == null || availableUnlocks.isEmpty()) {
+            return;
+        }
+
+        int maxScrollOffset = getMaxScrollOffset();
+
+        if (maxScrollOffset <= 0) {
+            return;
+        }
+
+        int trackX = getScrollbarTrackX();
+        int trackY = getScrollbarTrackY();
+        int trackWidth = getScrollbarTrackWidth();
+        int trackHeight = getScrollbarTrackHeight();
+
+        graphics.fill(trackX, trackY, trackX + trackWidth, trackY + trackHeight, 0x703B2A1A);
+        graphics.fill(trackX + 1, trackY + 1, trackX + trackWidth - 1, trackY + trackHeight - 1, 0x40F3E0B8);
+
+        int thumbHeight = getScrollbarThumbHeight(trackHeight);
+        int travelHeight = trackHeight - thumbHeight;
+
+        int thumbY = trackY;
+
+        if (travelHeight > 0) {
+            thumbY = trackY + (int) ((scrollOffset / (float) maxScrollOffset) * travelHeight);
+        }
+
+        graphics.fill(trackX, thumbY, trackX + trackWidth, thumbY + thumbHeight, 0xFF7A4A24);
+        graphics.fill(trackX + 1, thumbY + 1, trackX + trackWidth - 1, thumbY + thumbHeight - 1, 0xFFC28A3A);
+    }
+
+    private int getScrollbarTrackX() {
+        return imageX + (int) (imageWidth * 0.875F);
+    }
+
+    private int getScrollbarTrackY() {
+        return getListTopY() + 24;
+    }
+
+    private int getScrollbarTrackWidth() {
+        return Math.max(4, (int) (imageWidth * 0.008F));
+    }
+
+    private int getScrollbarTrackHeight() {
+        return getVisibleRowCount() * ROW_HEIGHT;
+    }
+
+    private int getScrollbarThumbHeight(int trackHeight) {
+        int visibleRows = getVisibleRowCount();
+
+        if (availableUnlocks == null || availableUnlocks.isEmpty()) {
+            return trackHeight;
+        }
+
+        float visibleRatio = visibleRows / (float) availableUnlocks.size();
+        int thumbHeight = (int) (trackHeight * visibleRatio);
+
+        return Math.max(18, Math.min(trackHeight, thumbHeight));
     }
 
     private void drawUnlockTooltip(GuiGraphicsExtractor graphics, UnlockDefinition unlock, int mouseX, int mouseY) {
