@@ -16,16 +16,16 @@ import java.util.Locale;
 public class StrideMerchantShopCounterScreen extends Screen {
 
     private static final Identifier STOREFRONT_TEXTURE =
-            Identifier.parse("step2craft:textures/gui/step2craft_storefront.png");
+            Identifier.parse("step2craft:textures/gui/stridemerchant_storefront.png");
 
     private static final Identifier CLOSE_NORMAL =
-            Identifier.parse("step2craft:textures/gui/step2craft_close_button_normal.png");
+            Identifier.parse("step2craft:textures/gui/stridemerchant_close_button_normal.png");
 
     private static final Identifier CLOSE_HOVER =
-            Identifier.parse("step2craft:textures/gui/step2craft_close_button_hover.png");
+            Identifier.parse("step2craft:textures/gui/stridemerchant_close_button_hover.png");
 
     private static final Identifier CLOSE_PRESSED =
-            Identifier.parse("step2craft:textures/gui/step2craft_close_button_pressed.png");
+            Identifier.parse("step2craft:textures/gui/stridemerchant_close_button_pressed.png");
 
     private static final int TEX_W = 1536;
     private static final int TEX_H = 1024;
@@ -298,7 +298,7 @@ public class StrideMerchantShopCounterScreen extends Screen {
 
         graphics.blit(
                 RenderPipelines.GUI_TEXTURED,
-                Identifier.parse("step2craft:textures/gui/step2craft_status_plaque.png"),
+                Identifier.parse("step2craft:textures/gui/stridemerchant_status_plaque.png"),
                 leftX,
                 y,
                 0,
@@ -313,7 +313,7 @@ public class StrideMerchantShopCounterScreen extends Screen {
 
         graphics.blit(
                 RenderPipelines.GUI_TEXTURED,
-                Identifier.parse("step2craft:textures/gui/step2craft_status_plaque.png"),
+                Identifier.parse("step2craft:textures/gui/stridemerchant_status_plaque.png"),
                 rightX,
                 y,
                 0,

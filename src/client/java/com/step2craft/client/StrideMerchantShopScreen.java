@@ -17,7 +17,7 @@ import java.util.List;
 public class StrideMerchantShopScreen extends Screen {
 
     private static final Identifier TRADE_TEXTURE =
-            Identifier.parse("step2craft:textures/gui/step2craft_trade_screen.png");
+            Identifier.parse("step2craft:textures/gui/stridemerchant_trade_screen.png");
 
     private final GlobalCreditProfile profile;
     private final MerchantLayout layout = new MerchantLayout();
