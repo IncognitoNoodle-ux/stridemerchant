@@ -170,7 +170,7 @@ public class StrideMerchantShopCounterScreen extends Screen {
     }
 
     private void drawTipText(GuiGraphicsExtractor graphics) {
-        Component tipText = Component.translatable("gui.step2craft.storefront.tip");
+        Component tipText = Component.translatable("gui.stridemerchant.storefront.tip");
 
         int x = imageX + (int) (imageWidth * 0.06F);
         int y = imageY + (int) (imageHeight * 0.90F);
@@ -189,9 +189,9 @@ public class StrideMerchantShopCounterScreen extends Screen {
         Component hoverText = null;
 
         if (isOverLibrarian(mouseX, mouseY)) {
-            hoverText = Component.translatable("gui.step2craft.storefront.open_shop");
+            hoverText = Component.translatable("gui.stridemerchant.storefront.open_shop");
         } else if (isOverJournal(mouseX, mouseY)) {
-            hoverText = Component.translatable("gui.step2craft.storefront.open_journal");
+            hoverText = Component.translatable("gui.stridemerchant.storefront.open_journal");
         }
 
         if (hoverText == null) {

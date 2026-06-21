@@ -1,24 +1,24 @@
 {
-  "gui.step2craft.storefront.tip": "ヒント: 商人またはジャーナルをクリックしてください",
-  "gui.step2craft.storefront.open_shop": "ショップを開く",
-  "gui.step2craft.storefront.open_journal": "ジャーナルを開く",
+  "gui.stridemerchant.storefront.tip": "ヒント: 商人またはジャーナルをクリックしてください",
+  "gui.stridemerchant.storefront.open_shop": "ショップを開く",
+  "gui.stridemerchant.storefront.open_journal": "ジャーナルを開く",
 
-  "gui.step2craft.journal.title": "StrideMerchant ジャーナル",
-  "gui.step2craft.journal.lifetime_steps": "合計歩数:",
-  "gui.step2craft.journal.credits": "クレジット:",
-  "gui.step2craft.journal.current_tier": "現在のティア:",
-  "gui.step2craft.journal.next_tier": "次のティア:",
-  "gui.step2craft.journal.steps_remaining": "残り歩数:",
-  "gui.step2craft.journal.step_entry": "歩数入力",
-  "gui.step2craft.journal.add_steps": "[ 歩数を追加 ]",
-  "gui.step2craft.journal.last_added": "最後に追加: %s",
-  "gui.step2craft.journal.undo_last_entry": "[ 最後の入力を取り消す ]",
-  "gui.step2craft.journal.max": "MAX",
+  "gui.stridemerchant.journal.title": "StrideMerchant ジャーナル",
+  "gui.stridemerchant.journal.lifetime_steps": "合計歩数:",
+  "gui.stridemerchant.journal.credits": "クレジット:",
+  "gui.stridemerchant.journal.current_tier": "現在のティア:",
+  "gui.stridemerchant.journal.next_tier": "次のティア:",
+  "gui.stridemerchant.journal.steps_remaining": "残り歩数:",
+  "gui.stridemerchant.journal.step_entry": "歩数入力",
+  "gui.stridemerchant.journal.add_steps": "[ 歩数を追加 ]",
+  "gui.stridemerchant.journal.last_added": "最後に追加: %s",
+  "gui.stridemerchant.journal.undo_last_entry": "[ 最後の入力を取り消す ]",
+  "gui.stridemerchant.journal.max": "MAX",
 
-  "gui.step2craft.merchant.title": "StrideMerchant 商人",
-  "gui.step2craft.merchant.welcome_1": "ようこそ",
-  "gui.step2craft.merchant.welcome_2": "StrideMerchant 商人へ。",
-  "gui.step2craft.merchant.info_1": "ストアティアが上がると",
-  "gui.step2craft.merchant.info_2": "新しい商品が解放されます。"
+  "gui.stridemerchant.merchant.title": "StrideMerchant 商人",
+  "gui.stridemerchant.merchant.welcome_1": "ようこそ",
+  "gui.stridemerchant.merchant.welcome_2": "StrideMerchant 商人へ。",
+  "gui.stridemerchant.merchant.info_1": "ストアティアが上がると",
+  "gui.stridemerchant.merchant.info_2": "新しい商品が解放されます。"
 
 }

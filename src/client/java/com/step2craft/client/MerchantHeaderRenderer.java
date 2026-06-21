@@ -23,7 +23,7 @@ public class MerchantHeaderRenderer {
 
         graphics.text(
                 font,
-                Component.translatable("gui.step2craft.merchant.title"),
+                Component.translatable("gui.stridemerchant.merchant.title"),
                 (int) (titleX / 1.5F),
                 (int) (titleY / 1.5F),
                 0xFF3B2A1A,
@@ -35,10 +35,10 @@ public class MerchantHeaderRenderer {
         int descX = layout.imageX() + (int) (layout.imageWidth() * 0.075F);
         int descY = layout.imageY() + (int) (layout.imageHeight() * 0.695F);
 
-        graphics.text(font, Component.translatable("gui.step2craft.merchant.welcome_1"), descX, descY, 0xFF3B2A1A, false);
-        graphics.text(font, Component.translatable("gui.step2craft.merchant.welcome_2"), descX, descY + 14, 0xFF3B2A1A, false);
-        graphics.text(font, Component.translatable("gui.step2craft.merchant.info_1"), descX, descY + 42, 0xFF3B2A1A, false);
-        graphics.text(font, Component.translatable("gui.step2craft.merchant.info_2"), descX, descY + 56, 0xFF3B2A1A, false);
+        graphics.text(font, Component.translatable("gui.stridemerchant.merchant.welcome_1"), descX, descY, 0xFF3B2A1A, false);
+        graphics.text(font, Component.translatable("gui.stridemerchant.merchant.welcome_2"), descX, descY + 14, 0xFF3B2A1A, false);
+        graphics.text(font, Component.translatable("gui.stridemerchant.merchant.info_1"), descX, descY + 42, 0xFF3B2A1A, false);
+        graphics.text(font, Component.translatable("gui.stridemerchant.merchant.info_2"), descX, descY + 56, 0xFF3B2A1A, false);
     }
 
     public static void drawStatusText(

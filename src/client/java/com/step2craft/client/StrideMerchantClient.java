@@ -19,7 +19,7 @@ public class StrideMerchantClient implements ClientModInitializer {
 
 		openShopKey = KeyMappingHelper.registerKeyMapping(
 				new KeyMapping(
-						"key.step2craft.open_shop",
+						"key.stridemerchant.open_shop",
 						GLFW.GLFW_KEY_PERIOD,
 						KeyMapping.Category.MISC
 				)

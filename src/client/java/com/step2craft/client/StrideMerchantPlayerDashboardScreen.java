@@ -78,7 +78,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
     private boolean inputFocused;
 
     public StrideMerchantPlayerDashboardScreen(GlobalCreditProfile profile) {
-        super(Component.translatable("gui.step2craft.journal.title"));
+        super(Component.translatable("gui.stridemerchant.journal.title"));
         this.profile = profile;
         this.stepEntryText = "";
         this.lastAddedSteps = 0;
@@ -155,12 +155,12 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
         int x = leftPageX;
         int y = pageY;
 
-        drawCenteredText(graphics, Component.translatable("gui.step2craft.journal.title"), x + pageWidth / 2, y, 0xFF1A1208);
+        drawCenteredText(graphics, Component.translatable("gui.stridemerchant.journal.title"), x + pageWidth / 2, y, 0xFF1A1208);
         y += titleGap;
 
         drawStatLine(
                 graphics,
-                Component.translatable("gui.step2craft.journal.lifetime_steps"),
+                Component.translatable("gui.stridemerchant.journal.lifetime_steps"),
                 Component.literal(String.valueOf(profile.getLifetimeSteps())),
                 x,
                 y,
@@ -170,7 +170,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
 
         drawStatLine(
                 graphics,
-                Component.translatable("gui.step2craft.journal.credits"),
+                Component.translatable("gui.stridemerchant.journal.credits"),
                 Component.literal(String.valueOf(profile.getTotalCredits())),
                 x,
                 y,
@@ -180,7 +180,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
 
         drawStatLine(
                 graphics,
-                Component.translatable("gui.step2craft.journal.current_tier"),
+                Component.translatable("gui.stridemerchant.journal.current_tier"),
                 Component.literal(String.valueOf(profile.getCurrentTier())),
                 x,
                 y,
@@ -195,7 +195,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
 
             drawStatLine(
                     graphics,
-                    Component.translatable("gui.step2craft.journal.next_tier"),
+                    Component.translatable("gui.stridemerchant.journal.next_tier"),
                     Component.literal(String.valueOf(nextTier)),
                     x,
                     y,
@@ -205,7 +205,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
 
             drawStatLine(
                     graphics,
-                    Component.translatable("gui.step2craft.journal.steps_remaining"),
+                    Component.translatable("gui.stridemerchant.journal.steps_remaining"),
                     Component.literal(String.valueOf(remaining)),
                     x,
                     y,
@@ -214,8 +214,8 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
         } else {
             drawStatLine(
                     graphics,
-                    Component.translatable("gui.step2craft.journal.next_tier"),
-                    Component.translatable("gui.step2craft.journal.max"),
+                    Component.translatable("gui.stridemerchant.journal.next_tier"),
+                    Component.translatable("gui.stridemerchant.journal.max"),
                     x,
                     y,
                     0xFF5A3FA3
@@ -224,7 +224,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
 
             drawStatLine(
                     graphics,
-                    Component.translatable("gui.step2craft.journal.steps_remaining"),
+                    Component.translatable("gui.stridemerchant.journal.steps_remaining"),
                     Component.literal("0"),
                     x,
                     y,
@@ -237,7 +237,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
         int x = rightPageX;
         int y = pageY;
 
-        drawCenteredText(graphics, Component.translatable("gui.step2craft.journal.step_entry"), x + pageWidth / 2, y, 0xFF2A1A0A);
+        drawCenteredText(graphics, Component.translatable("gui.stridemerchant.journal.step_entry"), x + pageWidth / 2, y, 0xFF2A1A0A);
         y += titleGap;
 
         inputBoxY = y;
@@ -245,12 +245,12 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
         y += inputBoxHeight + (int) (8 * textScale);
 
         addStepsButtonY = y;
-        drawCenteredText(graphics, Component.translatable("gui.step2craft.journal.add_steps"), x + pageWidth / 2, y, 0xFF087A19);
+        drawCenteredText(graphics, Component.translatable("gui.stridemerchant.journal.add_steps"), x + pageWidth / 2, y, 0xFF087A19);
         y += rowGap + (int) (4 * textScale);
 
         drawCenteredText(
                 graphics,
-                Component.translatable("gui.step2craft.journal.last_added", lastAddedSteps),
+                Component.translatable("gui.stridemerchant.journal.last_added", lastAddedSteps),
                 x + pageWidth / 2,
                 y,
                 0xFF2A1A0A
@@ -258,7 +258,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
         y += rowGap + (int) (2 * textScale);
 
         undoButtonY = y;
-        drawCenteredText(graphics, Component.translatable("gui.step2craft.journal.undo_last_entry"), x + pageWidth / 2, y, 0xFFB05A00);
+        drawCenteredText(graphics, Component.translatable("gui.stridemerchant.journal.undo_last_entry"), x + pageWidth / 2, y, 0xFFB05A00);
     }
 
     private void drawCloseButton(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
