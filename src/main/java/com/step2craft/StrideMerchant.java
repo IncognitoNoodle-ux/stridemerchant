@@ -5,7 +5,7 @@ import net.fabricmc.api.ModInitializer;
 
 public class StrideMerchant implements ModInitializer {
 
-	public static final String MOD_ID = "step2craft";
+	public static final String MOD_ID = "stridemerchant";
 
 	@Override
 	public void onInitialize() {
