@@ -1,6 +1,6 @@
 {
 	"required": true,
-	"package": "com.step2craft.mixin",
+	"package": "com.stridemerchant.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"ExampleMixin"
