@@ -19,11 +19,11 @@ public class ShopCatalogLoader {
             .create();
 
     private static final String[] SHOP_RESOURCE_PATHS = {
-            "data/step2craft/shop/stone_shop.json",
-            "data/step2craft/shop/iron_shop.json",
-            "data/step2craft/shop/diamond_shop.json",
-            "data/step2craft/shop/netherite_shop.json",
-            "data/step2craft/shop/ender_shop.json"
+            "data/stridemerchant/shop/stone_shop.json",
+            "data/stridemerchant/shop/iron_shop.json",
+            "data/stridemerchant/shop/diamond_shop.json",
+            "data/stridemerchant/shop/netherite_shop.json",
+            "data/stridemerchant/shop/ender_shop.json"
     };
 
     public static List<UnlockDefinition> loadFromConfig() {
@@ -48,7 +48,7 @@ public class ShopCatalogLoader {
 
     private static List<UnlockDefinition> loadFromResource(String resourcePath) {
         try {
-            var modContainer = FabricLoader.getInstance().getModContainer("step2craft");
+            var modContainer = FabricLoader.getInstance().getModContainer("stridemerchant");
 
             if (modContainer.isEmpty()) {
                 System.out.println("[Step2Craft] Could not find Step2Craft mod container.");
