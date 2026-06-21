@@ -219,6 +219,16 @@
       "quantity": 1,
       "isOneTime": false,
       "category": "STONE"
+    },
+    {
+      "id": "apple",
+      "itemId": "minecraft:apple",
+      "shopTab": "FOOD",
+      "sortOrder": 810,
+      "cost": 8,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "STONE"
     }
   ]
 }

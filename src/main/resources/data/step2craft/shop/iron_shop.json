@@ -30,90 +30,215 @@
       "isOneTime": false,
       "category": "IRON"
     },
-
-    ```
     {
-    "id": "spider_eye",
-    "itemId": "minecraft:spider_eye",
-    "shopTab": "MOB_DROPS",
-    "sortOrder": 410,
-    "cost": 20,
-    "quantity": 8,
-    "isOneTime": false,
-    "category": "IRON"
+      "id": "flint",
+      "itemId": "minecraft:flint",
+      "shopTab": "RESOURCES",
+      "sortOrder": 140,
+      "cost": 12,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
     },
     {
-    "id": "slime_ball",
-    "itemId": "minecraft:slime_ball",
-    "shopTab": "MOB_DROPS",
-    "sortOrder": 420,
-    "cost": 40,
-    "quantity": 4,
-    "isOneTime": false,
-    "category": "IRON"
+      "id": "bone_meal",
+      "itemId": "minecraft:bone_meal",
+      "shopTab": "RESOURCES",
+      "sortOrder": 150,
+      "cost": 18,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "IRON"
     },
     {
-    "id": "gunpowder",
-    "itemId": "minecraft:gunpowder",
-    "shopTab": "MOB_DROPS",
-    "sortOrder": 430,
-    "cost": 30,
-    "quantity": 8,
-    "isOneTime": false,
-    "category": "IRON"
-    },
-
-    {
-    "id": "dark_oak_log",
-    "itemId": "minecraft:dark_oak_log",
-    "shopTab": "WOOD",
-    "sortOrder": 510,
-    "cost": 12,
-    "quantity": 8,
-    "isOneTime": false,
-    "category": "IRON"
+      "id": "spider_eye",
+      "itemId": "minecraft:spider_eye",
+      "shopTab": "MOB_DROPS",
+      "sortOrder": 410,
+      "cost": 20,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
     },
     {
-    "id": "cherry_log",
-    "itemId": "minecraft:cherry_log",
-    "shopTab": "WOOD",
-    "sortOrder": 520,
-    "cost": 12,
-    "quantity": 8,
-    "isOneTime": false,
-    "category": "IRON"
+      "id": "slime_ball",
+      "itemId": "minecraft:slime_ball",
+      "shopTab": "MOB_DROPS",
+      "sortOrder": 420,
+      "cost": 40,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "IRON"
     },
     {
-    "id": "pale_oak_log",
-    "itemId": "minecraft:pale_oak_log",
-    "shopTab": "WOOD",
-    "sortOrder": 530,
-    "cost": 12,
-    "quantity": 8,
-    "isOneTime": false,
-    "category": "IRON"
+      "id": "gunpowder",
+      "itemId": "minecraft:gunpowder",
+      "shopTab": "MOB_DROPS",
+      "sortOrder": 430,
+      "cost": 30,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
     },
     {
-    "id": "mangrove_log",
-    "itemId": "minecraft:mangrove_log",
-    "shopTab": "WOOD",
-    "sortOrder": 540,
-    "cost": 12,
-    "quantity": 8,
-    "isOneTime": false,
-    "category": "IRON"
+      "id": "leather",
+      "itemId": "minecraft:leather",
+      "shopTab": "MOB_DROPS",
+      "sortOrder": 440,
+      "cost": 25,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
     },
     {
-    "id": "bamboo",
-    "itemId": "minecraft:bamboo",
-    "shopTab": "WOOD",
-    "sortOrder": 550,
-    "cost": 10,
-    "quantity": 16,
-    "isOneTime": false,
-    "category": "IRON"
+      "id": "dark_oak_log",
+      "itemId": "minecraft:dark_oak_log",
+      "shopTab": "WOOD",
+      "sortOrder": 510,
+      "cost": 12,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "cherry_log",
+      "itemId": "minecraft:cherry_log",
+      "shopTab": "WOOD",
+      "sortOrder": 520,
+      "cost": 12,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "pale_oak_log",
+      "itemId": "minecraft:pale_oak_log",
+      "shopTab": "WOOD",
+      "sortOrder": 530,
+      "cost": 12,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "mangrove_log",
+      "itemId": "minecraft:mangrove_log",
+      "shopTab": "WOOD",
+      "sortOrder": 540,
+      "cost": 12,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "bamboo",
+      "itemId": "minecraft:bamboo",
+      "shopTab": "WOOD",
+      "sortOrder": 550,
+      "cost": 10,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "oak_sapling",
+      "itemId": "minecraft:oak_sapling",
+      "shopTab": "WOOD",
+      "sortOrder": 560,
+      "cost": 10,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "spruce_sapling",
+      "itemId": "minecraft:spruce_sapling",
+      "shopTab": "WOOD",
+      "sortOrder": 570,
+      "cost": 10,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "birch_sapling",
+      "itemId": "minecraft:birch_sapling",
+      "shopTab": "WOOD",
+      "sortOrder": 580,
+      "cost": 10,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "jungle_sapling",
+      "itemId": "minecraft:jungle_sapling",
+      "shopTab": "WOOD",
+      "sortOrder": 590,
+      "cost": 10,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "acacia_sapling",
+      "itemId": "minecraft:acacia_sapling",
+      "shopTab": "WOOD",
+      "sortOrder": 600,
+      "cost": 10,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "lantern",
+      "itemId": "minecraft:lantern",
+      "shopTab": "UTILITY",
+      "sortOrder": 610,
+      "cost": 18,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "lead",
+      "itemId": "minecraft:lead",
+      "shopTab": "UTILITY",
+      "sortOrder": 620,
+      "cost": 35,
+      "quantity": 2,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "name_tag",
+      "itemId": "minecraft:name_tag",
+      "shopTab": "UTILITY",
+      "sortOrder": 630,
+      "cost": 75,
+      "quantity": 1,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "saddle",
+      "itemId": "minecraft:saddle",
+      "shopTab": "UTILITY",
+      "sortOrder": 640,
+      "cost": 100,
+      "quantity": 1,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "flint_and_steel",
+      "itemId": "minecraft:flint_and_steel",
+      "shopTab": "UTILITY",
+      "sortOrder": 650,
+      "cost": 30,
+      "quantity": 1,
+      "isOneTime": false,
+      "category": "IRON"
     }
-    ```
-
   ]
 }

@@ -1,0 +1,249 @@
+{
+  "items": [
+    {
+      "id": "diamond",
+      "itemId": "minecraft:diamond",
+      "shopTab": "RESOURCES",
+      "sortOrder": 110,
+      "cost": 100,
+      "quantity": 2,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "redstone",
+      "itemId": "minecraft:redstone",
+      "shopTab": "RESOURCES",
+      "sortOrder": 120,
+      "cost": 30,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "lapis_lazuli",
+      "itemId": "minecraft:lapis_lazuli",
+      "shopTab": "RESOURCES",
+      "sortOrder": 130,
+      "cost": 30,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "emerald",
+      "itemId": "minecraft:emerald",
+      "shopTab": "RESOURCES",
+      "sortOrder": 140,
+      "cost": 80,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "ender_pearl",
+      "itemId": "minecraft:ender_pearl",
+      "shopTab": "RESOURCES",
+      "sortOrder": 150,
+      "cost": 60,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+
+    {
+      "id": "amethyst_shard",
+      "itemId": "minecraft:amethyst_shard",
+      "shopTab": "BLOCKS",
+      "sortOrder": 210,
+      "cost": 25,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "amethyst_block",
+      "itemId": "minecraft:amethyst_block",
+      "shopTab": "BLOCKS",
+      "sortOrder": 220,
+      "cost": 40,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+
+    {
+      "id": "moss_block",
+      "itemId": "minecraft:moss_block",
+      "shopTab": "BLOCKS",
+      "sortOrder": 230,
+      "cost": 20,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "rooted_dirt",
+      "itemId": "minecraft:rooted_dirt",
+      "shopTab": "BLOCKS",
+      "sortOrder": 240,
+      "cost": 20,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "azalea",
+      "itemId": "minecraft:azalea",
+      "shopTab": "BLOCKS",
+      "sortOrder": 250,
+      "cost": 15,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "flowering_azalea",
+      "itemId": "minecraft:flowering_azalea",
+      "shopTab": "BLOCKS",
+      "sortOrder": 260,
+      "cost": 20,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "glow_berries",
+      "itemId": "minecraft:glow_berries",
+      "shopTab": "BLOCKS",
+      "sortOrder": 270,
+      "cost": 15,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "spore_blossom",
+      "itemId": "minecraft:spore_blossom",
+      "shopTab": "BLOCKS",
+      "sortOrder": 280,
+      "cost": 25,
+      "quantity": 2,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+
+    {
+      "id": "calcite",
+      "itemId": "minecraft:calcite",
+      "shopTab": "BLOCKS",
+      "sortOrder": 310,
+      "cost": 25,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "tuff",
+      "itemId": "minecraft:tuff",
+      "shopTab": "BLOCKS",
+      "sortOrder": 320,
+      "cost": 25,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "dripstone_block",
+      "itemId": "minecraft:dripstone_block",
+      "shopTab": "BLOCKS",
+      "sortOrder": 330,
+      "cost": 30,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "pointed_dripstone",
+      "itemId": "minecraft:pointed_dripstone",
+      "shopTab": "BLOCKS",
+      "sortOrder": 340,
+      "cost": 30,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+
+    {
+      "id": "sulfur",
+      "itemId": "minecraft:sulfur",
+      "shopTab": "BLOCKS",
+      "sortOrder": 350,
+      "cost": 30,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "cinnabar",
+      "itemId": "minecraft:cinnabar",
+      "shopTab": "BLOCKS",
+      "sortOrder": 360,
+      "cost": 35,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "sulfur_spike",
+      "itemId": "minecraft:sulfur_spike",
+      "shopTab": "BLOCKS",
+      "sortOrder": 370,
+      "cost": 40,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+
+    {
+      "id": "dark_oak_sapling",
+      "itemId": "minecraft:dark_oak_sapling",
+      "shopTab": "WOOD",
+      "sortOrder": 510,
+      "cost": 15,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "cherry_sapling",
+      "itemId": "minecraft:cherry_sapling",
+      "shopTab": "WOOD",
+      "sortOrder": 520,
+      "cost": 15,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "pale_oak_sapling",
+      "itemId": "minecraft:pale_oak_sapling",
+      "shopTab": "WOOD",
+      "sortOrder": 530,
+      "cost": 15,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "mangrove_propagule",
+      "itemId": "minecraft:mangrove_propagule",
+      "shopTab": "WOOD",
+      "sortOrder": 540,
+      "cost": 15,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    }
+  ]
+}

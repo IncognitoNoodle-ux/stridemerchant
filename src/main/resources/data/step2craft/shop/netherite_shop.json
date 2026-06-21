@@ -1,0 +1,278 @@
+{
+  "items": [
+    {
+      "id": "quartz",
+      "itemId": "minecraft:quartz",
+      "shopTab": "RESOURCES",
+      "sortOrder": 110,
+      "cost": 35,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "blaze_powder",
+      "itemId": "minecraft:blaze_powder",
+      "shopTab": "RESOURCES",
+      "sortOrder": 120,
+      "cost": 40,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "blaze_rod",
+      "itemId": "minecraft:blaze_rod",
+      "shopTab": "RESOURCES",
+      "sortOrder": 130,
+      "cost": 60,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "ghast_tear",
+      "itemId": "minecraft:ghast_tear",
+      "shopTab": "RESOURCES",
+      "sortOrder": 140,
+      "cost": 80,
+      "quantity": 2,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "nether_wart",
+      "itemId": "minecraft:nether_wart",
+      "shopTab": "RESOURCES",
+      "sortOrder": 150,
+      "cost": 30,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "magma_cream",
+      "itemId": "minecraft:magma_cream",
+      "shopTab": "RESOURCES",
+      "sortOrder": 160,
+      "cost": 50,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "netherite_scrap",
+      "itemId": "minecraft:netherite_scrap",
+      "shopTab": "RESOURCES",
+      "sortOrder": 170,
+      "cost": 400,
+      "quantity": 1,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+
+    {
+      "id": "netherrack",
+      "itemId": "minecraft:netherrack",
+      "shopTab": "BLOCKS",
+      "sortOrder": 210,
+      "cost": 15,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "soul_sand",
+      "itemId": "minecraft:soul_sand",
+      "shopTab": "BLOCKS",
+      "sortOrder": 220,
+      "cost": 25,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "soul_soil",
+      "itemId": "minecraft:soul_soil",
+      "shopTab": "BLOCKS",
+      "sortOrder": 230,
+      "cost": 25,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "magma_block",
+      "itemId": "minecraft:magma_block",
+      "shopTab": "BLOCKS",
+      "sortOrder": 240,
+      "cost": 30,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "basalt",
+      "itemId": "minecraft:basalt",
+      "shopTab": "BLOCKS",
+      "sortOrder": 250,
+      "cost": 30,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "blackstone",
+      "itemId": "minecraft:blackstone",
+      "shopTab": "BLOCKS",
+      "sortOrder": 260,
+      "cost": 35,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "nether_brick",
+      "itemId": "minecraft:nether_brick",
+      "shopTab": "BLOCKS",
+      "sortOrder": 270,
+      "cost": 35,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "glowstone",
+      "itemId": "minecraft:glowstone",
+      "shopTab": "BLOCKS",
+      "sortOrder": 280,
+      "cost": 40,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+
+    {
+      "id": "crimson_stem",
+      "itemId": "minecraft:crimson_stem",
+      "shopTab": "WOOD",
+      "sortOrder": 510,
+      "cost": 20,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "crimson_nylium",
+      "itemId": "minecraft:crimson_nylium",
+      "shopTab": "WOOD",
+      "sortOrder": 520,
+      "cost": 25,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "crimson_fungus",
+      "itemId": "minecraft:crimson_fungus",
+      "shopTab": "WOOD",
+      "sortOrder": 530,
+      "cost": 25,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "crimson_roots",
+      "itemId": "minecraft:crimson_roots",
+      "shopTab": "WOOD",
+      "sortOrder": 540,
+      "cost": 20,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "weeping_vines",
+      "itemId": "minecraft:weeping_vines",
+      "shopTab": "WOOD",
+      "sortOrder": 550,
+      "cost": 20,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "shroomlight",
+      "itemId": "minecraft:shroomlight",
+      "shopTab": "WOOD",
+      "sortOrder": 560,
+      "cost": 30,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+
+    {
+      "id": "warped_stem",
+      "itemId": "minecraft:warped_stem",
+      "shopTab": "WOOD",
+      "sortOrder": 610,
+      "cost": 20,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "warped_nylium",
+      "itemId": "minecraft:warped_nylium",
+      "shopTab": "WOOD",
+      "sortOrder": 620,
+      "cost": 25,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "warped_fungus",
+      "itemId": "minecraft:warped_fungus",
+      "shopTab": "WOOD",
+      "sortOrder": 630,
+      "cost": 25,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "warped_roots",
+      "itemId": "minecraft:warped_roots",
+      "shopTab": "WOOD",
+      "sortOrder": 640,
+      "cost": 20,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "twisting_vines",
+      "itemId": "minecraft:twisting_vines",
+      "shopTab": "WOOD",
+      "sortOrder": 650,
+      "cost": 20,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+
+    {
+      "id": "netherite_upgrade_smithing_template",
+      "itemId": "minecraft:netherite_upgrade_smithing_template",
+      "shopTab": "UTILITY",
+      "sortOrder": 810,
+      "cost": 500,
+      "quantity": 1,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "items": [
+    {
+      "id": "end_stone",
+      "itemId": "minecraft:end_stone",
+      "shopTab": "BLOCKS",
+      "sortOrder": 110,
+      "cost": 40,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "ENDER"
+    },
+    {
+      "id": "purpur_block",
+      "itemId": "minecraft:purpur_block",
+      "shopTab": "BLOCKS",
+      "sortOrder": 120,
+      "cost": 60,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "ENDER"
+    },
+    {
+      "id": "chorus_fruit",
+      "itemId": "minecraft:chorus_fruit",
+      "shopTab": "RESOURCES",
+      "sortOrder": 210,
+      "cost": 35,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "ENDER"
+    },
+    {
+      "id": "popped_chorus_fruit",
+      "itemId": "minecraft:popped_chorus_fruit",
+      "shopTab": "RESOURCES",
+      "sortOrder": 220,
+      "cost": 45,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "ENDER"
+    },
+    {
+      "id": "chorus_flower",
+      "itemId": "minecraft:chorus_flower",
+      "shopTab": "RESOURCES",
+      "sortOrder": 230,
+      "cost": 60,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "ENDER"
+    },
+    {
+      "id": "end_rod",
+      "itemId": "minecraft:end_rod",
+      "shopTab": "UTILITY",
+      "sortOrder": 310,
+      "cost": 70,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "ENDER"
+    },
+    {
+      "id": "dragon_breath",
+      "itemId": "minecraft:dragon_breath",
+      "shopTab": "UTILITY",
+      "sortOrder": 320,
+      "cost": 120,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "ENDER"
+    },
+    {
+      "id": "shulker_shell",
+      "itemId": "minecraft:shulker_shell",
+      "shopTab": "MOB_DROPS",
+      "sortOrder": 410,
+      "cost": 150,
+      "quantity": 1,
+      "isOneTime": false,
+      "category": "ENDER"
+    },
+    {
+      "id": "totem_of_undying",
+      "itemId": "minecraft:totem_of_undying",
+      "shopTab": "UTILITY",
+      "sortOrder": 510,
+      "cost": 1000,
+      "quantity": 1,
+      "isOneTime": false,
+      "category": "ENDER"
+    },
+    {
+      "id": "elytra",
+      "itemId": "minecraft:elytra",
+      "shopTab": "UTILITY",
+      "sortOrder": 520,
+      "cost": 3000,
+      "quantity": 1,
+      "isOneTime": false,
+      "category": "ENDER"
+    }
+  ]
+}
