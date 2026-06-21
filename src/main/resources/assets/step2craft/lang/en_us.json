@@ -3,7 +3,7 @@
   "gui.step2craft.storefront.open_shop": "Open Shop",
   "gui.step2craft.storefront.open_journal": "Open Journal",
 
-  "gui.step2craft.journal.title": "Step2Craft Journal",
+  "gui.step2craft.journal.title": "StrideMerchant Journal",
   "gui.step2craft.journal.lifetime_steps": "Lifetime Steps:",
   "gui.step2craft.journal.credits": "Credits:",
   "gui.step2craft.journal.current_tier": "Current Tier:",
@@ -16,9 +16,9 @@
   "gui.step2craft.journal.max": "MAX",
 
 
-  "gui.step2craft.merchant.title": "Step2Craft Merchant",
+  "gui.step2craft.merchant.title": "StrideMerchant Merchant",
   "gui.step2craft.merchant.welcome_1": "Welcome to the",
-  "gui.step2craft.merchant.welcome_2": "Step2Craft Merchant.",
+  "gui.step2craft.merchant.welcome_2": "StrideMerchant Merchant.",
   "gui.step2craft.merchant.info_1": "New items become available",
   "gui.step2craft.merchant.info_2": "as your store tier increases."
 }

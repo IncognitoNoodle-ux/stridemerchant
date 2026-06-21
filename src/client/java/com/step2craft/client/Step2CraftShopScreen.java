@@ -29,7 +29,7 @@ public class Step2CraftShopScreen extends Screen {
     private int scrollOffset = 0;
 
     public Step2CraftShopScreen(GlobalCreditProfile profile) {
-        super(Component.literal("Step2Craft Shop"));
+        super(Component.literal("StrideMerchant Shop"));
         this.profile = profile;
         refreshAvailableUnlocks();
     }

@@ -3,7 +3,7 @@
   "gui.step2craft.storefront.open_shop": "ショップを開く",
   "gui.step2craft.storefront.open_journal": "ジャーナルを開く",
 
-  "gui.step2craft.journal.title": "Step2Craft ジャーナル",
+  "gui.step2craft.journal.title": "StrideMerchant ジャーナル",
   "gui.step2craft.journal.lifetime_steps": "合計歩数:",
   "gui.step2craft.journal.credits": "クレジット:",
   "gui.step2craft.journal.current_tier": "現在のティア:",
@@ -15,9 +15,9 @@
   "gui.step2craft.journal.undo_last_entry": "[ 最後の入力を取り消す ]",
   "gui.step2craft.journal.max": "MAX",
 
-  "gui.step2craft.merchant.title": "Step2Craft商人",
+  "gui.step2craft.merchant.title": "StrideMerchant 商人",
   "gui.step2craft.merchant.welcome_1": "ようこそ",
-  "gui.step2craft.merchant.welcome_2": "Step2Craft商人へ。",
+  "gui.step2craft.merchant.welcome_2": "StrideMerchant 商人へ。",
   "gui.step2craft.merchant.info_1": "ストアティアが上がると",
   "gui.step2craft.merchant.info_2": "新しい商品が解放されます。"
 

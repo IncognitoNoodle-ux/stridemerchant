@@ -40,7 +40,7 @@ public class Step2CraftShopCounterScreen extends Screen {
     private int imageHeight;
 
     public Step2CraftShopCounterScreen(GlobalCreditProfile profile) {
-        super(Component.literal("Step2Craft Storefront"));
+        super(Component.literal("StrideMerchant Storefront"));
         this.profile = profile;
     }
 
