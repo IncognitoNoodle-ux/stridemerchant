@@ -12,13 +12,13 @@ import net.minecraft.resources.Identifier;
 public class StrideMerchantPlayerDashboardScreen extends Screen {
 
     private static final Identifier BOOK_TEXTURE =
-            Identifier.parse("step2craft:textures/gui/stridemerchant_book.png");
+            Identifier.parse("stridemerchant:textures/gui/stridemerchant_book.png");
 
     private static final Identifier STOREFRONT_TEXTURE =
-            Identifier.parse("step2craft:textures/gui/stridemerchant_storefront.png");
+            Identifier.parse("stridemerchant:textures/gui/stridemerchant_storefront.png");
 
     private static final Identifier ENTRY_FIELD_TEXTURE =
-            Identifier.parse("step2craft:textures/gui/stridemerchant_entry_field.png");
+            Identifier.parse("stridemerchant:textures/gui/stridemerchant_entry_field.png");
 
     private static final int BOOK_TEXTURE_WIDTH = 512;
     private static final int BOOK_TEXTURE_HEIGHT = 512;

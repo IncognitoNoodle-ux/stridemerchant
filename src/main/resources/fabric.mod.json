@@ -9,7 +9,7 @@
 	],
 	"contact": {},
 	"license": "ARR",
-	"icon": "assets/step2craft/icon.png",
+	"icon": "assets/stridemerchant/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [

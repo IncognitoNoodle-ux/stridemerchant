@@ -12,13 +12,13 @@ import java.util.function.Predicate;
 public class MerchantTabRenderer {
 
     private static final Identifier MERCHANT_TAB_NORMAL_TEXTURE =
-            Identifier.parse("step2craft:textures/gui/merchant_tab_normal.png");
+            Identifier.parse("stridemerchant:textures/gui/merchant_tab_normal.png");
 
     private static final Identifier MERCHANT_TAB_HOVER_TEXTURE =
-            Identifier.parse("step2craft:textures/gui/merchant_tab_hover.png");
+            Identifier.parse("stridemerchant:textures/gui/merchant_tab_hover.png");
 
     private static final Identifier MERCHANT_TAB_SELECTED_TEXTURE =
-            Identifier.parse("step2craft:textures/gui/merchant_tab_selected.png");
+            Identifier.parse("stridemerchant:textures/gui/merchant_tab_selected.png");
 
     private static final int TAB_TEX_W = 256;
     private static final int TAB_TEX_H = 64;

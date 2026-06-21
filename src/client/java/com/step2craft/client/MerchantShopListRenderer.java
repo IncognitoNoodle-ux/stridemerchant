@@ -14,7 +14,7 @@ import java.util.function.Function;
 public class MerchantShopListRenderer {
 
     private static final Identifier LOCK_TEXTURE =
-            Identifier.parse("step2craft:textures/gui/merchant_lock.png");
+            Identifier.parse("stridemerchant:textures/gui/merchant_lock.png");
 
     private static final int LOCK_SOURCE_W = 430;
     private static final int LOCK_SOURCE_H = 448;
