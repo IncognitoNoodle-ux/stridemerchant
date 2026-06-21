@@ -14,7 +14,7 @@ import net.minecraft.resources.Identifier;
 import java.util.Comparator;
 import java.util.List;
 
-public class Step2CraftShopScreen extends Screen {
+public class StrideMerchantShopScreen extends Screen {
 
     private static final Identifier TRADE_TEXTURE =
             Identifier.parse("step2craft:textures/gui/step2craft_trade_screen.png");
@@ -28,7 +28,7 @@ public class Step2CraftShopScreen extends Screen {
     private String feedbackMessage = "Click an item to buy it.";
     private int scrollOffset = 0;
 
-    public Step2CraftShopScreen(GlobalCreditProfile profile) {
+    public StrideMerchantShopScreen(GlobalCreditProfile profile) {
         super(Component.literal("StrideMerchant Shop"));
         this.profile = profile;
         refreshAvailableUnlocks();
@@ -359,7 +359,7 @@ public class Step2CraftShopScreen extends Screen {
 
     private void returnToStorefront() {
         if (this.minecraft != null) {
-            this.minecraft.setScreenAndShow(new Step2CraftShopCounterScreen(profile));
+            this.minecraft.setScreenAndShow(new StrideMerchantShopCounterScreen(profile));
         }
     }
 

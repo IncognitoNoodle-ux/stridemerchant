@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
-public class Step2CraftPlayerDashboardScreen extends Screen {
+public class StrideMerchantPlayerDashboardScreen extends Screen {
 
     private static final Identifier BOOK_TEXTURE =
             Identifier.parse("step2craft:textures/gui/step2craft_book.png");
@@ -77,7 +77,7 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
 
     private boolean inputFocused;
 
-    public Step2CraftPlayerDashboardScreen(GlobalCreditProfile profile) {
+    public StrideMerchantPlayerDashboardScreen(GlobalCreditProfile profile) {
         super(Component.translatable("gui.step2craft.journal.title"));
         this.profile = profile;
         this.stepEntryText = "";
@@ -491,7 +491,7 @@ public class Step2CraftPlayerDashboardScreen extends Screen {
 
     private void returnToStorefront() {
         if (this.minecraft != null) {
-            this.minecraft.setScreenAndShow(new Step2CraftShopCounterScreen(profile));
+            this.minecraft.setScreenAndShow(new StrideMerchantShopCounterScreen(profile));
         }
     }
 

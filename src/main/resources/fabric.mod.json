@@ -13,10 +13,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.step2craft.Step2Craft"
+			"com.step2craft.StrideMerchant"
 		],
 		"client": [
-			"com.step2craft.client.Step2CraftClient"
+			"com.step2craft.client.StrideMerchantClient"
 		]
 	},
 	"depends": {

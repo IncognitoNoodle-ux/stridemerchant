@@ -13,7 +13,7 @@ import org.lwjgl.glfw.GLFW;
 import java.text.NumberFormat;
 import java.util.Locale;
 
-public class Step2CraftShopCounterScreen extends Screen {
+public class StrideMerchantShopCounterScreen extends Screen {
 
     private static final Identifier STOREFRONT_TEXTURE =
             Identifier.parse("step2craft:textures/gui/step2craft_storefront.png");
@@ -39,7 +39,7 @@ public class Step2CraftShopCounterScreen extends Screen {
     private int imageWidth;
     private int imageHeight;
 
-    public Step2CraftShopCounterScreen(GlobalCreditProfile profile) {
+    public StrideMerchantShopCounterScreen(GlobalCreditProfile profile) {
         super(Component.literal("StrideMerchant Storefront"));
         this.profile = profile;
     }
@@ -125,13 +125,13 @@ public class Step2CraftShopCounterScreen extends Screen {
 
     private void openShopScreen() {
         if (this.minecraft != null) {
-            this.minecraft.setScreenAndShow(new Step2CraftShopScreen(profile));
+            this.minecraft.setScreenAndShow(new StrideMerchantShopScreen(profile));
         }
     }
 
     private void openJournalScreen() {
         if (this.minecraft != null) {
-            this.minecraft.setScreenAndShow(new Step2CraftPlayerDashboardScreen(profile));
+            this.minecraft.setScreenAndShow(new StrideMerchantPlayerDashboardScreen(profile));
         }
     }
 
