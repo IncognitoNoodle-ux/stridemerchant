@@ -53,7 +53,7 @@ public class MerchantHeaderRenderer {
         graphics.text(
                 font,
                 Component.literal(creditText),
-                layout.imageX() + (int) (layout.imageWidth() * 0.330F),
+                layout.imageX() + (int) (layout.imageWidth() * 0.795F),
                 layout.imageY() + (int) (layout.imageHeight() * 0.925F),
                 0xFFFFDD55,
                 false
@@ -62,7 +62,7 @@ public class MerchantHeaderRenderer {
         graphics.text(
                 font,
                 Component.literal(tierText),
-                layout.imageX() + (int) (layout.imageWidth() * 0.715F),
+                layout.imageX() + (int) (layout.imageWidth() * 0.300F),
                 layout.imageY() + (int) (layout.imageHeight() * 0.925F),
                 0xFFFFFFFF,
                 false

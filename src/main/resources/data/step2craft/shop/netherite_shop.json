@@ -10,37 +10,7 @@
       "isOneTime": false,
       "category": "NETHERITE"
     },
-    {
-      "id": "blaze_powder",
-      "itemId": "minecraft:blaze_powder",
-      "shopTab": "RESOURCES",
-      "sortOrder": 120,
-      "cost": 40,
-      "quantity": 8,
-      "isOneTime": false,
-      "category": "NETHERITE"
-    },
-    {
-      "id": "blaze_rod",
-      "itemId": "minecraft:blaze_rod",
-      "shopTab": "RESOURCES",
-      "sortOrder": 130,
-      "cost": 60,
-      "quantity": 4,
-      "isOneTime": false,
-      "category": "NETHERITE"
-    },
-    {
-      "id": "ghast_tear",
-      "itemId": "minecraft:ghast_tear",
-      "shopTab": "RESOURCES",
-      "sortOrder": 140,
-      "cost": 80,
-      "quantity": 2,
-      "isOneTime": false,
-      "category": "NETHERITE"
-    },
-    {
+     {
       "id": "nether_wart",
       "itemId": "minecraft:nether_wart",
       "shopTab": "RESOURCES",
@@ -50,17 +20,7 @@
       "isOneTime": false,
       "category": "NETHERITE"
     },
-    {
-      "id": "magma_cream",
-      "itemId": "minecraft:magma_cream",
-      "shopTab": "RESOURCES",
-      "sortOrder": 160,
-      "cost": 50,
-      "quantity": 4,
-      "isOneTime": false,
-      "category": "NETHERITE"
-    },
-    {
+      {
       "id": "netherite_scrap",
       "itemId": "minecraft:netherite_scrap",
       "shopTab": "RESOURCES",
@@ -151,7 +111,36 @@
       "isOneTime": false,
       "category": "NETHERITE"
     },
-
+    {
+      "id": "blaze_rod",
+      "itemId": "minecraft:blaze_rod",
+      "shopTab": "MOB_DROPS",
+      "sortOrder": 410,
+      "cost": 60,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "ghast_tear",
+      "itemId": "minecraft:ghast_tear",
+      "shopTab": "MOB_DROPS",
+      "sortOrder": 420,
+      "cost": 80,
+      "quantity": 2,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
+    {
+      "id": "magma_cream",
+      "itemId": "minecraft:magma_cream",
+      "shopTab": "MOB_DROPS",
+      "sortOrder": 430,
+      "cost": 50,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "NETHERITE"
+    },
     {
       "id": "crimson_stem",
       "itemId": "minecraft:crimson_stem",

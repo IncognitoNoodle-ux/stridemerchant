@@ -1,6 +1,6 @@
 {
   "items": [
-    {
+        {
       "id": "iron_ingot",
       "itemId": "minecraft:iron_ingot",
       "shopTab": "RESOURCES",
@@ -46,6 +46,26 @@
       "shopTab": "RESOURCES",
       "sortOrder": 150,
       "cost": 18,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "cobbled_deepslate",
+      "itemId": "minecraft:cobbled_deepslate",
+      "shopTab": "BLOCKS",
+      "sortOrder": 220,
+      "cost": 8,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "glass",
+      "itemId": "minecraft:glass",
+      "shopTab": "BLOCKS",
+      "sortOrder": 230,
+      "cost": 10,
       "quantity": 16,
       "isOneTime": false,
       "category": "IRON"

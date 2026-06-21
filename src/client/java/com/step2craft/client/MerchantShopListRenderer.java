@@ -4,12 +4,21 @@ import com.step2craft.profile.GlobalCreditProfile;
 import com.step2craft.shop.UnlockDefinition;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Function;
 
 public class MerchantShopListRenderer {
+
+    private static final Identifier LOCK_TEXTURE =
+            Identifier.parse("step2craft:textures/gui/merchant_lock.png");
+
+    private static final int LOCK_SOURCE_W = 430;
+    private static final int LOCK_SOURCE_H = 448;
+    private static final int LOCK_DRAW_SIZE = 12;
 
     public static UnlockDefinition drawShopList(
             GuiGraphicsExtractor graphics,
@@ -54,14 +63,19 @@ public class MerchantShopListRenderer {
             UnlockDefinition unlock = filteredUnlocks.get(itemIndex);
 
             boolean hovered = isInside(mouseX, mouseY, x, y, rowHitboxWidth, rowHeight);
+            boolean tierLocked = !profile.hasShopCategory(unlock.getCategory());
 
             if (hovered) {
                 hoveredUnlock = unlock;
                 graphics.fill(x - 6, y - 3, rowHighlightRightX, y + rowHeight - 3, 0x40FFD700);
             }
 
+            if (tierLocked) {
+                graphics.fill(x - 6, y - 3, rowHighlightRightX, y + rowHeight - 3, 0x55333333);
+            }
+
             boolean affordable = profile.canAfford(unlock.getCost());
-            int rowColor = affordable ? 0xFF222222 : 0xFF444444;
+            int rowColor = getRowColor(affordable, tierLocked);
 
             ItemStack iconStack = iconFactory.apply(unlock);
             iconStack.setCount(unlock.getQuantity());
@@ -70,6 +84,10 @@ public class MerchantShopListRenderer {
             graphics.text(font, Component.literal(iconStack.getHoverName().getString()), x + 24, y + 1, rowColor, false);
             graphics.text(font, Component.literal("x" + unlock.getQuantity()), quantityColumnX, y + 1, rowColor, false);
             graphics.text(font, Component.literal(String.valueOf(unlock.getCost())), costColumnX, y + 1, rowColor, false);
+
+            if (tierLocked) {
+                drawLockIcon(graphics, costColumnX + 55, y + 2);
+            }
 
             y += rowHeight;
 
@@ -112,6 +130,35 @@ public class MerchantShopListRenderer {
         }
 
         return null;
+    }
+
+    private static int getRowColor(boolean affordable, boolean tierLocked) {
+        if (tierLocked) {
+            return 0xFF666666;
+        }
+
+        if (!affordable) {
+            return 0xFF444444;
+        }
+
+        return 0xFF222222;
+    }
+
+    private static void drawLockIcon(GuiGraphicsExtractor graphics, int x, int y) {
+        graphics.blit(
+                RenderPipelines.GUI_TEXTURED,
+                LOCK_TEXTURE,
+                x,
+                y,
+                0.0F,
+                0.0F,
+                LOCK_DRAW_SIZE,
+                LOCK_DRAW_SIZE,
+                LOCK_SOURCE_W,
+                LOCK_SOURCE_H,
+                LOCK_SOURCE_W,
+                LOCK_SOURCE_H
+        );
     }
 
     private static boolean isInside(double mouseX, double mouseY, int x, int y, int width, int height) {

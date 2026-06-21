@@ -1,6 +1,7 @@
 package com.step2craft.client;
 
 import com.step2craft.profile.GlobalCreditProfile;
+import com.step2craft.shop.ShopCategory;
 import com.step2craft.shop.ShopTab;
 import com.step2craft.shop.UnlockDefinition;
 import com.step2craft.shop.UnlockRegistry;
@@ -10,6 +11,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
+import java.util.Comparator;
 import java.util.List;
 
 public class Step2CraftShopScreen extends Screen {
@@ -33,9 +35,38 @@ public class Step2CraftShopScreen extends Screen {
     }
 
     private void refreshAvailableUnlocks() {
-        this.availableUnlocks = UnlockRegistry.getAvailableFor(profile);
+        this.availableUnlocks = getVisibleUnlocksForProfile();
         tabState.ensureSelectedTabHasItems(availableUnlocks);
         clampScrollOffset();
+    }
+
+    private List<UnlockDefinition> getVisibleUnlocksForProfile() {
+        ShopCategory nextLockedCategory = getNextLockedCategory();
+
+        return UnlockRegistry.getAll()
+                .stream()
+                .filter(unlock -> profile.hasShopCategory(unlock.getCategory()) ||
+                        unlock.getCategory() == nextLockedCategory)
+                .sorted(Comparator
+                        .comparingInt((UnlockDefinition unlock) -> unlock.getCategory().ordinal())
+                        .thenComparing(unlock -> unlock.getShopTab().ordinal())
+                        .thenComparingInt(UnlockDefinition::getSortOrder)
+                        .thenComparing(UnlockDefinition::getId))
+                .toList();
+    }
+
+    private ShopCategory getNextLockedCategory() {
+        for (ShopCategory category : ShopCategory.values()) {
+            if (!profile.hasShopCategory(category)) {
+                return category;
+            }
+        }
+
+        return null;
+    }
+
+    private boolean isLockedTierUnlock(UnlockDefinition unlock) {
+        return unlock != null && !profile.hasShopCategory(unlock.getCategory());
     }
 
     @Override
@@ -274,6 +305,11 @@ public class Step2CraftShopScreen extends Screen {
 
         if (clickedUnlock == null) {
             return false;
+        }
+
+        if (isLockedTierUnlock(clickedUnlock)) {
+            feedbackMessage = "This tier is not unlocked yet.";
+            return true;
         }
 
         handleBuyAttempt(clickedUnlock);

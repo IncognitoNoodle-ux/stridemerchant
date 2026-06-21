@@ -40,16 +40,6 @@
       "isOneTime": false,
       "category": "DIAMOND"
     },
-    {
-      "id": "ender_pearl",
-      "itemId": "minecraft:ender_pearl",
-      "shopTab": "RESOURCES",
-      "sortOrder": 150,
-      "cost": 60,
-      "quantity": 4,
-      "isOneTime": false,
-      "category": "DIAMOND"
-    },
 
     {
       "id": "amethyst_shard",
@@ -204,7 +194,26 @@
       "isOneTime": false,
       "category": "DIAMOND"
     },
-
+    {
+      "id": "obsidian",
+      "itemId": "minecraft:obsidian",
+      "shopTab": "BLOCKS",
+      "sortOrder": 380,
+      "cost": 50,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
+    {
+      "id": "ender_pearl",
+      "itemId": "minecraft:ender_pearl",
+      "shopTab": "MOB_DROPS",
+      "sortOrder": 450,
+      "cost": 60,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "DIAMOND"
+    },
     {
       "id": "dark_oak_sapling",
       "itemId": "minecraft:dark_oak_sapling",
