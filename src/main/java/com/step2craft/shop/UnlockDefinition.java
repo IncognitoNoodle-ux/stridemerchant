@@ -10,6 +10,8 @@ public class UnlockDefinition {
     private final ShopCategory category;
     private final PriceClass priceClass;
     private final PurchaseType purchaseType;
+    private final ShopTab shopTab;
+    private final int sortOrder;
 
     public UnlockDefinition(
             String id,
@@ -21,6 +23,32 @@ public class UnlockDefinition {
             PriceClass priceClass,
             PurchaseType purchaseType
     ) {
+        this(
+                id,
+                displayName,
+                itemId,
+                cost,
+                quantity,
+                category,
+                priceClass,
+                purchaseType,
+                ShopTab.BLOCKS,
+                0
+        );
+    }
+
+    public UnlockDefinition(
+            String id,
+            String displayName,
+            String itemId,
+            int cost,
+            int quantity,
+            ShopCategory category,
+            PriceClass priceClass,
+            PurchaseType purchaseType,
+            ShopTab shopTab,
+            int sortOrder
+    ) {
         this.id = id;
         this.displayName = displayName;
         this.itemId = itemId;
@@ -29,6 +57,8 @@ public class UnlockDefinition {
         this.category = category;
         this.priceClass = priceClass;
         this.purchaseType = purchaseType;
+        this.shopTab = shopTab == null ? ShopTab.BLOCKS : shopTab;
+        this.sortOrder = sortOrder;
     }
 
     public String getId() {
@@ -63,6 +93,14 @@ public class UnlockDefinition {
         return purchaseType;
     }
 
+    public ShopTab getShopTab() {
+        return shopTab;
+    }
+
+    public int getSortOrder() {
+        return sortOrder;
+    }
+
     public boolean isRepeatable() {
         return purchaseType == PurchaseType.REPEATABLE;
     }
@@ -71,10 +109,6 @@ public class UnlockDefinition {
         return purchaseType == PurchaseType.ONE_TIME;
     }
 
-    /**
-     * Future JSON support.
-     * Converts string values loaded from JSON into a valid UnlockDefinition.
-     */
     public static UnlockDefinition fromJson(
             String id,
             String displayName,
@@ -85,9 +119,36 @@ public class UnlockDefinition {
             String priceClassId,
             String purchaseTypeId
     ) {
+        return fromJson(
+                id,
+                displayName,
+                itemId,
+                cost,
+                quantity,
+                categoryId,
+                priceClassId,
+                purchaseTypeId,
+                "BLOCKS",
+                0
+        );
+    }
+
+    public static UnlockDefinition fromJson(
+            String id,
+            String displayName,
+            String itemId,
+            int cost,
+            int quantity,
+            String categoryId,
+            String priceClassId,
+            String purchaseTypeId,
+            String shopTabId,
+            int sortOrder
+    ) {
         ShopCategory category = ShopCategory.valueOf(categoryId.toUpperCase());
         PriceClass priceClass = PriceClass.valueOf(priceClassId.toUpperCase());
         PurchaseType purchaseType = PurchaseType.valueOf(purchaseTypeId.toUpperCase());
+        ShopTab shopTab = ShopTab.valueOf(shopTabId.toUpperCase());
 
         return new UnlockDefinition(
                 id,
@@ -97,7 +158,9 @@ public class UnlockDefinition {
                 quantity,
                 category,
                 priceClass,
-                purchaseType
+                purchaseType,
+                shopTab,
+                sortOrder
         );
     }
 
@@ -112,6 +175,8 @@ public class UnlockDefinition {
                 ", category=" + category +
                 ", priceClass=" + priceClass +
                 ", purchaseType=" + purchaseType +
+                ", shopTab=" + shopTab +
+                ", sortOrder=" + sortOrder +
                 '}';
     }
 }
