@@ -9,11 +9,11 @@ public class GlobalCreditProfileManager {
         if (profile == null) {
             profile = GlobalCreditProfileStorage.load();
 
-            System.out.println("[Step2Craft] Profile loaded.");
-            System.out.println("[Step2Craft] Total Credits: " + profile.getTotalCredits());
-            System.out.println("[Step2Craft] Lifetime Steps: " + profile.getLifetimeSteps());
-            System.out.println("[Step2Craft] Current Tier: " + profile.getCurrentTier());
-            System.out.println("[Step2Craft] Unlocked Shop Categories: " + profile.getUnlockedShopCategories());
+            System.out.println("[StrideMerchant] Profile loaded.");
+            System.out.println("[StrideMerchant] Total Credits: " + profile.getTotalCredits());
+            System.out.println("[StrideMerchant] Lifetime Steps: " + profile.getLifetimeSteps());
+            System.out.println("[StrideMerchant] Current Tier: " + profile.getCurrentTier());
+            System.out.println("[StrideMerchant] Unlocked Shop Categories: " + profile.getUnlockedShopCategories());
         }
 
         return profile;

@@ -15,7 +15,7 @@ public class StrideMerchantClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 
-		System.out.println("[Step2Craft] Client initialized!");
+		System.out.println("[StrideMerchant] Client initialized!");
 
 		openShopKey = KeyMappingHelper.registerKeyMapping(
 				new KeyMapping(
@@ -33,7 +33,7 @@ public class StrideMerchantClient implements ClientModInitializer {
 
 			while (openShopKey.consumeClick()) {
 
-				System.out.println("[Step2Craft] Open Shop key pressed");
+				System.out.println("[StrideMerchant] Open Shop key pressed");
 
 				GlobalCreditProfile profile =
 						GlobalCreditProfileManager.loadProfile();

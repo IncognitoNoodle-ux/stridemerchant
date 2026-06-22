@@ -24,7 +24,7 @@ public class UnlockRegistry {
         List<UnlockDefinition> jsonUnlocks = ShopCatalogLoader.loadFromConfig();
 
         if (jsonUnlocks.isEmpty()) {
-            System.out.println("[Step2Craft] Using hardcoded fallback shop catalog. Items: " + UNLOCKS.size());
+            System.out.println("[StrideMerchant] Using hardcoded fallback shop catalog. Items: " + UNLOCKS.size());
             return;
         }
 
@@ -34,7 +34,7 @@ public class UnlockRegistry {
             register(definition);
         }
 
-        System.out.println("[Step2Craft] Using JSON shop catalog. Items: " + UNLOCKS.size());
+        System.out.println("[StrideMerchant] Using JSON shop catalog. Items: " + UNLOCKS.size());
     }
 
     private static void loadDefaultUnlocks() {
@@ -65,17 +65,17 @@ public class UnlockRegistry {
         register(new UnlockDefinition("ender_shulker_shell", "Shulker Shell", "minecraft:shulker_shell", 2500, 1, ShopCategory.ENDER, PriceClass.LUXURY, PurchaseType.REPEATABLE, ShopTab.RESOURCES, 110));
         register(new UnlockDefinition("ender_chorus_fruit", "Chorus Fruit", "minecraft:chorus_fruit", 500, 8, ShopCategory.ENDER, PriceClass.STANDARD, PurchaseType.REPEATABLE, ShopTab.RESOURCES, 120));
 
-        System.out.println("[Step2Craft] Loaded default hardcoded shop catalog. Items: " + UNLOCKS.size());
+        System.out.println("[StrideMerchant] Loaded default hardcoded shop catalog. Items: " + UNLOCKS.size());
     }
 
     private static void register(UnlockDefinition definition) {
         if (definition == null) {
-            System.out.println("[Step2Craft] Skipped null unlock definition.");
+            System.out.println("[StrideMerchant] Skipped null unlock definition.");
             return;
         }
 
         if (definition.getId() == null || definition.getId().isBlank()) {
-            System.out.println("[Step2Craft] Skipped unlock with missing id: " + definition);
+            System.out.println("[StrideMerchant] Skipped unlock with missing id: " + definition);
             return;
         }
 
@@ -116,29 +116,29 @@ public class UnlockRegistry {
         UnlockDefinition unlock = get(unlockId);
 
         if (unlock == null) {
-            System.out.println("[Step2Craft] Purchase failed. Unlock does not exist: " + unlockId);
+            System.out.println("[StrideMerchant] Purchase failed. Unlock does not exist: " + unlockId);
             return false;
         }
 
         if (!profile.hasShopCategory(unlock.getCategory())) {
-            System.out.println("[Step2Craft] Purchase failed. Locked shop category: " + unlock.getCategory());
+            System.out.println("[StrideMerchant] Purchase failed. Locked shop category: " + unlock.getCategory());
             return false;
         }
 
         if (unlock.isOneTime() && profile.hasUnlock(unlockId)) {
-            System.out.println("[Step2Craft] Purchase failed. Already owned one-time item: " + unlockId);
+            System.out.println("[StrideMerchant] Purchase failed. Already owned one-time item: " + unlockId);
             return false;
         }
 
         if (!profile.canAfford(unlock.getCost())) {
-            System.out.println("[Step2Craft] Purchase failed. Insufficient credits. Cost: " + unlock.getCost());
+            System.out.println("[StrideMerchant] Purchase failed. Insufficient credits. Cost: " + unlock.getCost());
             return false;
         }
 
         boolean spent = profile.spendCredits(unlock.getCost());
 
         if (!spent) {
-            System.out.println("[Step2Craft] Purchase failed during credit spend: " + unlockId);
+            System.out.println("[StrideMerchant] Purchase failed during credit spend: " + unlockId);
             return false;
         }
 
@@ -146,10 +146,10 @@ public class UnlockRegistry {
             profile.addUnlock(unlockId);
         }
 
-        System.out.println("[Step2Craft] Purchase successful: " + unlock.getDisplayName());
-        System.out.println("[Step2Craft] Quantity: " + unlock.getQuantity());
-        System.out.println("[Step2Craft] Purchase type: " + unlock.getPurchaseType());
-        System.out.println("[Step2Craft] Remaining credits: " + profile.getTotalCredits());
+        System.out.println("[StrideMerchant] Purchase successful: " + unlock.getDisplayName());
+        System.out.println("[StrideMerchant] Quantity: " + unlock.getQuantity());
+        System.out.println("[StrideMerchant] Purchase type: " + unlock.getPurchaseType());
+        System.out.println("[StrideMerchant] Remaining credits: " + profile.getTotalCredits());
 
         return true;
     }

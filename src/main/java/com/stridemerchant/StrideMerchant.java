@@ -9,7 +9,7 @@ public class StrideMerchant implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		System.out.println("[Step2Craft] Mod initialized!");
+		System.out.println("[StrideMerchant] Mod initialized!");
 		GlobalCreditProfileManager.loadProfile();
 	}
 }

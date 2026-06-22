@@ -71,7 +71,7 @@ public class GlobalCreditProfile {
         boolean added = getUnlockedShopCategories().add(category.getId());
 
         if (added) {
-            System.out.println("[Step2Craft] Shop category unlocked: " + category.getId());
+            System.out.println("[StrideMerchant] Shop category unlocked: " + category.getId());
         }
     }
 
@@ -103,7 +103,7 @@ public class GlobalCreditProfile {
         updateCurrentTier();
         rebuildUnlockedShopCategories();
 
-        System.out.println("[Step2Craft] Undid last step entry: " + actualStepsToRemove);
+        System.out.println("[StrideMerchant] Undid last step entry: " + actualStepsToRemove);
     }
 
     public void addCredits(long creditsToAdd) {
@@ -139,7 +139,7 @@ public class GlobalCreditProfile {
         boolean added = getOwnedUnlockIds().add(unlockId);
 
         if (added) {
-            System.out.println("[Step2Craft] Unlock owned: " + unlockId);
+            System.out.println("[StrideMerchant] Unlock owned: " + unlockId);
         }
     }
 
@@ -148,7 +148,7 @@ public class GlobalCreditProfile {
 
         if (newTier != getCurrentTier()) {
             System.out.println(
-                    "[Step2Craft] Milestone tier changed: "
+                    "[StrideMerchant] Milestone tier changed: "
                             + getCurrentTier()
                             + " -> "
                             + newTier

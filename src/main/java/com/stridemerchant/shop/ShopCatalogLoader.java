@@ -34,16 +34,16 @@ public class ShopCatalogLoader {
         }
 
         if (definitions.isEmpty()) {
-            System.out.println("[Step2Craft] No bundled JSON shop catalog items were loaded.");
+            System.out.println("[StrideMerchant] No bundled JSON shop catalog items were loaded.");
         } else {
-            System.out.println("[Step2Craft] Loaded bundled JSON shop catalog. Items: " + definitions.size());
+            System.out.println("[StrideMerchant] Loaded bundled JSON shop catalog. Items: " + definitions.size());
         }
 
         return definitions;
     }
 
     public static void createDefaultCatalogIfMissing(Collection<UnlockDefinition> defaultDefinitions) {
-        System.out.println("[Step2Craft] Bundled shop catalog is used. Config catalog creation skipped.");
+        System.out.println("[StrideMerchant] Bundled shop catalog is used. Config catalog creation skipped.");
     }
 
     private static List<UnlockDefinition> loadFromResource(String resourcePath) {
@@ -51,14 +51,14 @@ public class ShopCatalogLoader {
             var modContainer = FabricLoader.getInstance().getModContainer("stridemerchant");
 
             if (modContainer.isEmpty()) {
-                System.out.println("[Step2Craft] Could not find Step2Craft mod container.");
+                System.out.println("[StrideMerchant] Could not find StrideMerchant mod container.");
                 return List.of();
             }
 
             var resource = modContainer.get().findPath(resourcePath);
 
             if (resource.isEmpty()) {
-                System.out.println("[Step2Craft] Shop catalog file not found: " + resourcePath);
+                System.out.println("[StrideMerchant] Shop catalog file not found: " + resourcePath);
                 return List.of();
             }
 
@@ -69,7 +69,7 @@ public class ShopCatalogLoader {
                 ShopCatalogJson catalogJson = GSON.fromJson(reader, ShopCatalogJson.class);
 
                 if (catalogJson == null || catalogJson.getItems() == null || catalogJson.getItems().isEmpty()) {
-                    System.out.println("[Step2Craft] Shop catalog JSON was empty: " + resourcePath);
+                    System.out.println("[StrideMerchant] Shop catalog JSON was empty: " + resourcePath);
                     return List.of();
                 }
 
@@ -82,23 +82,23 @@ public class ShopCatalogLoader {
                         if (isValid(definition)) {
                             definitions.add(definition);
                         } else {
-                            System.out.println("[Step2Craft] Skipped invalid JSON shop item from " + resourcePath + ": " + definition);
+                            System.out.println("[StrideMerchant] Skipped invalid JSON shop item from " + resourcePath + ": " + definition);
                         }
                     } catch (Exception exception) {
-                        System.out.println("[Step2Craft] Failed to parse JSON shop item from " + resourcePath);
+                        System.out.println("[StrideMerchant] Failed to parse JSON shop item from " + resourcePath);
                         exception.printStackTrace();
                     }
                 }
 
-                System.out.println("[Step2Craft] Loaded shop catalog file: " + resourcePath + " Items: " + definitions.size());
+                System.out.println("[StrideMerchant] Loaded shop catalog file: " + resourcePath + " Items: " + definitions.size());
                 return definitions;
             }
         } catch (IOException exception) {
-            System.out.println("[Step2Craft] Failed to read bundled shop catalog JSON: " + resourcePath);
+            System.out.println("[StrideMerchant] Failed to read bundled shop catalog JSON: " + resourcePath);
             exception.printStackTrace();
             return List.of();
         } catch (Exception exception) {
-            System.out.println("[Step2Craft] Failed to load bundled shop catalog JSON: " + resourcePath);
+            System.out.println("[StrideMerchant] Failed to load bundled shop catalog JSON: " + resourcePath);
             exception.printStackTrace();
             return List.of();
         }
