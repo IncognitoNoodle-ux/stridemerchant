@@ -8,7 +8,7 @@ public class ProfileFileManager {
 
         String appData = System.getenv("APPDATA");
 
-        File directory = new File(appData, "Step2Craft");
+        File directory = new File(appData, "StrideMerchant");
 
         if (!directory.exists()) {
             directory.mkdirs();
