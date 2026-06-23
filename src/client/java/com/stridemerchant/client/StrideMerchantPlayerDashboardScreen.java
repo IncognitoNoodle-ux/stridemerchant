@@ -209,14 +209,14 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
         y += rowGap + (int) (8 * textScale);
 
         if (resetConfirmationMode) {
-            drawCenteredText(graphics, Component.literal("All progress will be permanently erased."), x + pageWidth / 2, y, 0xFF8A0000);
+            drawCenteredText(graphics, Component.translatable("gui.stridemerchant.journal.reset_warning"), x + pageWidth / 2, y, 0xFF8A0000);
             y += rowGap;
         }
 
         resetButtonY = y;
         Component resetText = resetConfirmationMode
-                ? Component.literal("[ Confirm Reset ]")
-                : Component.literal("[ Reset Profile ]");
+                ? Component.translatable("gui.stridemerchant.journal.confirm_reset")
+                : Component.translatable("gui.stridemerchant.journal.reset_profile");
 
         int resetColor = resetConfirmationMode ? 0xFFB00000 : 0xFF5A1A1A;
         drawCenteredText(graphics, resetText, x + pageWidth / 2, resetButtonY, resetColor);

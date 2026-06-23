@@ -20,5 +20,14 @@
   "gui.stridemerchant.merchant.welcome_1": "Welcome to the",
   "gui.stridemerchant.merchant.welcome_2": "StrideMerchant Merchant.",
   "gui.stridemerchant.merchant.info_1": "New items become available",
-  "gui.stridemerchant.merchant.info_2": "as your store tier increases."
+  "gui.stridemerchant.merchant.info_2": "as your store tier increases.",
+
+  "gui.stridemerchant.journal.reset_profile": "[ Reset Profile ]",
+  "gui.stridemerchant.journal.confirm_reset": "[ Confirm Reset ]",
+  "gui.stridemerchant.journal.cancel": "Cancel",
+  "gui.stridemerchant.journal.reset_warning": "All progress will be lost.",
+  "gui.stridemerchant.journal.reset_warning_steps": "Lifetime Steps",
+  "gui.stridemerchant.journal.reset_warning_credits": "Credits",
+  "gui.stridemerchant.journal.reset_warning_purchases": "Purchased Items",
+  "gui.stridemerchant.journal.reset_warning_tiers": "Tier Progression"
 }

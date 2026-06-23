@@ -19,6 +19,14 @@
   "gui.stridemerchant.merchant.welcome_1": "ようこそ",
   "gui.stridemerchant.merchant.welcome_2": "StrideMerchant 商人へ。",
   "gui.stridemerchant.merchant.info_1": "ストアティアが上がると",
-  "gui.stridemerchant.merchant.info_2": "新しい商品が解放されます。"
+  "gui.stridemerchant.merchant.info_2": "新しい商品が解放されます。",
 
+  "gui.stridemerchant.journal.reset_profile": "[ プロフィールをリセット ]",
+  "gui.stridemerchant.journal.confirm_reset": "[ リセットを確定 ]",
+  "gui.stridemerchant.journal.cancel": "キャンセル",
+  "gui.stridemerchant.journal.reset_warning": "すべての進行状況が完全に削除されます。",
+  "gui.stridemerchant.journal.reset_warning_steps": "累計歩数",
+  "gui.stridemerchant.journal.reset_warning_credits": "クレジット",
+  "gui.stridemerchant.journal.reset_warning_purchases": "購入済みアイテム",
+  "gui.stridemerchant.journal.reset_warning_tiers": "ティア進行状況"
 }
