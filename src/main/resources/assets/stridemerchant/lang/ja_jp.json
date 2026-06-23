@@ -28,5 +28,7 @@
   "gui.stridemerchant.journal.reset_warning_steps": "累計歩数",
   "gui.stridemerchant.journal.reset_warning_credits": "クレジット",
   "gui.stridemerchant.journal.reset_warning_purchases": "購入済みアイテム",
-  "gui.stridemerchant.journal.reset_warning_tiers": "ティア進行状況"
+  "gui.stridemerchant.journal.reset_warning_tiers": "ティア進行状況",
+
+  "tutorial.stridemerchant.open_shop": "「.」キーで StrideMerchant を開く"
 }

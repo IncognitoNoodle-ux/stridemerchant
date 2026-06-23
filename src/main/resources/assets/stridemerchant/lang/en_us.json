@@ -29,5 +29,7 @@
   "gui.stridemerchant.journal.reset_warning_steps": "Lifetime Steps",
   "gui.stridemerchant.journal.reset_warning_credits": "Credits",
   "gui.stridemerchant.journal.reset_warning_purchases": "Purchased Items",
-  "gui.stridemerchant.journal.reset_warning_tiers": "Tier Progression"
+  "gui.stridemerchant.journal.reset_warning_tiers": "Tier Progression",
+
+  "tutorial.stridemerchant.open_shop": "Press . to open StrideMerchant"
 }

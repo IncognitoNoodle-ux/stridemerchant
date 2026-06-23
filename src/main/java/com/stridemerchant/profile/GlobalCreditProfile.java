@@ -12,6 +12,7 @@ public class GlobalCreditProfile {
     private MilestoneTier currentTier;
     private Set<String> unlockedShopCategories;
     private Set<String> ownedUnlockIds;
+    private boolean tutorialShown;
 
     public GlobalCreditProfile() {
         this.totalCredits = 0;
@@ -19,6 +20,7 @@ public class GlobalCreditProfile {
         this.currentTier = MilestoneTier.STONE;
         this.unlockedShopCategories = new HashSet<>();
         this.ownedUnlockIds = new HashSet<>();
+        this.tutorialShown = false;
         rebuildUnlockedShopCategories();
     }
 
@@ -53,6 +55,14 @@ public class GlobalCreditProfile {
         }
 
         return ownedUnlockIds;
+    }
+
+    public boolean isTutorialShown() {
+        return tutorialShown;
+    }
+
+    public void setTutorialShown(boolean tutorialShown) {
+        this.tutorialShown = tutorialShown;
     }
 
     public boolean hasShopCategory(ShopCategory category) {
@@ -110,6 +120,7 @@ public class GlobalCreditProfile {
         totalCredits = 0;
         lifetimeSteps = 0;
         currentTier = MilestoneTier.STONE;
+        tutorialShown = false;
 
         getOwnedUnlockIds().clear();
 
