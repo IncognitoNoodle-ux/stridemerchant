@@ -30,7 +30,6 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
     private static final int ENTRY_FIELD_TEXTURE_HEIGHT = 1024;
 
     private static final long MAX_STEP_ENTRY = 999_999;
-
     private static final long OPEN_ANIMATION_DURATION_MS = 300L;
 
     private final GlobalCreditProfile profile;
@@ -74,8 +73,10 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
 
     private int addStepsButtonY;
     private int undoButtonY;
+    private int resetButtonY;
 
     private boolean inputFocused;
+    private boolean resetConfirmationMode;
 
     public StrideMerchantPlayerDashboardScreen(GlobalCreditProfile profile) {
         super(Component.translatable("gui.stridemerchant.journal.title"));
@@ -84,6 +85,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
         this.lastAddedSteps = 0;
         this.animationStartTime = System.currentTimeMillis();
         this.inputFocused = false;
+        this.resetConfirmationMode = false;
     }
 
     @Override
@@ -158,34 +160,13 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
         drawCenteredText(graphics, Component.translatable("gui.stridemerchant.journal.title"), x + pageWidth / 2, y, 0xFF1A1208);
         y += titleGap;
 
-        drawStatLine(
-                graphics,
-                Component.translatable("gui.stridemerchant.journal.lifetime_steps"),
-                Component.literal(String.valueOf(profile.getLifetimeSteps())),
-                x,
-                y,
-                0xFF123A8A
-        );
+        drawStatLine(graphics, Component.translatable("gui.stridemerchant.journal.lifetime_steps"), Component.literal(String.valueOf(profile.getLifetimeSteps())), x, y, 0xFF123A8A);
         y += statGap;
 
-        drawStatLine(
-                graphics,
-                Component.translatable("gui.stridemerchant.journal.credits"),
-                Component.literal(String.valueOf(profile.getTotalCredits())),
-                x,
-                y,
-                0xFF9A7800
-        );
+        drawStatLine(graphics, Component.translatable("gui.stridemerchant.journal.credits"), Component.literal(String.valueOf(profile.getTotalCredits())), x, y, 0xFF9A7800);
         y += statGap;
 
-        drawStatLine(
-                graphics,
-                Component.translatable("gui.stridemerchant.journal.current_tier"),
-                Component.literal(String.valueOf(profile.getCurrentTier())),
-                x,
-                y,
-                0xFF5A3FA3
-        );
+        drawStatLine(graphics, Component.translatable("gui.stridemerchant.journal.current_tier"), Component.literal(String.valueOf(profile.getCurrentTier())), x, y, 0xFF5A3FA3);
         y += statGap;
 
         MilestoneTier nextTier = getNextTier(profile.getCurrentTier());
@@ -193,43 +174,15 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
         if (nextTier != null) {
             long remaining = Math.max(0, nextTier.getRequiredSteps() - profile.getLifetimeSteps());
 
-            drawStatLine(
-                    graphics,
-                    Component.translatable("gui.stridemerchant.journal.next_tier"),
-                    Component.literal(String.valueOf(nextTier)),
-                    x,
-                    y,
-                    0xFF5A3FA3
-            );
+            drawStatLine(graphics, Component.translatable("gui.stridemerchant.journal.next_tier"), Component.literal(String.valueOf(nextTier)), x, y, 0xFF5A3FA3);
             y += statGap;
 
-            drawStatLine(
-                    graphics,
-                    Component.translatable("gui.stridemerchant.journal.steps_remaining"),
-                    Component.literal(String.valueOf(remaining)),
-                    x,
-                    y,
-                    0xFF087A19
-            );
+            drawStatLine(graphics, Component.translatable("gui.stridemerchant.journal.steps_remaining"), Component.literal(String.valueOf(remaining)), x, y, 0xFF087A19);
         } else {
-            drawStatLine(
-                    graphics,
-                    Component.translatable("gui.stridemerchant.journal.next_tier"),
-                    Component.translatable("gui.stridemerchant.journal.max"),
-                    x,
-                    y,
-                    0xFF5A3FA3
-            );
+            drawStatLine(graphics, Component.translatable("gui.stridemerchant.journal.next_tier"), Component.translatable("gui.stridemerchant.journal.max"), x, y, 0xFF5A3FA3);
             y += statGap;
 
-            drawStatLine(
-                    graphics,
-                    Component.translatable("gui.stridemerchant.journal.steps_remaining"),
-                    Component.literal("0"),
-                    x,
-                    y,
-                    0xFF087A19
-            );
+            drawStatLine(graphics, Component.translatable("gui.stridemerchant.journal.steps_remaining"), Component.literal("0"), x, y, 0xFF087A19);
         }
     }
 
@@ -248,17 +201,25 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
         drawCenteredText(graphics, Component.translatable("gui.stridemerchant.journal.add_steps"), x + pageWidth / 2, y, 0xFF087A19);
         y += rowGap + (int) (4 * textScale);
 
-        drawCenteredText(
-                graphics,
-                Component.translatable("gui.stridemerchant.journal.last_added", lastAddedSteps),
-                x + pageWidth / 2,
-                y,
-                0xFF2A1A0A
-        );
+        drawCenteredText(graphics, Component.translatable("gui.stridemerchant.journal.last_added", lastAddedSteps), x + pageWidth / 2, y, 0xFF2A1A0A);
         y += rowGap + (int) (2 * textScale);
 
         undoButtonY = y;
         drawCenteredText(graphics, Component.translatable("gui.stridemerchant.journal.undo_last_entry"), x + pageWidth / 2, y, 0xFFB05A00);
+        y += rowGap + (int) (8 * textScale);
+
+        if (resetConfirmationMode) {
+            drawCenteredText(graphics, Component.literal("All progress will be permanently erased."), x + pageWidth / 2, y, 0xFF8A0000);
+            y += rowGap;
+        }
+
+        resetButtonY = y;
+        Component resetText = resetConfirmationMode
+                ? Component.literal("[ Confirm Reset ]")
+                : Component.literal("[ Reset Profile ]");
+
+        int resetColor = resetConfirmationMode ? 0xFFB00000 : 0xFF5A1A1A;
+        drawCenteredText(graphics, resetText, x + pageWidth / 2, resetButtonY, resetColor);
     }
 
     private void drawCloseButton(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
@@ -293,13 +254,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
         int textPaddingX = Math.max((int) (14 * textScale), 8);
         int textY = inputBoxY + (inputBoxHeight / 2) - (int) (5 * textScale);
 
-        drawText(
-                graphics,
-                Component.literal(displayText),
-                inputBoxX + textPaddingX,
-                textY,
-                0xFF2A1A0A
-        );
+        drawText(graphics, Component.literal(displayText), inputBoxX + textPaddingX, textY, 0xFF2A1A0A);
     }
 
     private void drawStatLine(GuiGraphicsExtractor graphics, Component label, Component value, int x, int y, int valueColor) {
@@ -409,6 +364,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
                 GlobalCreditProfileManager.saveProfile();
             }
 
+            resetConfirmationMode = false;
             stepEntryText = "";
             inputFocused = false;
             return true;
@@ -424,8 +380,33 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
                 lastAddedSteps = 0;
             }
 
+            resetConfirmationMode = false;
             inputFocused = false;
             return true;
+        }
+
+        int resetClickWidth = Math.max((int) (pageWidth * 0.78F), 96);
+        int resetClickX = rightPageX + pageWidth / 2 - resetClickWidth / 2;
+
+        if (isInside(mouseX, mouseY, resetClickX, resetButtonY, resetClickWidth, buttonHeight)) {
+            if (resetConfirmationMode) {
+                profile.resetProgress();
+                GlobalCreditProfileManager.saveProfile();
+
+                lastAddedSteps = 0;
+                stepEntryText = "";
+                inputFocused = false;
+                resetConfirmationMode = false;
+            } else {
+                resetConfirmationMode = true;
+                inputFocused = false;
+            }
+
+            return true;
+        }
+
+        if (!inputFocused) {
+            resetConfirmationMode = false;
         }
 
         return super.mouseClicked(event, doubleClick);
@@ -447,6 +428,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
                 stepEntryText = candidate;
             }
 
+            resetConfirmationMode = false;
             return true;
         }
 
@@ -469,6 +451,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
                 stepEntryText = stepEntryText.substring(0, stepEntryText.length() - 1);
             }
 
+            resetConfirmationMode = false;
             return true;
         }
 
@@ -481,6 +464,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
                 GlobalCreditProfileManager.saveProfile();
             }
 
+            resetConfirmationMode = false;
             stepEntryText = "";
             inputFocused = false;
             return true;

@@ -106,6 +106,22 @@ public class GlobalCreditProfile {
         System.out.println("[StrideMerchant] Undid last step entry: " + actualStepsToRemove);
     }
 
+    public void resetProgress() {
+        totalCredits = 0;
+        lifetimeSteps = 0;
+        currentTier = MilestoneTier.STONE;
+
+        getOwnedUnlockIds().clear();
+
+        if (unlockedShopCategories == null) {
+            unlockedShopCategories = new HashSet<>();
+        }
+
+        rebuildUnlockedShopCategories();
+
+        System.out.println("[StrideMerchant] Profile progress reset.");
+    }
+
     public void addCredits(long creditsToAdd) {
         if (creditsToAdd <= 0) {
             return;
