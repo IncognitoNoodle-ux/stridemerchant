@@ -1,7 +1,7 @@
 package com.stridemerchant.network;
 
 import com.stridemerchant.profile.GlobalCreditProfile;
-import com.stridemerchant.profile.GlobalCreditProfileManager;
+import com.stridemerchant.profile.PlayerCreditProfileManager;
 import com.stridemerchant.shop.UnlockDefinition;
 import com.stridemerchant.shop.UnlockRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,6 +16,7 @@ public final class ServerPurchaseHandler {
     }
 
     public static void handleBuyUnlock(ServerPlayer player, String unlockId) {
+
         if (player == null || unlockId == null || unlockId.isBlank()) {
             return;
         }
@@ -27,9 +28,11 @@ public final class ServerPurchaseHandler {
             return;
         }
 
-        GlobalCreditProfile profile = GlobalCreditProfileManager.getProfile();
+        GlobalCreditProfile profile =
+                PlayerCreditProfileManager.getProfile(player);
 
-        boolean purchased = UnlockRegistry.purchaseAvailableUnlock(profile, unlockId);
+        boolean purchased =
+                UnlockRegistry.purchaseAvailableUnlock(profile, unlockId);
 
         if (!purchased) {
             return;
@@ -48,19 +51,24 @@ public final class ServerPurchaseHandler {
             player.drop(stack, false);
         }
 
-        GlobalCreditProfileManager.saveProfile();
+        PlayerCreditProfileManager.saveProfile(player);
     }
 
     private static ItemStack createPurchasedStack(UnlockDefinition unlock) {
+
         try {
+
             Identifier id = Identifier.parse(unlock.getItemId());
+
             var reference = BuiltInRegistries.ITEM.get(id);
 
             if (reference.isPresent()) {
                 Item item = reference.get().value();
                 return new ItemStack(item, unlock.getQuantity());
             }
+
         } catch (Exception exception) {
+
             System.out.println("[StrideMerchant] Failed to resolve purchased item: " + unlock.getItemId());
             exception.printStackTrace();
         }
