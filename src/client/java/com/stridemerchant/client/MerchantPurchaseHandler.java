@@ -1,7 +1,6 @@
 package com.stridemerchant.client;
 
 import com.stridemerchant.profile.GlobalCreditProfile;
-import com.stridemerchant.profile.GlobalCreditProfileManager;
 import com.stridemerchant.shop.UnlockDefinition;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
@@ -35,31 +34,8 @@ public class MerchantPurchaseHandler {
             return "Could not buy " + itemName + ".";
         }
 
-        ItemStack stackToDeliver = iconFactory.apply(unlock);
-        stackToDeliver.setCount(unlock.getQuantity());
+        ClientPurchaseSender.sendBuyUnlock(unlock);
 
-        if (stackToDeliver.isEmpty() || stackToDeliver.is(net.minecraft.world.item.Items.BARRIER)) {
-            return "Could not find item for " + itemName + ".";
-        }
-
-        boolean added = minecraft.player.getInventory().add(stackToDeliver.copy());
-
-        if (!added) {
-            return "Inventory full. Make space, then buy " + itemName + ".";
-        }
-
-        boolean spent = profile.spendCredits(unlock.getCost());
-
-        if (!spent) {
-            return "Could not spend credits for " + itemName + ".";
-        }
-
-        if (unlock.isOneTime()) {
-            profile.addUnlock(unlock.getId());
-        }
-
-        GlobalCreditProfileManager.saveProfile();
-
-        return "Bought " + unlock.getQuantity() + "x " + itemName + "!";
+        return "Buying " + itemName + "...";
     }
 }
