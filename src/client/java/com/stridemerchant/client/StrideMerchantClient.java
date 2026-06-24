@@ -1,7 +1,6 @@
 package com.stridemerchant.client;
 
 import com.stridemerchant.profile.GlobalCreditProfile;
-import com.stridemerchant.profile.GlobalCreditProfileManager;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -23,6 +22,8 @@ public class StrideMerchantClient implements ClientModInitializer {
 
 		System.out.println("[StrideMerchant] Client initialized!");
 
+		ClientProfileSyncReceiver.register();
+
 		openShopKey = KeyMappingHelper.registerKeyMapping(
 				new KeyMapping(
 						"key.stridemerchant.open_shop",
@@ -40,6 +41,7 @@ public class StrideMerchantClient implements ClientModInitializer {
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 
 			if (client.player == null) {
+				ClientProfileCache.clear();
 				return;
 			}
 
@@ -48,16 +50,7 @@ public class StrideMerchantClient implements ClientModInitializer {
 				System.out.println("[StrideMerchant] Open Shop key pressed");
 
 				GlobalCreditProfile profile =
-						GlobalCreditProfileManager.loadProfile();
-
-				if (!profile.isTutorialShown()) {
-					profile.setTutorialShown(true);
-					GlobalCreditProfileManager.saveProfile();
-
-					System.out.println(
-							"[StrideMerchant] Tutorial completed."
-					);
-				}
+						ClientProfileCache.getProfile();
 
 				client.setScreenAndShow(
 						new StrideMerchantShopCounterScreen(profile)
