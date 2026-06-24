@@ -20,7 +20,7 @@ public class PlayerCreditProfileStorage {
             File file = ProfileFileManager.getPlayerProfileFile(playerUuid);
 
             if (!file.exists()) {
-                return migrateLegacyProfileIfAvailable(playerUuid);
+                return createProfileForNewPlayer(playerUuid);
             }
 
             try (FileReader reader = new FileReader(file)) {
@@ -56,15 +56,41 @@ public class PlayerCreditProfileStorage {
         }
     }
 
-    private static GlobalCreditProfile migrateLegacyProfileIfAvailable(UUID playerUuid) {
+    private static GlobalCreditProfile createProfileForNewPlayer(UUID playerUuid) {
+
+        if (shouldMigrateLegacyProfile()) {
+            return migrateLegacyProfile(playerUuid);
+        }
+
+        GlobalCreditProfile profile = new GlobalCreditProfile();
+        save(playerUuid, profile);
+
+        System.out.println("[StrideMerchant] Created new player profile: " + playerUuid);
+
+        return profile;
+    }
+
+    private static boolean shouldMigrateLegacyProfile() {
+
+        File legacyFile = ProfileFileManager.getLegacyProfileFile();
+
+        if (!legacyFile.exists()) {
+            return false;
+        }
+
+        File profilesDirectory = ProfileFileManager.getProfilesDirectory();
+        File[] existingProfiles = profilesDirectory.listFiles(
+                (directory, name) -> name.endsWith(".json")
+        );
+
+        return existingProfiles == null || existingProfiles.length == 0;
+    }
+
+    private static GlobalCreditProfile migrateLegacyProfile(UUID playerUuid) {
 
         try {
 
             File legacyFile = ProfileFileManager.getLegacyProfileFile();
-
-            if (!legacyFile.exists()) {
-                return new GlobalCreditProfile();
-            }
 
             try (FileReader reader = new FileReader(legacyFile)) {
 
@@ -72,7 +98,7 @@ public class PlayerCreditProfileStorage {
                         GSON.fromJson(reader, GlobalCreditProfile.class);
 
                 if (migratedProfile == null) {
-                    return new GlobalCreditProfile();
+                    migratedProfile = new GlobalCreditProfile();
                 }
 
                 save(playerUuid, migratedProfile);
@@ -84,7 +110,10 @@ public class PlayerCreditProfileStorage {
 
         } catch (Exception e) {
             e.printStackTrace();
-            return new GlobalCreditProfile();
+
+            GlobalCreditProfile profile = new GlobalCreditProfile();
+            save(playerUuid, profile);
+            return profile;
         }
     }
 }

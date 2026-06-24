@@ -52,6 +52,13 @@ public class StrideMerchantClient implements ClientModInitializer {
 				GlobalCreditProfile profile =
 						ClientProfileCache.getProfile();
 
+				if (!profile.isTutorialShown()) {
+					profile.setTutorialShown(true);
+					ClientProfileActionSender.sendCompleteTutorial();
+
+					System.out.println("[StrideMerchant] Tutorial completed.");
+				}
+
 				client.setScreenAndShow(
 						new StrideMerchantShopCounterScreen(profile)
 				);
