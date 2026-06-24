@@ -1,7 +1,6 @@
 package com.stridemerchant.client;
 
 import com.stridemerchant.profile.GlobalCreditProfile;
-import com.stridemerchant.profile.GlobalCreditProfileManager;
 import com.stridemerchant.profile.MilestoneTier;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -361,7 +360,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
             if (parsedSteps > 0) {
                 lastAddedSteps = parsedSteps;
                 profile.addSteps(parsedSteps);
-                GlobalCreditProfileManager.saveProfile();
+                ClientProfileActionSender.sendAddSteps(parsedSteps);
             }
 
             resetConfirmationMode = false;
@@ -376,7 +375,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
         if (isInside(mouseX, mouseY, undoClickX, undoButtonY, undoClickWidth, buttonHeight)) {
             if (lastAddedSteps > 0) {
                 profile.undoSteps(lastAddedSteps);
-                GlobalCreditProfileManager.saveProfile();
+                ClientProfileActionSender.sendUndoSteps(lastAddedSteps);
                 lastAddedSteps = 0;
             }
 
@@ -391,7 +390,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
         if (isInside(mouseX, mouseY, resetClickX, resetButtonY, resetClickWidth, buttonHeight)) {
             if (resetConfirmationMode) {
                 profile.resetProgress();
-                GlobalCreditProfileManager.saveProfile();
+                ClientProfileActionSender.sendResetProfile();
 
                 lastAddedSteps = 0;
                 stepEntryText = "";
@@ -461,7 +460,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
             if (parsedSteps > 0) {
                 lastAddedSteps = parsedSteps;
                 profile.addSteps(parsedSteps);
-                GlobalCreditProfileManager.saveProfile();
+                ClientProfileActionSender.sendAddSteps(parsedSteps);
             }
 
             resetConfirmationMode = false;
