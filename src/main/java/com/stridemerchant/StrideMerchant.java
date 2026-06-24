@@ -1,6 +1,8 @@
 package com.stridemerchant;
 
 import com.stridemerchant.network.BuyUnlockPayload;
+import com.stridemerchant.network.ProfileActionPayload;
+import com.stridemerchant.network.ServerProfileActionHandler;
 import com.stridemerchant.network.ServerProfileSyncSender;
 import com.stridemerchant.network.ServerPurchaseHandler;
 import com.stridemerchant.network.SyncProfilePayload;
@@ -17,6 +19,7 @@ public class StrideMerchant implements ModInitializer {
 		System.out.println("[StrideMerchant] Mod initialized!");
 
 		PayloadTypeRegistry.serverboundPlay().register(BuyUnlockPayload.TYPE, BuyUnlockPayload.CODEC);
+		PayloadTypeRegistry.serverboundPlay().register(ProfileActionPayload.TYPE, ProfileActionPayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(SyncProfilePayload.TYPE, SyncProfilePayload.CODEC);
 
 		ServerPlayNetworking.registerGlobalReceiver(BuyUnlockPayload.TYPE, (payload, context) -> {
@@ -24,6 +27,12 @@ public class StrideMerchant implements ModInitializer {
 				ServerPurchaseHandler.handleBuyUnlock(context.player(), payload.unlockId());
 				ServerProfileSyncSender.sendProfile(context.player());
 			});
+		});
+
+		ServerPlayNetworking.registerGlobalReceiver(ProfileActionPayload.TYPE, (payload, context) -> {
+			context.server().execute(() ->
+					ServerProfileActionHandler.handle(context.player(), payload)
+			);
 		});
 	}
 }
