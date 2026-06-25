@@ -26,6 +26,7 @@ public class MerchantShopListRenderer {
             GlobalCreditProfile profile,
             String feedbackMessage,
             java.util.List<UnlockDefinition> filteredUnlocks,
+            UnlockDefinition selectedUnlock,
             int scrollOffset,
             int visibleRows,
             int rowHeight,
@@ -63,11 +64,18 @@ public class MerchantShopListRenderer {
             UnlockDefinition unlock = filteredUnlocks.get(itemIndex);
 
             boolean hovered = isInside(mouseX, mouseY, x, y, rowHitboxWidth, rowHeight);
+            boolean selected = isSameUnlock(unlock, selectedUnlock);
             boolean tierLocked = !profile.hasShopCategory(unlock.getCategory());
+
+            if (selected) {
+                graphics.fill(x - 6, y - 3, rowHighlightRightX, y + rowHeight - 3, 0x66FFD700);
+            } else if (hovered) {
+                hoveredUnlock = unlock;
+                graphics.fill(x - 6, y - 3, rowHighlightRightX, y + rowHeight - 3, 0x40FFD700);
+            }
 
             if (hovered) {
                 hoveredUnlock = unlock;
-                graphics.fill(x - 6, y - 3, rowHighlightRightX, y + rowHeight - 3, 0x40FFD700);
             }
 
             if (tierLocked) {
@@ -159,6 +167,12 @@ public class MerchantShopListRenderer {
                 LOCK_SOURCE_W,
                 LOCK_SOURCE_H
         );
+    }
+
+    private static boolean isSameUnlock(UnlockDefinition first, UnlockDefinition second) {
+        return first != null &&
+                second != null &&
+                first.getId().equals(second.getId());
     }
 
     private static boolean isInside(double mouseX, double mouseY, int x, int y, int width, int height) {

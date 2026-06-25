@@ -31,5 +31,9 @@
   "gui.stridemerchant.journal.reset_warning_purchases": "Purchased Items",
   "gui.stridemerchant.journal.reset_warning_tiers": "Tier Progression",
 
+  "gui.stridemerchant.merchant.click_to_buy": "Click an item to buy it.",
+  "gui.stridemerchant.merchant.confirm_purchase": "Click again to purchase.",
+  "gui.stridemerchant.merchant.tier_locked": "This tier is not unlocked yet.",
+
   "tutorial.stridemerchant.open_shop": "Press . to open StrideMerchant"
 }

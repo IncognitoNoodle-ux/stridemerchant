@@ -25,7 +25,10 @@ public class StrideMerchantShopScreen extends Screen {
     private final MerchantTabState tabState = new MerchantTabState();
 
     private List<UnlockDefinition> availableUnlocks;
-    private String feedbackMessage = "Click an item to buy it.";
+    private UnlockDefinition selectedUnlock = null;
+    private String feedbackMessage = Component.translatable(
+            "gui.stridemerchant.merchant.click_to_buy"
+    ).getString();
     private int scrollOffset = 0;
 
     public StrideMerchantShopScreen(GlobalCreditProfile profile) {
@@ -37,6 +40,7 @@ public class StrideMerchantShopScreen extends Screen {
     private void refreshAvailableUnlocks() {
         this.availableUnlocks = getVisibleUnlocksForProfile();
         tabState.ensureSelectedTabHasItems(availableUnlocks);
+        clearSelectedUnlockIfMissing();
         clampScrollOffset();
     }
 
@@ -123,6 +127,7 @@ public class StrideMerchantShopScreen extends Screen {
                 profile,
                 feedbackMessage,
                 getFilteredUnlocks(),
+                selectedUnlock,
                 scrollOffset,
                 layout.visibleRowCount(),
                 MerchantLayout.ROW_HEIGHT,
@@ -242,6 +247,7 @@ public class StrideMerchantShopScreen extends Screen {
         double mouseY = event.y();
 
         if (layout.isOverCloseButton(mouseX, mouseY)) {
+            clearPurchaseSelection();
             returnToStorefront();
             return true;
         }
@@ -286,7 +292,10 @@ public class StrideMerchantShopScreen extends Screen {
         tabState.setSelectedTab(clickedTab);
         scrollOffset = 0;
         scrollbar.stopDragging();
-        feedbackMessage = "Click an item to buy it.";
+        clearPurchaseSelection();
+        feedbackMessage = Component.translatable(
+                "gui.stridemerchant.merchant.click_to_buy"
+        ).getString();
         return true;
     }
 
@@ -308,7 +317,18 @@ public class StrideMerchantShopScreen extends Screen {
         }
 
         if (isLockedTierUnlock(clickedUnlock)) {
-            feedbackMessage = "This tier is not unlocked yet.";
+            clearPurchaseSelection();
+            feedbackMessage = Component.translatable(
+                    "gui.stridemerchant.merchant.tier_locked"
+            ).getString();
+            return true;
+        }
+
+        if (!isSameUnlock(clickedUnlock, selectedUnlock)) {
+            selectedUnlock = clickedUnlock;
+            feedbackMessage = Component.translatable(
+                    "gui.stridemerchant.merchant.confirm_purchase"
+            ).getString();
             return true;
         }
 
@@ -350,6 +370,7 @@ public class StrideMerchantShopScreen extends Screen {
     @Override
     public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
         if (event.key() == 256) {
+            clearPurchaseSelection();
             returnToStorefront();
             return true;
         }
@@ -364,6 +385,8 @@ public class StrideMerchantShopScreen extends Screen {
     }
 
     private void handleBuyAttempt(UnlockDefinition unlock) {
+        clearPurchaseSelection();
+
         feedbackMessage = MerchantPurchaseHandler.tryBuy(
                 this.minecraft,
                 profile,
@@ -373,6 +396,30 @@ public class StrideMerchantShopScreen extends Screen {
         );
 
         refreshAvailableUnlocks();
+    }
+
+    private void clearPurchaseSelection() {
+        selectedUnlock = null;
+    }
+
+    private void clearSelectedUnlockIfMissing() {
+        if (selectedUnlock == null) {
+            return;
+        }
+
+        boolean stillVisible = getFilteredUnlocks()
+                .stream()
+                .anyMatch(unlock -> isSameUnlock(unlock, selectedUnlock));
+
+        if (!stillVisible) {
+            clearPurchaseSelection();
+        }
+    }
+
+    private boolean isSameUnlock(UnlockDefinition first, UnlockDefinition second) {
+        return first != null &&
+                second != null &&
+                first.getId().equals(second.getId());
     }
 
     @Override

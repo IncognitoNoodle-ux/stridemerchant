@@ -30,5 +30,11 @@
   "gui.stridemerchant.journal.reset_warning_purchases": "購入済みアイテム",
   "gui.stridemerchant.journal.reset_warning_tiers": "ティア進行状況",
 
+  "gui.stridemerchant.merchant.click_to_buy": "購入するアイテムをクリックしてください。",
+  "gui.stridemerchant.merchant.confirm_purchase": "もう一度クリックで購入します。",
+  "gui.stridemerchant.merchant.tier_locked": "このティアはまだアンロックされていません。",
+
   "tutorial.stridemerchant.open_shop": "「.」キーで StrideMerchant を開く"
+
+
 }
