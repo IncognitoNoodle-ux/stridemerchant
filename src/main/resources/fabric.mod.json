@@ -3,7 +3,7 @@
 	"id": "stridemerchant",
 	"version": "1.0.0",
 	"name": "StrideMerchant",
-	"description": "StrideMerchant mod.",
+	"description": "A walking-powered merchant progression mod with server-authoritative multiplayer support.",
 	"authors": [
 		"IncognitoNoodle"
 	],

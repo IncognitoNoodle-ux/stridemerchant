@@ -67,15 +67,14 @@ public class MerchantShopListRenderer {
             boolean selected = isSameUnlock(unlock, selectedUnlock);
             boolean tierLocked = !profile.hasShopCategory(unlock.getCategory());
 
+            if (hovered) {
+                hoveredUnlock = unlock;
+            }
+
             if (selected) {
                 graphics.fill(x - 6, y - 3, rowHighlightRightX, y + rowHeight - 3, 0x66FFD700);
             } else if (hovered) {
-                hoveredUnlock = unlock;
                 graphics.fill(x - 6, y - 3, rowHighlightRightX, y + rowHeight - 3, 0x40FFD700);
-            }
-
-            if (hovered) {
-                hoveredUnlock = unlock;
             }
 
             if (tierLocked) {

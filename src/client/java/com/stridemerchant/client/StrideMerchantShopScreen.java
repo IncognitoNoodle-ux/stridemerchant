@@ -19,7 +19,7 @@ public class StrideMerchantShopScreen extends Screen {
     private static final Identifier TRADE_TEXTURE =
             Identifier.parse("stridemerchant:textures/gui/stridemerchant_trade_screen.png");
 
-    private final GlobalCreditProfile profile;
+    private GlobalCreditProfile profile;
     private final MerchantLayout layout = new MerchantLayout();
     private final MerchantScrollbar scrollbar = new MerchantScrollbar();
     private final MerchantTabState tabState = new MerchantTabState();
@@ -77,6 +77,8 @@ public class StrideMerchantShopScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
 
+        profile = ClientProfileCache.getProfile();
+        refreshAvailableUnlocks();
         layout.update(this.width, this.height);
         clampScrollOffset();
 

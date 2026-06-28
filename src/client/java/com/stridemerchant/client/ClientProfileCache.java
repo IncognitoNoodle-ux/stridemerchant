@@ -23,8 +23,6 @@ public final class ClientProfileCache {
 
         GlobalCreditProfile syncedProfile = new GlobalCreditProfile();
 
-        syncedProfile.setTutorialShown(payload.tutorialShown());
-
         syncedProfile.resetProgress();
         syncedProfile.setTutorialShown(payload.tutorialShown());
 
