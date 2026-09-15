@@ -259,6 +259,896 @@
       "quantity": 1,
       "isOneTime": false,
       "category": "IRON"
+    },
+    {
+      "id": "poplar_log",
+      "itemId": "minecraft:poplar_log",
+      "shopTab": "WOOD",
+      "sortOrder": 610,
+      "cost": 12,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "stripped_poplar_log",
+      "itemId": "minecraft:stripped_poplar_log",
+      "shopTab": "WOOD",
+      "sortOrder": 620,
+      "cost": 12,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "poplar_wood",
+      "itemId": "minecraft:poplar_wood",
+      "shopTab": "WOOD",
+      "sortOrder": 630,
+      "cost": 12,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "stripped_poplar_wood",
+      "itemId": "minecraft:stripped_poplar_wood",
+      "shopTab": "WOOD",
+      "sortOrder": 640,
+      "cost": 12,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "poplar_planks",
+      "itemId": "minecraft:poplar_planks",
+      "shopTab": "WOOD",
+      "sortOrder": 650,
+      "cost": 8,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "poplar_stairs",
+      "itemId": "minecraft:poplar_stairs",
+      "shopTab": "WOOD",
+      "sortOrder": 660,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "poplar_slab",
+      "itemId": "minecraft:poplar_slab",
+      "shopTab": "WOOD",
+      "sortOrder": 670,
+      "cost": 8,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "poplar_fence",
+      "itemId": "minecraft:poplar_fence",
+      "shopTab": "WOOD",
+      "sortOrder": 680,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "poplar_fence_gate",
+      "itemId": "minecraft:poplar_fence_gate",
+      "shopTab": "WOOD",
+      "sortOrder": 690,
+      "cost": 10,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "poplar_door",
+      "itemId": "minecraft:poplar_door",
+      "shopTab": "WOOD",
+      "sortOrder": 700,
+      "cost": 10,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "poplar_trapdoor",
+      "itemId": "minecraft:poplar_trapdoor",
+      "shopTab": "WOOD",
+      "sortOrder": 710,
+      "cost": 10,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "poplar_sign",
+      "itemId": "minecraft:poplar_sign",
+      "shopTab": "WOOD",
+      "sortOrder": 720,
+      "cost": 12,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "poplar_hanging_sign",
+      "itemId": "minecraft:poplar_hanging_sign",
+      "shopTab": "WOOD",
+      "sortOrder": 730,
+      "cost": 12,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "poplar_button",
+      "itemId": "minecraft:poplar_button",
+      "shopTab": "WOOD",
+      "sortOrder": 740,
+      "cost": 6,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "poplar_pressure_plate",
+      "itemId": "minecraft:poplar_pressure_plate",
+      "shopTab": "WOOD",
+      "sortOrder": 750,
+      "cost": 6,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "poplar_boat",
+      "itemId": "minecraft:poplar_boat",
+      "shopTab": "WOOD",
+      "sortOrder": 760,
+      "cost": 15,
+      "quantity": 1,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "poplar_chest_boat",
+      "itemId": "minecraft:poplar_chest_boat",
+      "shopTab": "WOOD",
+      "sortOrder": 770,
+      "cost": 20,
+      "quantity": 1,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "poplar_shelf",
+      "itemId": "minecraft:poplar_shelf",
+      "shopTab": "WOOD",
+      "sortOrder": 780,
+      "cost": 15,
+      "quantity": 1,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "red_poplar_leaves",
+      "itemId": "minecraft:red_poplar_leaves",
+      "shopTab": "WOOD",
+      "sortOrder": 790,
+      "cost": 6,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "orange_poplar_leaves",
+      "itemId": "minecraft:orange_poplar_leaves",
+      "shopTab": "WOOD",
+      "sortOrder": 800,
+      "cost": 6,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "yellow_poplar_leaves",
+      "itemId": "minecraft:yellow_poplar_leaves",
+      "shopTab": "WOOD",
+      "sortOrder": 810,
+      "cost": 6,
+      "quantity": 16,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "poplar_sapling",
+      "itemId": "minecraft:poplar_sapling",
+      "shopTab": "WOOD",
+      "sortOrder": 820,
+      "cost": 10,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "red_shrub",
+      "itemId": "minecraft:red_shrub",
+      "shopTab": "BLOCKS",
+      "sortOrder": 240,
+      "cost": 8,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "shelf_mushroom",
+      "itemId": "minecraft:shelf_mushroom",
+      "shopTab": "BLOCKS",
+      "sortOrder": 250,
+      "cost": 8,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "straw_bed",
+      "itemId": "minecraft:straw_bed",
+      "shopTab": "BLOCKS",
+      "sortOrder": 260,
+      "cost": 10,
+      "quantity": 4,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "white_wool_stairs",
+      "itemId": "minecraft:white_wool_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 270,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "white_wool_slab",
+      "itemId": "minecraft:white_wool_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 280,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "orange_wool_stairs",
+      "itemId": "minecraft:orange_wool_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 290,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "orange_wool_slab",
+      "itemId": "minecraft:orange_wool_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 300,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "magenta_wool_stairs",
+      "itemId": "minecraft:magenta_wool_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 310,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "magenta_wool_slab",
+      "itemId": "minecraft:magenta_wool_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 320,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "light_blue_wool_stairs",
+      "itemId": "minecraft:light_blue_wool_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 330,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "light_blue_wool_slab",
+      "itemId": "minecraft:light_blue_wool_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 340,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "yellow_wool_stairs",
+      "itemId": "minecraft:yellow_wool_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 350,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "yellow_wool_slab",
+      "itemId": "minecraft:yellow_wool_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 360,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "lime_wool_stairs",
+      "itemId": "minecraft:lime_wool_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 370,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "lime_wool_slab",
+      "itemId": "minecraft:lime_wool_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 380,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "pink_wool_stairs",
+      "itemId": "minecraft:pink_wool_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 390,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "pink_wool_slab",
+      "itemId": "minecraft:pink_wool_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 400,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "gray_wool_stairs",
+      "itemId": "minecraft:gray_wool_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 410,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "gray_wool_slab",
+      "itemId": "minecraft:gray_wool_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 420,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "light_gray_wool_stairs",
+      "itemId": "minecraft:light_gray_wool_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 430,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "light_gray_wool_slab",
+      "itemId": "minecraft:light_gray_wool_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 440,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "cyan_wool_stairs",
+      "itemId": "minecraft:cyan_wool_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 450,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "cyan_wool_slab",
+      "itemId": "minecraft:cyan_wool_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 460,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "purple_wool_stairs",
+      "itemId": "minecraft:purple_wool_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 470,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "purple_wool_slab",
+      "itemId": "minecraft:purple_wool_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 480,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "blue_wool_stairs",
+      "itemId": "minecraft:blue_wool_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 490,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "blue_wool_slab",
+      "itemId": "minecraft:blue_wool_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 500,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "brown_wool_stairs",
+      "itemId": "minecraft:brown_wool_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 510,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "brown_wool_slab",
+      "itemId": "minecraft:brown_wool_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 520,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "green_wool_stairs",
+      "itemId": "minecraft:green_wool_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 530,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "green_wool_slab",
+      "itemId": "minecraft:green_wool_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 540,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "red_wool_stairs",
+      "itemId": "minecraft:red_wool_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 550,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "red_wool_slab",
+      "itemId": "minecraft:red_wool_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 560,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "black_wool_stairs",
+      "itemId": "minecraft:black_wool_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 570,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "black_wool_slab",
+      "itemId": "minecraft:black_wool_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 580,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "white_concrete_stairs",
+      "itemId": "minecraft:white_concrete_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 590,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "white_concrete_slab",
+      "itemId": "minecraft:white_concrete_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 600,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "orange_concrete_stairs",
+      "itemId": "minecraft:orange_concrete_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 610,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "orange_concrete_slab",
+      "itemId": "minecraft:orange_concrete_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 620,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "magenta_concrete_stairs",
+      "itemId": "minecraft:magenta_concrete_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 630,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "magenta_concrete_slab",
+      "itemId": "minecraft:magenta_concrete_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 640,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "light_blue_concrete_stairs",
+      "itemId": "minecraft:light_blue_concrete_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 650,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "light_blue_concrete_slab",
+      "itemId": "minecraft:light_blue_concrete_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 660,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "yellow_concrete_stairs",
+      "itemId": "minecraft:yellow_concrete_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 670,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "yellow_concrete_slab",
+      "itemId": "minecraft:yellow_concrete_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 680,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "lime_concrete_stairs",
+      "itemId": "minecraft:lime_concrete_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 690,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "lime_concrete_slab",
+      "itemId": "minecraft:lime_concrete_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 700,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "pink_concrete_stairs",
+      "itemId": "minecraft:pink_concrete_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 710,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "pink_concrete_slab",
+      "itemId": "minecraft:pink_concrete_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 720,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "gray_concrete_stairs",
+      "itemId": "minecraft:gray_concrete_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 730,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "gray_concrete_slab",
+      "itemId": "minecraft:gray_concrete_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 740,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "light_gray_concrete_stairs",
+      "itemId": "minecraft:light_gray_concrete_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 750,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "light_gray_concrete_slab",
+      "itemId": "minecraft:light_gray_concrete_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 760,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "cyan_concrete_stairs",
+      "itemId": "minecraft:cyan_concrete_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 770,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "cyan_concrete_slab",
+      "itemId": "minecraft:cyan_concrete_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 780,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "purple_concrete_stairs",
+      "itemId": "minecraft:purple_concrete_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 790,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "purple_concrete_slab",
+      "itemId": "minecraft:purple_concrete_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 800,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "blue_concrete_stairs",
+      "itemId": "minecraft:blue_concrete_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 810,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "blue_concrete_slab",
+      "itemId": "minecraft:blue_concrete_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 820,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "brown_concrete_stairs",
+      "itemId": "minecraft:brown_concrete_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 830,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "brown_concrete_slab",
+      "itemId": "minecraft:brown_concrete_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 840,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "green_concrete_stairs",
+      "itemId": "minecraft:green_concrete_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 850,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "green_concrete_slab",
+      "itemId": "minecraft:green_concrete_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 860,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "red_concrete_stairs",
+      "itemId": "minecraft:red_concrete_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 870,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "red_concrete_slab",
+      "itemId": "minecraft:red_concrete_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 880,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "black_concrete_stairs",
+      "itemId": "minecraft:black_concrete_stairs",
+      "shopTab": "BLOCKS",
+      "sortOrder": 890,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
+    },
+    {
+      "id": "black_concrete_slab",
+      "itemId": "minecraft:black_concrete_slab",
+      "shopTab": "BLOCKS",
+      "sortOrder": 900,
+      "cost": 10,
+      "quantity": 8,
+      "isOneTime": false,
+      "category": "IRON"
     }
   ]
 }
