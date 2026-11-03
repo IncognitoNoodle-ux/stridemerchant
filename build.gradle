@@ -28,6 +28,16 @@ loom {
 		}
 	}
 
+	runs {
+		client {
+			programArgs "--username", "IncognitoNoodle"
+			vmArgs "-Djavax.net.ssl.trustStoreType=WINDOWS-ROOT",
+					"--enable-native-access=ALL-UNNAMED",
+					"--add-exports", "java.base/jdk.internal.misc=ALL-UNNAMED",
+					"-XX:StackShadowPages=32",
+					"-Xss1M"
+		}
+	}
 }
 
 dependencies {
