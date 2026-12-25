@@ -4,7 +4,7 @@ import com.stridemerchant.profile.GlobalCreditProfile;
 import com.stridemerchant.shop.UnlockDefinition;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -153,7 +153,7 @@ public class MerchantShopListRenderer {
 
     private static void drawLockIcon(GuiGraphicsExtractor graphics, int x, int y) {
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 LOCK_TEXTURE,
                 x,
                 y,

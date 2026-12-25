@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
 	"id": "stridemerchant",
-	"version": "1.0.0",
+	"version": "${version}",
 	"name": "StrideMerchant",
 	"description": "A walking-powered merchant progression mod with server-authoritative multiplayer support.",
 	"authors": [
@@ -17,12 +17,18 @@
 		],
 		"client": [
 			"com.stridemerchant.client.StrideMerchantClient"
+		],
+		"modmenu": [
+			"com.stridemerchant.client.StrideMerchantModMenuApi"
 		]
 	},
 	"depends": {
-		"fabricloader": ">=0.19.5",
-		"minecraft": "26.3",
+		"fabricloader": ">=0.20.1",
+		"minecraft": "26.4.x",
 		"java": ">=25",
 		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
 	}
 }

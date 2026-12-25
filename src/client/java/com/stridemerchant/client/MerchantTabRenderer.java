@@ -3,7 +3,7 @@ package com.stridemerchant.client;
 import com.stridemerchant.shop.ShopTab;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -57,7 +57,7 @@ public class MerchantTabRenderer {
             }
 
             graphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     tabTexture,
                     tabX,
                     tabY,

@@ -35,5 +35,7 @@
   "gui.stridemerchant.merchant.confirm_purchase": "Click again to purchase.",
   "gui.stridemerchant.merchant.tier_locked": "This tier is not unlocked yet.",
 
-  "tutorial.stridemerchant.open_shop": "Press . to open StrideMerchant"
+  "tutorial.stridemerchant.open_shop": "Press . to open StrideMerchant",
+
+  "gui.stridemerchant.options_button": "StrideMerchant..."
 }

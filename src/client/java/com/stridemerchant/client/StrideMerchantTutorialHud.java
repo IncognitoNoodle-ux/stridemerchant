@@ -2,7 +2,6 @@ package com.stridemerchant.client;
 
 import com.stridemerchant.profile.GlobalCreditProfile;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -10,7 +9,7 @@ import net.minecraft.network.chat.Component;
 public class StrideMerchantTutorialHud implements HudElement {
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
 
         Minecraft client = Minecraft.getInstance();
 

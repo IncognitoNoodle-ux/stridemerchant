@@ -48,7 +48,7 @@ public final class ServerPurchaseHandler {
         boolean added = player.getInventory().add(stack);
 
         if (!added) {
-            player.drop(stack, false);
+            player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
 
         PlayerCreditProfileManager.saveProfile(player);

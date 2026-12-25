@@ -3,12 +3,13 @@ package com.stridemerchant.client;
 import com.stridemerchant.profile.GlobalCreditProfile;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.cursor.CursorType;
+import com.mojang.blaze3d.platform.cursor.CursorTypes;
 
 import java.text.NumberFormat;
 import java.util.Locale;
@@ -30,7 +31,6 @@ public class StrideMerchantShopCounterScreen extends Screen {
     private static final int TEX_W = 1536;
     private static final int TEX_H = 1024;
 
-    private static long handCursor = 0L;
 
     private final GlobalCreditProfile profile;
 
@@ -45,14 +45,16 @@ public class StrideMerchantShopCounterScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
 
         updateLayout();
         updateCursor(mouseX, mouseY);
 
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 STOREFRONT_TEXTURE,
                 imageX,
                 imageY,
@@ -74,47 +76,35 @@ public class StrideMerchantShopCounterScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+    protected void init() {
         updateLayout();
-
-        if (event.button() != 0) {
-            return super.mouseClicked(event, doubleClick);
-        }
-
-        double mouseX = event.x();
-        double mouseY = event.y();
-
-        if (isOverCloseButton(mouseX, mouseY)) {
-            return true;
-        }
-
-        if (isOverLibrarian(mouseX, mouseY)) {
-            openShopScreen();
-            return true;
-        }
-
-        if (isOverJournal(mouseX, mouseY)) {
-            openJournalScreen();
-            return true;
-        }
-
-        return super.mouseClicked(event, doubleClick);
+        rebuildClickWidgets();
     }
 
-    @Override
-    public boolean mouseReleased(MouseButtonEvent event) {
-        updateLayout();
-
-        if (event.button() != 0) {
-            return super.mouseReleased(event);
+    private void rebuildClickWidgets() {
+        // Librarian zone → Open Shop
+        {
+            int x = imageX + (int) (imageWidth * 0.18F);
+            int y = imageY + (int) (imageHeight * 0.28F);
+            int w = (int) (imageWidth * 0.17F);
+            int h = (int) (imageHeight * 0.34F);
+            addWidget(Button.builder(Component.empty(), b -> openShopScreen()).bounds(x, y, w, h).build());
         }
-
-        if (isOverCloseButton(event.x(), event.y())) {
-            this.onClose();
-            return true;
+        // Journal zone → Open Journal
+        {
+            int x = imageX + (int) (imageWidth * 0.71F);
+            int y = imageY + (int) (imageHeight * 0.39F);
+            int w = (int) (imageWidth * 0.17F);
+            int h = (int) (imageHeight * 0.29F);
+            addWidget(Button.builder(Component.empty(), b -> openJournalScreen()).bounds(x, y, w, h).build());
         }
-
-        return super.mouseReleased(event);
+        // Close button zone → close screen
+        {
+            int size = 22;
+            int x = imageX + imageWidth - size - 1;
+            int y = imageY + 3;
+            addWidget(Button.builder(Component.empty(), b -> onClose()).bounds(x, y, size, size).build());
+        }
     }
 
     @Override
@@ -146,27 +136,17 @@ public class StrideMerchantShopCounterScreen extends Screen {
     }
 
     private void setHandCursor() {
-        Minecraft client = Minecraft.getInstance();
-
-        if (client == null || client.getWindow() == null) {
-            return;
+        try {
+            CursorTypes.POINTING_HAND.select();
+        } catch (Exception ignored) {
         }
-
-        if (handCursor == 0L) {
-            handCursor = GLFW.glfwCreateStandardCursor(GLFW.GLFW_HAND_CURSOR);
-        }
-
-        GLFW.glfwSetCursor(client.getWindow().handle(), handCursor);
     }
 
     private void resetCursor() {
-        Minecraft client = Minecraft.getInstance();
-
-        if (client == null || client.getWindow() == null) {
-            return;
+        try {
+            CursorType.DEFAULT.select();
+        } catch (Exception ignored) {
         }
-
-        GLFW.glfwSetCursor(client.getWindow().handle(), 0L);
     }
 
     private void drawTipText(GuiGraphicsExtractor graphics) {
@@ -230,14 +210,12 @@ public class StrideMerchantShopCounterScreen extends Screen {
 
         Identifier texture = CLOSE_NORMAL;
 
-        if (hovered && Minecraft.getInstance().mouseHandler.isLeftPressed()) {
-            texture = CLOSE_PRESSED;
-        } else if (hovered) {
+        if (hovered) {
             texture = CLOSE_HOVER;
         }
 
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 texture,
                 x,
                 y,
@@ -297,7 +275,7 @@ public class StrideMerchantShopCounterScreen extends Screen {
         int y = imageY + (int) (imageHeight * 0.02F);
 
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 Identifier.parse("stridemerchant:textures/gui/stridemerchant_status_plaque.png"),
                 leftX,
                 y,
@@ -312,7 +290,7 @@ public class StrideMerchantShopCounterScreen extends Screen {
         );
 
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 Identifier.parse("stridemerchant:textures/gui/stridemerchant_status_plaque.png"),
                 rightX,
                 y,

@@ -3,8 +3,10 @@ package com.stridemerchant.client;
 import com.stridemerchant.profile.GlobalCreditProfile;
 import com.stridemerchant.profile.MilestoneTier;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -74,7 +76,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
     private int undoButtonY;
     private int resetButtonY;
 
-    private boolean inputFocused;
+    private EditBox editBox;
     private boolean resetConfirmationMode;
 
     public StrideMerchantPlayerDashboardScreen(GlobalCreditProfile profile) {
@@ -83,13 +85,14 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
         this.stepEntryText = "";
         this.lastAddedSteps = 0;
         this.animationStartTime = System.currentTimeMillis();
-        this.inputFocused = false;
         this.resetConfirmationMode = false;
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
 
         updateLayout();
 
@@ -105,7 +108,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
         int animatedBookY = bookY + (bookHeight - animatedBookHeight) / 2;
 
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 BOOK_TEXTURE,
                 animatedBookX,
                 animatedBookY,
@@ -128,7 +131,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
 
     private void drawStorefrontBackground(GuiGraphicsExtractor graphics) {
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 STOREFRONT_TEXTURE,
                 storefrontX,
                 storefrontY,
@@ -230,7 +233,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
 
     private void drawInputBox(GuiGraphicsExtractor graphics) {
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 ENTRY_FIELD_TEXTURE,
                 inputBoxX,
                 inputBoxY,
@@ -246,7 +249,7 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
 
         String displayText = stepEntryText;
 
-        if (inputFocused && (System.currentTimeMillis() / 500L) % 2L == 0L) {
+        if (editBox != null && editBox.isFocused() && (System.currentTimeMillis() / 500L) % 2L == 0L) {
             displayText += "|";
         }
 
@@ -334,104 +337,93 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() != 0) {
-            return super.mouseClicked(event, doubleClick);
-        }
-
+    protected void init() {
         updateLayout();
+        rebuildClickWidgets();
+    }
 
-        double mouseX = event.x();
-        double mouseY = event.y();
+    private void rebuildClickWidgets() {
+        // Mirror drawRightPage Y layout to compute button positions
+        int y = pageY + titleGap;
+        int computedInputBoxY = y;
+        y += inputBoxHeight + (int) (8 * textScale);
+        int computedAddStepsY = y;
+        y += rowGap + (int) (4 * textScale);
+        y += rowGap + (int) (2 * textScale);
+        int computedUndoY = y;
+        y += rowGap + (int) (8 * textScale);
+        if (resetConfirmationMode) y += rowGap;
+        int computedResetY = y;
 
-        if (isInside(mouseX, mouseY, closeButtonX, closeButtonY, closeButtonWidth, closeButtonHeight)) {
-            returnToStorefront();
-            return true;
-        }
+        // Close [X]
+        addWidget(Button.builder(Component.empty(), b -> returnToStorefront())
+                .bounds(closeButtonX, closeButtonY, closeButtonWidth, closeButtonHeight).build());
 
-        inputFocused = isInside(mouseX, mouseY, inputBoxX, inputBoxY, inputBoxWidth, inputBoxHeight);
-
-        int addClickWidth = Math.max((int) (pageWidth * 0.45F), 60);
-        int addClickX = rightPageX + pageWidth / 2 - addClickWidth / 2;
-
-        if (isInside(mouseX, mouseY, addClickX, addStepsButtonY, addClickWidth, buttonHeight)) {
-            long parsedSteps = parseStepEntry();
-
-            if (parsedSteps > 0) {
-                lastAddedSteps = parsedSteps;
-                profile.addSteps(parsedSteps);
-                ClientProfileActionSender.sendAddSteps(parsedSteps);
+        // EditBox handles all keyboard input — invisible, just for event routing
+        editBox = new EditBox(this.font, inputBoxX, computedInputBoxY, inputBoxWidth, inputBoxHeight, Component.empty());
+        editBox.setMaxLength(18);
+        editBox.setValue(stepEntryText);
+        editBox.setResponder(text -> {
+            if (text.chars().allMatch(Character::isDigit)) {
+                stepEntryText = text;
+            } else {
+                editBox.setValue(stepEntryText);
             }
+        });
+        addWidget(editBox);
 
+        // Clicking the input area focuses the EditBox
+        addWidget(Button.builder(Component.empty(), b -> {
+            setFocused(editBox);
+            resetConfirmationMode = false;
+        }).bounds(inputBoxX, computedInputBoxY, inputBoxWidth, inputBoxHeight).build());
+
+        // Add steps
+        int addW = Math.max((int) (pageWidth * 0.45F), 60);
+        int addX = rightPageX + pageWidth / 2 - addW / 2;
+        addWidget(Button.builder(Component.empty(), b -> {
+            long steps = parseStepEntry();
+            if (steps > 0) {
+                lastAddedSteps = steps;
+                profile.addSteps(steps);
+                ClientProfileActionSender.sendAddSteps(steps);
+            }
             resetConfirmationMode = false;
             stepEntryText = "";
-            inputFocused = false;
-            return true;
-        }
+            if (editBox != null) editBox.setValue("");
+            setFocused(null);
+        }).bounds(addX, computedAddStepsY, addW, buttonHeight).build());
 
-        int undoClickWidth = Math.max((int) (pageWidth * 0.70F), 80);
-        int undoClickX = rightPageX + pageWidth / 2 - undoClickWidth / 2;
-
-        if (isInside(mouseX, mouseY, undoClickX, undoButtonY, undoClickWidth, buttonHeight)) {
+        // Undo
+        int undoW = Math.max((int) (pageWidth * 0.70F), 80);
+        int undoX = rightPageX + pageWidth / 2 - undoW / 2;
+        addWidget(Button.builder(Component.empty(), b -> {
             if (lastAddedSteps > 0) {
                 profile.undoSteps(lastAddedSteps);
                 ClientProfileActionSender.sendUndoSteps(lastAddedSteps);
                 lastAddedSteps = 0;
             }
-
             resetConfirmationMode = false;
-            inputFocused = false;
-            return true;
-        }
+            setFocused(null);
+        }).bounds(undoX, computedUndoY, undoW, buttonHeight).build());
 
-        int resetClickWidth = Math.max((int) (pageWidth * 0.78F), 96);
-        int resetClickX = rightPageX + pageWidth / 2 - resetClickWidth / 2;
-
-        if (isInside(mouseX, mouseY, resetClickX, resetButtonY, resetClickWidth, buttonHeight)) {
+        // Reset (Y changes when confirmation mode toggles — rebuild on click)
+        int resetW = Math.max((int) (pageWidth * 0.78F), 96);
+        int resetX = rightPageX + pageWidth / 2 - resetW / 2;
+        addWidget(Button.builder(Component.empty(), b -> {
             if (resetConfirmationMode) {
                 profile.resetProgress();
                 ClientProfileActionSender.sendResetProfile();
-
                 lastAddedSteps = 0;
                 stepEntryText = "";
-                inputFocused = false;
+                if (editBox != null) editBox.setValue("");
                 resetConfirmationMode = false;
             } else {
                 resetConfirmationMode = true;
-                inputFocused = false;
             }
-
-            return true;
-        }
-
-        if (!inputFocused) {
-            resetConfirmationMode = false;
-        }
-
-        return super.mouseClicked(event, doubleClick);
-    }
-
-    @Override
-    public boolean charTyped(net.minecraft.client.input.CharacterEvent event) {
-        if (!inputFocused) {
-            return super.charTyped(event);
-        }
-
-        int codepoint = event.codepoint();
-
-        if (codepoint >= '0' && codepoint <= '9') {
-            String candidate = stepEntryText + (char) codepoint;
-            long parsedCandidate = parseStepEntry(candidate);
-
-            if (parsedCandidate <= MAX_STEP_ENTRY) {
-                stepEntryText = candidate;
-            }
-
-            resetConfirmationMode = false;
-            return true;
-        }
-
-        return true;
+            setFocused(null);
+            rebuildWidgets();
+        }).bounds(resetX, computedResetY, resetW, buttonHeight).build());
     }
 
     @Override
@@ -441,20 +433,8 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
             return true;
         }
 
-        if (!inputFocused) {
-            return super.keyPressed(event);
-        }
-
-        if (event.key() == 259) {
-            if (!stepEntryText.isEmpty()) {
-                stepEntryText = stepEntryText.substring(0, stepEntryText.length() - 1);
-            }
-
-            resetConfirmationMode = false;
-            return true;
-        }
-
-        if (event.key() == 257 || event.key() == 335) {
+        // Enter / numpad Enter — submit when the input field is focused
+        if (editBox != null && editBox.isFocused() && (event.key() == 257 || event.key() == 335)) {
             long parsedSteps = parseStepEntry();
 
             if (parsedSteps > 0) {
@@ -465,7 +445,8 @@ public class StrideMerchantPlayerDashboardScreen extends Screen {
 
             resetConfirmationMode = false;
             stepEntryText = "";
-            inputFocused = false;
+            editBox.setValue("");
+            setFocused(null);
             return true;
         }
 

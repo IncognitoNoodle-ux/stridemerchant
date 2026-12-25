@@ -6,8 +6,13 @@ import com.stridemerchant.shop.ShopTab;
 import com.stridemerchant.shop.UnlockDefinition;
 import com.stridemerchant.shop.UnlockRegistry;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.narration.NarratableEntry;
+import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -74,8 +79,10 @@ public class StrideMerchantShopScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
 
         profile = ClientProfileCache.getProfile();
         refreshAvailableUnlocks();
@@ -92,7 +99,7 @@ public class StrideMerchantShopScreen extends Screen {
 
     private void drawBackground(GuiGraphicsExtractor graphics) {
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 TRADE_TEXTURE,
                 layout.imageX(),
                 layout.imageY(),
@@ -237,25 +244,22 @@ public class StrideMerchantShopScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+    protected void init() {
+        addWidget(new ShopClickHandler());
+    }
+
+    private void handleClick(double mouseX, double mouseY) {
         layout.update(this.width, this.height);
         clampScrollOffset();
-
-        if (event.button() != 0) {
-            return super.mouseClicked(event, doubleClick);
-        }
-
-        double mouseX = event.x();
-        double mouseY = event.y();
 
         if (layout.isOverCloseButton(mouseX, mouseY)) {
             clearPurchaseSelection();
             returnToStorefront();
-            return true;
+            return;
         }
 
         if (handleTabClick(mouseX, mouseY)) {
-            return true;
+            return;
         }
 
         if (scrollbar.tryStartDrag(
@@ -270,10 +274,10 @@ public class StrideMerchantShopScreen extends Screen {
                 layout.visibleRowCount(),
                 getFilteredUnlocks().size()
         )) {
-            return true;
+            return;
         }
 
-        return handleShopListClick(mouseX, mouseY) || super.mouseClicked(event, doubleClick);
+        handleShopListClick(mouseX, mouseY);
     }
 
     private boolean handleTabClick(double mouseX, double mouseY) {
@@ -338,13 +342,12 @@ public class StrideMerchantShopScreen extends Screen {
         return true;
     }
 
-    @Override
-    public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent event, double dragX, double dragY) {
-        if (scrollbar.isDragging() && event.button() == 0) {
+    private void handleDrag(double mouseY) {
+        if (scrollbar.isDragging()) {
             layout.update(this.width, this.height);
 
             scrollOffset = scrollbar.getScrollOffsetFromDrag(
-                    event.y(),
+                    mouseY,
                     getMaxScrollOffset(),
                     layout.scrollbarTrackY(),
                     layout.scrollbarTrackHeight(),
@@ -353,20 +356,13 @@ public class StrideMerchantShopScreen extends Screen {
             );
 
             clampScrollOffset();
-            return true;
         }
-
-        return super.mouseDragged(event, dragX, dragY);
     }
 
-    @Override
-    public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event) {
-        if (event.button() == 0 && scrollbar.isDragging()) {
+    private void handleRelease() {
+        if (scrollbar.isDragging()) {
             scrollbar.stopDragging();
-            return true;
         }
-
-        return super.mouseReleased(event);
     }
 
     @Override
@@ -427,5 +423,29 @@ public class StrideMerchantShopScreen extends Screen {
     @Override
     public boolean isPauseScreen() {
         return false;
+    }
+
+    private class ShopClickHandler implements GuiEventListener, NarratableEntry {
+        private boolean focused;
+        @Override public boolean isMouseOver(double x, double y) { return true; }
+        @Override public void setFocused(boolean f) { focused = f; }
+        @Override public boolean isFocused() { return focused; }
+        @Override public NarrationPriority narrationPriority(NarrationTrigger trigger) { return NarrationPriority.NONE; }
+        @Override public void updateNarration(NarrationElementOutput o) {}
+        @Override
+        public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+            if (event.button() == 1) { handleClick(event.x(), event.y()); return true; }
+            return false;
+        }
+        @Override
+        public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
+            if (event.button() == 1) { handleDrag(event.y()); return true; }
+            return false;
+        }
+        @Override
+        public boolean mouseReleased(MouseButtonEvent event) {
+            if (event.button() == 1) { handleRelease(); return true; }
+            return false;
+        }
     }
 }
